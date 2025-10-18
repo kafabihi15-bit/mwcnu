@@ -102,11 +102,11 @@ def pesanForm(request):
         "statusForm": "update",
         "urlForm": "/form/pesan/user/",
         "title": "Form Pesan",
-        "urldata": "Dasboard / Lembaga / Form Pesan /",
+        "urldata": "dashboard / Lembaga / Form Pesan /",
         'edit':True,
         'data':berita
     }
-    return render(request, "dasboard/form-pesan.html", content)
+    return render(request, "dashboard/form-pesan.html", content)
 def dataPesan(request):
     if not request.user.is_authenticated:
         messages.error(request, "Anda belum login.")
@@ -120,10 +120,10 @@ def dataPesan(request):
     content = {
         "countBerita": countBerita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / lembaga / data pesan /",
+        "urldata": "dashboard / lembaga / data pesan /",
         "info": "pesan",
     }
-    return render(request, "dasboard/pesan.html", content)
+    return render(request, "dashboard/pesan.html", content)
 def hapusKonsultasi(request):
     if not request.user.is_authenticated:
         messages.error(request, "Anda belum login.")
@@ -198,7 +198,7 @@ def editKonsultasi(request):
         "statusForm": "update",
         "urlForm": "/edit/konsultasi/",
         "title": "Form Konsultasi",
-        "urldata": "Dasboard / Lembaga / Form Konsultasi",
+        "urldata": "dashboard / Lembaga / Form Konsultasi",
         'edit':status_form,
         'data':berita
     }
@@ -218,10 +218,10 @@ def dataKonsultasi(request):
     content = {
         "countBerita": countBerita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / lembaga / data konsultas /",
+        "urldata": "dashboard / lembaga / data konsultas /",
         "info": "konsultasi",
     }
-    return render(request, "dasboard/kajian/data-konsultasi.html", content)
+    return render(request, "dashboard/kajian/data-konsultasi.html", content)
 
 
 def formKonsultasi(request):
@@ -249,7 +249,7 @@ def formKonsultasi(request):
     content = {
         "form": form,
         "title": "Form Konsultasi",
-        "urldata": "Dasboard / Lembaga / Form Konsultasi",
+        "urldata": "dashboard / Lembaga / Form Konsultasi",
         "urlForm": "/form/konsultasi/",
         "status_id": "formKonsultasi",
         "statusForm": "form_konsultasi",
@@ -275,7 +275,7 @@ def beritaRantingAll(request):
         "kategori_berita": kategori_berita,
         "page_obj": page_obj,
     }
-    return render(request, "dasboard/lembaga/berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/berita-lembaga.html", content)
 
 
 def detailBeritaRanting(request):
@@ -292,7 +292,7 @@ def detailBeritaRanting(request):
         "kategoriLain": lembaga_lain,
         "info": "ranting",
     }
-    return render(request, "dasboard/lembaga/detail-berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/detail-berita-lembaga.html", content)
 
 
 def detailRanting(request):
@@ -323,7 +323,7 @@ def detailRanting(request):
         "info": "ranting",
     }
 
-    return render(request, "dasboard/lembaga/detail-lembaga.html", content)
+    return render(request, "dashboard/lembaga/detail-lembaga.html", content)
 
 
 def hapusBeritaRanting(request):
@@ -401,9 +401,9 @@ def editBeritaRanting(request):
         "statusForm": "update",
         "urlForm": "/edit/data/berita/ranting/",
         "title": "Form Berita Rantin",
-        "urldata": "Dasboard / Lembaga / Form Berita Banom",
+        "urldata": "dashboard / Lembaga / Form Berita Banom",
     }
-    return render(request, "dasboard/lembaga/form_berita_lembaga.html", content)
+    return render(request, "dashboard/lembaga/form_berita_lembaga.html", content)
 
 
 def data_berita_ranting(request):
@@ -419,10 +419,10 @@ def data_berita_ranting(request):
     content = {
         "countBerita": countBerita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / lembaga / data-berita-ranting /",
+        "urldata": "dashboard / lembaga / data-berita-ranting /",
         "info": "ranting",
     }
-    return render(request, "dasboard/lembaga/data-berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/data-berita-lembaga.html", content)
 
 
 def namaKategoriRanting(request):
@@ -445,9 +445,9 @@ def namaKategoriRanting(request):
         "title": "Form Ranting",
         "urlForm": "/form/nama/ranting/",
         "status_id": "form-ranting",
-        "urldata": "Dasboard / lembaga / form-nama-ranting /",
+        "urldata": "dashboard / lembaga / form-nama-ranting /",
     }
-    return render(request, "dasboard/lembaga/form-lembaga.html", content)
+    return render(request, "dashboard/lembaga/form-lembaga.html", content)
 
 
 # berita Banom
@@ -485,12 +485,12 @@ def beritaRanting(request):
     content = {
         "form": form,
         "title": "Form Berita Ranting",
-        "urldata": "Dasboard / Lembaga / Form Berita Ranting",
+        "urldata": "dashboard / Lembaga / Form Berita Ranting",
         "urlForm": "/form/berita/ranting/",
         "status_id": "form-berita-ranting",
         "statusForm": "form-Ranting",
     }
-    return render(request, "dasboard/lembaga/form_berita_lembaga.html", content)
+    return render(request, "dashboard/lembaga/form_berita_lembaga.html", content)
 
 
 # data pesan di dashboard belum
@@ -569,9 +569,9 @@ def editBeritaBanom(request):
         "statusForm": "update",
         "urlForm": "/edit/data/berita/banom/",
         "title": "Form Berita Banom",
-        "urldata": "Dasboard / Lembaga / Form Berita Banom",
+        "urldata": "dashboard / Lembaga / Form Berita Banom",
     }
-    return render(request, "dasboard/lembaga/form_berita_lembaga.html", content)
+    return render(request, "dashboard/lembaga/form_berita_lembaga.html", content)
 
 
 def data_banom_lembaga(request):
@@ -587,10 +587,10 @@ def data_banom_lembaga(request):
     content = {
         "countBerita": countBerita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / lembaga / data-berita-banom /",
+        "urldata": "dashboard / lembaga / data-berita-banom /",
         "info": "banom",
     }
-    return render(request, "dasboard/lembaga/data-berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/data-berita-lembaga.html", content)
 
 
 def beritaBanomAll(request):
@@ -611,7 +611,7 @@ def beritaBanomAll(request):
         "kategori_berita": kategori_berita,
         "page_obj": page_obj,
     }
-    return render(request, "dasboard/lembaga/berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/berita-lembaga.html", content)
 
 
 def detailBeritaBanom(request):
@@ -628,7 +628,7 @@ def detailBeritaBanom(request):
         "kategoriLain": lembaga_lain,
         "info": "banom",
     }
-    return render(request, "dasboard/lembaga/detail-berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/detail-berita-lembaga.html", content)
 
 
 def detailBanom(request):
@@ -659,7 +659,7 @@ def detailBanom(request):
         "info": "banom",
     }
 
-    return render(request, "dasboard/lembaga/detail-lembaga.html", content)
+    return render(request, "dashboard/lembaga/detail-lembaga.html", content)
 
 
 # Banom
@@ -683,9 +683,9 @@ def namaKategoriBanom(request):
         "title": "Form Banom",
         "urlForm": "/form/nama/banom/",
         "status_id": "form-lembaga",
-        "urldata": "Dasboard / lembaga / form-nama-banom /",
+        "urldata": "dashboard / lembaga / form-nama-banom /",
     }
-    return render(request, "dasboard/lembaga/form-lembaga.html", content)
+    return render(request, "dashboard/lembaga/form-lembaga.html", content)
 
 
 # berita Banom
@@ -723,12 +723,12 @@ def beritaBanom(request):
     content = {
         "form": form,
         "title": "Form Berita Banom",
-        "urldata": "Dasboard / Lembaga / Form Berita Banom",
+        "urldata": "dashboard / Lembaga / Form Berita Banom",
         "urlForm": "/form/berita/banom/",
         "status_id": "form-berita-banom",
         "statusForm": "form-Banom",
     }
-    return render(request, "dasboard/lembaga/form_berita_lembaga.html", content)
+    return render(request, "dashboard/lembaga/form_berita_lembaga.html", content)
 
 
 def editBeritaLembaga(request):
@@ -786,9 +786,9 @@ def editBeritaLembaga(request):
         "statusForm": "update",
         "urlForm": "/edit/data/berita/lembaga/",
         "title": "Form Berita Lembaga",
-        "urldata": "Dasboard / Lembaga / Form Berita Lembaga",
+        "urldata": "dashboard / Lembaga / Form Berita Lembaga",
     }
-    return render(request, "dasboard/lembaga/form_berita_lembaga.html", content)
+    return render(request, "dashboard/lembaga/form_berita_lembaga.html", content)
 
 
 def hapusBeritaLembaga(request):
@@ -825,10 +825,10 @@ def data_berita_lembaga(request):
     content = {
         "countBerita": countBerita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / lembaga / data-berita-lembaga /",
+        "urldata": "dashboard / lembaga / data-berita-lembaga /",
         "info": "lembaga",
     }
-    return render(request, "dasboard/lembaga/data-berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/data-berita-lembaga.html", content)
 
 
 def beritaLembagaAll(request):
@@ -848,7 +848,7 @@ def beritaLembagaAll(request):
         "kategori_berita": kategori_berita,
         "page_obj": page_obj,
     }
-    return render(request, "dasboard/lembaga/berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/berita-lembaga.html", content)
 
 
 def detailBeritaLembaga(request):
@@ -865,7 +865,7 @@ def detailBeritaLembaga(request):
         "kategoriLain": lembaga_lain,
         "info": "lembaga",
     }
-    return render(request, "dasboard/lembaga/detail-berita-lembaga.html", content)
+    return render(request, "dashboard/lembaga/detail-berita-lembaga.html", content)
 
 
 def detailLembaga(request):
@@ -896,7 +896,7 @@ def detailLembaga(request):
         "info": "lembaga",
     }
 
-    return render(request, "dasboard/lembaga/detail-lembaga.html", content)
+    return render(request, "dashboard/lembaga/detail-lembaga.html", content)
 
 
 def namaKategoriLembaga(request):
@@ -919,9 +919,9 @@ def namaKategoriLembaga(request):
         "title": "Form Lembaga",
         "urlForm": "/form/kategori-lembaga/",
         "status_id": "form-lembaga",
-        "urldata": "Dasboard / lembaga / form-nama-lembaga /",
+        "urldata": "dashboard / lembaga / form-nama-lembaga /",
     }
-    return render(request, "dasboard/lembaga/form-lembaga.html", content)
+    return render(request, "dashboard/lembaga/form-lembaga.html", content)
 
 
 # berita lembaga
@@ -959,12 +959,12 @@ def berita_lembaga(request):
     content = {
         "form": form,
         "title": "Form Berita Lembaga",
-        "urldata": "Dasboard / Lembaga / Form Berita Lembaga",
+        "urldata": "dashboard / Lembaga / Form Berita Lembaga",
         "urlForm": "/form/berita-lembaga/",
         "status_id": "form-berita-lembaga",
         "statusForm": "form-lembaga",
     }
-    return render(request, "dasboard/lembaga/form_berita_lembaga.html", content)
+    return render(request, "dashboard/lembaga/form_berita_lembaga.html", content)
 
 
 # header atas navbar
@@ -999,7 +999,7 @@ def headerAtas(request):
         form = HeaderAtasForm(instance=data)
 
     content = {"form": form, "urldata": "Dashboard / header atas /"}
-    return render(request, "dasboard/form_header_atas.html", content)
+    return render(request, "dashboard/form_header_atas.html", content)
 
 
 # sejarah / tentang website
@@ -1080,9 +1080,9 @@ def formKontak(request):
 
         context = {
             "form": form,
-            "urldata": "Dasboard / form kontak/",
+            "urldata": "dashboard / form kontak/",
         }
-        return render(request, "dasboard/form_kontak.html", context)
+        return render(request, "dashboard/form_kontak.html", context)
     else:
         messages.error(request, "Anda bukan admin!")
         return redirect("/")
@@ -1181,7 +1181,7 @@ def LoginUser(request):
             return JsonResponse(
                 {"success": False, "message": "Username belum terdaftar."}
             )
-    context = {"urldata": "Dasboard / Login"}
+    context = {"urldata": "dashboard / Login"}
     return render(request, "website/login.html", context)
 
 
@@ -1214,7 +1214,7 @@ def RegisterUser(request):
     return render(request, "website/regiter.html", context)
 
 
-# register edit akun dasboard
+# register edit akun dashboard
 def ProfileViews(request):
     if request.user.is_authenticated:
         dataProfile = ProfileUser.objects.get(user__id=request.user.id)
@@ -1236,10 +1236,10 @@ def ProfileViews(request):
         context = {
             "form": form,
             "profile": dataProfile,
-            "urldata": "Dasboard / Profile",
+            "urldata": "dashboard / Profile",
             "activeProfile": True,
         }
-        return render(request, "dasboard/profile.html", context)
+        return render(request, "dashboard/profile.html", context)
     else:
         messages.error(request, "Anda bukan admin!")
         return redirect("website:beranda")
@@ -1289,8 +1289,8 @@ def EditBgHeader(request):
                     for i in list(form.errors.values()):
                         return JsonResponse({"success": True, "message": err})
 
-        context = {"form": form, "urldata": "Dasboard / Edit Header"}
-        return render(request, "dasboard/edit_header.html", context)
+        context = {"form": form, "urldata": "dashboard / Edit Header"}
+        return render(request, "dashboard/edit_header.html", context)
     else:
         messages.error(request, "Anda bukan admin!")
         return redirect("website:beranda")
@@ -1332,8 +1332,8 @@ def EditLogo(request):
                     for error in list(form.errors.values()):
                         return JsonResponse({"success": False, "message": error})
 
-        context = {"form": form, "urldata": "Dasboard / Edit Logo"}
-        return render(request, "dasboard/edit_logo.html", context)
+        context = {"form": form, "urldata": "dashboard / Edit Logo"}
+        return render(request, "dashboard/edit_logo.html", context)
     else:
         messages.error(request, "Anda bukan admin!")
         return redirect("website:beranda")
@@ -1353,7 +1353,7 @@ def SearhUser(request):
             )
 
             render_form = render_to_string(
-                "dasboard/search_user.html", {"page_obj": user}, request=request
+                "dashboard/search_user.html", {"page_obj": user}, request=request
             )
             formJson = {"success": True, "user": render_form}
             return JsonResponse(formJson)
@@ -1369,7 +1369,7 @@ def EditUserViews(request, id):
     data_user = User.objects.get(id=idJson)
     formEditUser = UpdateUserForm(instance=data_user)
     render_form = render_to_string(
-        "dasboard/edit_berita.html", {"form": formEditUser}, request=request
+        "dashboard/edit_berita.html", {"form": formEditUser}, request=request
     )
     try:
         if request.method == "POST":
@@ -1411,8 +1411,8 @@ def EditPassword(request):
             return redirect("website:edit-password-user")
     return render(
         request,
-        "dasboard/edit_password.html",
-        {"form": form, "urldata": "Dasboard / edit password"},
+        "dashboard/edit_password.html",
+        {"form": form, "urldata": "dashboard / edit password"},
     )
 
 
@@ -1432,8 +1432,8 @@ def EditUser(request):
                 messages.error(request, f"Terjadi kesalahan:\n{i}")
             return redirect("website:edit-user")
 
-    context = {"form": form, "urldata": "Dasboard / Edit User"}
-    return render(request, "dasboard/edit_user.html", context)
+    context = {"form": form, "urldata": "dashboard / Edit User"}
+    return render(request, "dashboard/edit_user.html", context)
 
 
 # user di adikan admin
@@ -1485,9 +1485,9 @@ def DataUserAll(request):
             "dataUser": dataUser,
             "page_obj": page_obj,
             "countUser": countUser,
-            "urldata": "Dasboard / data-user-all /",
+            "urldata": "dashboard / data-user-all /",
         }
-        return render(request, "dasboard/data_user.html", context)
+        return render(request, "dashboard/data_user.html", context)
     else:
         messages.error(request, "Anda bukan admin!")
         return redirect("website:beranda")
@@ -1591,7 +1591,7 @@ def Beranda(request):
 
 from struktur.models import *
 # dashboard admin
-def DasboardAdmin(request):
+def dashboardAdmin(request):
     
     acak = random.randint(1, 10000)
     if request.user.is_authenticated:
@@ -1642,7 +1642,7 @@ def DasboardAdmin(request):
         if request.user.is_authenticated:
             context = {
                 "dataUser": dataUser,
-                "urldata": "Dasboard /",
+                "urldata": "dashboard /",
                 "jumlah_user": jumlah_user,
                 "jumlah_berita": jumlah_berita,
                 "jumlah_tulisan": jumlah_tulisan,
@@ -1655,7 +1655,7 @@ def DasboardAdmin(request):
                 "acak": acak,
                 "dashboard": True,
             }
-            return render(request, "dasboard/index_user.html", context)
+            return render(request, "dashboard/index_user.html", context)
         else:
             messages.error(request, "Anda belum login")
             return redirect("website:beranda")

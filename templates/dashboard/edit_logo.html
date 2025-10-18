@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 {% block content %}
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
@@ -223,8 +223,7 @@
         }
     }
 
-
-    /* ================== DARK MODE FIX ================== */
+/* ================== DARK MODE FIX ================== */
 
 /* Container background dark */
 .header-edit-main.header-dark-theme {
@@ -328,16 +327,15 @@
     <article class="header-edit-card">
         <h1 class="header-edit-title">Edit Header</h1>
         <p class="header-edit-subtitle">Kelola informasi header website Anda</p>
-        <form action="{% url 'website:HeaderAtas' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
+        <form action="{% url 'website:edit-logo' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
             {% csrf_token %}
             <div id="formFields">
-                {{ form.as_p }}
+                {{ form }}
             </div>
             <div class="header-submit-wrapper">
-                <button class="btn btn-success px-2" type="submit" id="submitButton">
+                <button class="btn btn-success px-2 mt-3" type="submit" id="submitButton">
                     <span id="buttonText">Simpan</span>
                 </button>
-                <button class="btn btn-success" onclick="kembali()">Kembali</button>
             </div>
         </form>
     </article>
@@ -362,11 +360,6 @@
   });
 </script>
 
-<script>
- function kembali() {
-     window.location.href = "{% url 'website:dasboard-admin' %}";
- }
-</script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const headerContainer = document.querySelector('.header-bg-container');
@@ -405,6 +398,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
+        if (submitButton.disabled) {
+            e.preventDefault();
+            return;
+        }
+        submitButton.disabled = true;
+        buttonText.innerHTML = `<div class="header-loading"><div class="header-spinner"></div><span>Menyimpan...</span></div>`;
 
         const form = document.getElementById('headerEditForm');
         const formData = new FormData(form);
@@ -422,16 +421,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     title:'Berhasil',
                     text:data.message
                 }).then(() => {
-                    window.location.reload();   
+                    window.location.reload();
                 });
-            } else{
-                swal.fire({
-                    icon:'error',
-                    title:'Gagal',
-                    text:data.message
-                }).then(() => {
-                    this.reset();
-                })
             }
         })
     });

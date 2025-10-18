@@ -4,7 +4,7 @@ from website.views import *
 app_name = 'website'
 urlpatterns = [
     path('',Beranda,name='beranda'),
-    path('dasboard-admin/',DasboardAdmin,name='dasboard-admin'),
+    path('dasboard-admin/',dashboardAdmin,name='dasboard-admin'),
     path('edit-logo/',EditLogo,name='edit-logo'),
     path('edit-header/',EditBgHeader,name='edit-header'),
     path('profile/',ProfileViews,name='profile'),

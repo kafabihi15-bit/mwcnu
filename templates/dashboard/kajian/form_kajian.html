@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 {% load static %}
 
 {% block head %}
@@ -383,7 +383,6 @@ document.getElementById('{{ status_id }}').addEventListener('submit', function(e
     }
 
     const judul = document.querySelector("#id_judul")?.value.trim() || "";
-    const kategori = document.querySelector("#id_kategori")?.value.trim() || "";
     const isi = CKEDITOR.instances["id_isi"].getData().trim();
     const foto = document.querySelector("[name=gambar]").files[0];
     const statusForm = document.getElementById("{{statusForm}}").dataset.status;
@@ -397,14 +396,6 @@ document.getElementById('{{ status_id }}').addEventListener('submit', function(e
         return;
     }
 
-    if (!kategori) {
-        Swal.fire({
-            icon: "warning",
-            title: "Form tidak valid",
-            text: "Kategori berita wajib diisi!",
-        });
-        return;
-    }
 
     if (statusForm !== "update") {
         if (!foto) {
@@ -429,7 +420,6 @@ document.getElementById('{{ status_id }}').addEventListener('submit', function(e
     const tombol = e.submitter.dataset.nama;
     const form = e.target;
     const formData = new FormData(form);
-    formData.append('aksi', tombol);
 
     fetch(form.action, {
         method: 'POST',

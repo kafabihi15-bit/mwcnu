@@ -40,24 +40,30 @@ def DetailKajian(request):
             kategoriLianDict[i.lokasi] = i
 
     context = {
-        "urldata": "Dasboard / berita / detail-berita /",
+        "urldata": "dashboard / berita / detail-berita /",
         "berita": BeritaDetail,
         "beritaLain": berita_lain,
         "kategoriLain": kategoriLianDict,
     }
-    return render(request, "dasboard/kajian/detail-kajian.html", context)
+    return render(request, "dashboard/kajian/detail-kajian.html", context)
 
 
 # menyajikan kajian
 def kajianViews(request):
     try:
-        new_berita = Kajian.objects.latest("tanggal")
-        berita = Kajian.objects.exclude(id=new_berita.id).order_by("-tanggal")
-        paginator = Paginator(berita, 30)
-        page_number = request.GET.get("page")
-        page_obj = paginator.get_page(page_number)
-        kategori_berita = Kajian.objects.values_list("lokasi", flat=True).distinct()
-        print(kategori_berita)
+        new_berita = Kajian.objects.last()
+        berita = None
+        page_obj = None
+        kategori_berita = None
+        if new_berita:
+            berita = Kajian.objects.exclude(id=new_berita.id).order_by("-tanggal")
+            paginator = Paginator(berita, 30)
+            page_number = request.GET.get("page")
+            page_obj = paginator.get_page(page_number)
+            kategori_berita = Kajian.objects.values_list("lokasi", flat=True).distinct()
+        else:
+            berita = None
+            kategori_berita = None
     except Berita.DoesNotExist:
         new_berita = None
         page_obj = None
@@ -68,7 +74,7 @@ def kajianViews(request):
         "activeBerita": True,
         "kategori_berita": kategori_berita,
     }
-    return render(request, "dasboard/kajian/kajian.html", context)
+    return render(request, "dashboard/kajian/kajian.html", context)
 
 
 # hapus kajian
@@ -148,9 +154,9 @@ def editKajian(request):
         "statusForm": "update",
         "urlForm": "/berita/edit/kajian/user/",
         "title": "Form Update Kajian",
-        "urldata": "Dasboard / Lembaga / Form Update Kajian",
+        "urldata": "dashboard / Lembaga / Form Update Kajian",
     }
-    return render(request, "dasboard/kajian/form_kajian.html", content)
+    return render(request, "dashboard/kajian/form_kajian.html", content)
 
 
 # data kajian
@@ -167,10 +173,10 @@ def dataKajian(request):
     content = {
         "countBerita": countBerita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / lembaga / data-berita-ranting /",
+        "urldata": "dashboard / lembaga / data-berita-ranting /",
         "info": "kajian",
     }
-    return render(request, "dasboard/kajian/data-kajian.html", content)
+    return render(request, "dashboard/kajian/data-kajian.html", content)
 
 
 # kajian
@@ -198,12 +204,12 @@ def formKajian(request):
     content = {
         "form": form,
         "title": "Form Kajian",
-        "urldata": "Dasboard / Lembaga / Form Kajian",
+        "urldata": "dashboard / Lembaga / Form Kajian",
         "urlForm": "/berita/kajian-form/",
         "status_id": "form-berita-kajian",
         "statusForm": "form-kajian",
     }
-    return render(request, "dasboard/kajian/form_kajian.html", content)
+    return render(request, "dashboard/kajian/form_kajian.html", content)
 
 
 # Detail berita
@@ -231,7 +237,7 @@ def DetailBerita(request):
     print(berita_lain)
     print(kategoriLianDict)
     context = {
-        "urldata": "Dasboard / berita / detail-berita /",
+        "urldata": "dashboard / berita / detail-berita /",
         "berita": BeritaDetail,
         "beritaLain": berita_lain,
         "kategoriLain": kategoriLianDict,
@@ -259,8 +265,8 @@ def CariTulisanUser(request):
             messages.error(request, "Isi inputan cari tulisan dengan benar.")
             return redirect("berita:cari-tulisan")
 
-    context = {"urldata": "Dasboard / berita / cari-tulisan /", "tulisan": tulisan_saya}
-    return render(request, "dasboard/cari_tulisan_user.html", context)
+    context = {"urldata": "dashboard / berita / cari-tulisan /", "tulisan": tulisan_saya}
+    return render(request, "dashboard/cari_tulisan_user.html", context)
 
 
 # cari berita /search
@@ -284,8 +290,8 @@ def cariBerita(request):
         except Exception as e:
             messages.error(request, "Isi inputan cari berita dengan benar.")
             return redirect("berita:cari-berita")
-    context = {"urldata": "Dasboard / berita / cari-berita /", "berita": berita}
-    return render(request, "dasboard/cari_berita.html", context)
+    context = {"urldata": "dashboard / berita / cari-berita /", "berita": berita}
+    return render(request, "dashboard/cari_berita.html", context)
 
 
 # edit galery
@@ -305,7 +311,7 @@ def editGalery(request):
 
         # Render the form into HTML
         html_form = render_to_string(
-            "dasboard/form_edit_galery.html", {"form": form}, request=request
+            "dashboard/form_edit_galery.html", {"form": form}, request=request
         )
     else:
         if request.method == "POST":
@@ -372,8 +378,8 @@ def cariGalery(request):
         except Exception as e:
             messages.error(request, "Isi inputan cari galery dengan benar.")
             return redirect("berita:cari-galery")
-    context = {"urldata": "Dasboard / berita / cari-galery /", "galery": galery}
-    return render(request, "dasboard/cari_galery.html", context)
+    context = {"urldata": "dashboard / berita / cari-galery /", "galery": galery}
+    return render(request, "dashboard/cari_galery.html", context)
 
 
 # hapus galery
@@ -402,14 +408,14 @@ def TampilanGalery(request):
     data_galery = Galery.objects.all()
     galery_terakhir = data_galery.last()
     jumlah_galery = Galery.objects.count()
-
+    tanggal_aktif = galery_terakhir.tanggal.year if galery_terakhir else 2025
     paginator = Paginator(data_galery, 20)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
     context = {
         "page_obj": page_obj,
         "activeGalery": True,
-        "tahun_aktif": galery_terakhir.tanggal.year,
+        "tahun_aktif": tanggal_aktif,
         "jumlah_galery": jumlah_galery,
     }
     return render(request, "website/galery.html", context)
@@ -435,10 +441,10 @@ def DataGalery(request):
         context = {
             "page_obj": page_obj,
             "countGalery": countGalery,
-            "urldata": "Dasboard / berita / data-galery-all /",
+            "urldata": "dashboard / berita / data-galery-all /",
         }
         # Render the template with the context
-        return render(request, "dasboard/data_galery.html", context)
+        return render(request, "dashboard/data_galery.html", context)
     else:
         messages.error(request, "Anda belum login.")
         return redirect("/")
@@ -466,7 +472,7 @@ def formGalery(request):
                                 "message": f"Galery gagal di simpan \n {error}",
                             }
                         )
-        contex = {"urldata": "Dasboard / galery /", "form": form,
+        contex = {"urldata": "dashboard / galery /", "form": form,
                   "status_id":'form-galeri',
                   "title":"Form Foto Kegiatan",
                   "statusForm":"tambah",
@@ -607,15 +613,16 @@ def TulisanUser(request):
     conetxt = {
         "page_obj": page_obj,
         "countTulisan": countTulisan,
-        "urldata": "Dasboard / berita / tulisan-user /",
+        "urldata": "dashboard / berita / tulisan-user /",
         "form": form,
     }
 
-    return render(request, "dasboard/tulisan_user.html", conetxt)
+    return render(request, "dashboard/tulisan_user.html", conetxt)
 
 
 # view/ tampilan berita
 def beritaViews(request):
+    kategori_berita = None
     try:
         new_berita = Berita.objects.latest("tanggal")
         berita = (
@@ -627,6 +634,10 @@ def beritaViews(request):
         page_number = request.GET.get("page")
         page_obj = paginator.get_page(page_number)
         kategori_berita = Kategori.objects.values_list("kategori", flat=True).distinct()
+        if kategori_berita:
+            kategori_berita = Kategori.objects.values_list("kategori", flat=True).distinct()
+        else:
+            kategori_berita = None
     except Berita.DoesNotExist:
         new_berita = None
         page_obj = None
@@ -654,10 +665,10 @@ def DataBerita(request):
         "form": form,
         "countBerita": berita,
         "page_obj": page_obj,
-        "urldata": "Dasboard / berita / data-berita-all /",
+        "urldata": "dashboard / berita / data-berita-all /",
         "activeBerita": True,
     }
-    return render(request, "dasboard/data_berita.html", context)
+    return render(request, "dashboard/data_berita.html", context)
 
 
 # edit berita
@@ -754,7 +765,7 @@ def FormAddEditBerita(request):
             messages.error(request, "Terjadi kesalahan, silakan coba lagi.")
             return redirect("berita:data-berita-all")
 
-        return render(request, "dasboard/form_berita.html", context)
+        return render(request, "dashboard/form_berita.html", context)
     else:
         messages.error(request, "Anda belum login!.")
         return redirect("website:beranda")
@@ -816,12 +827,12 @@ def EditKategoriId(request, id):
                     }
                 )
     context = {
-        "urldata": "Dasboard / Edit Kategori",
+        "urldata": "dashboard / Edit Kategori",
         "form": form,
         "kategori": kategori,
         "url": "/berita/tambah-berita/" + id + "/",
     }
-    return render(request, "dasboard/tambah_kategori.html", context)
+    return render(request, "dashboard/tambah_kategori.html", context)
 
 
 # Hapus kategori
@@ -869,9 +880,9 @@ def TambahKategori(request):
                     }
                 )
     context = {
-        "urldata": "Dasboard / Tambah Kategori",
+        "urldata": "dashboard / Tambah Kategori",
         "form": form,
         "page_obj": page_obj,
         "url": "/berita/tambah-kategori/",
     }
-    return render(request, "dasboard/tambah_kategori.html", context)
+    return render(request, "dashboard/tambah_kategori.html", context)

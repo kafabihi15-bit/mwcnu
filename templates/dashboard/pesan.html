@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 
 {% block head %}
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -737,7 +737,7 @@ body {
     <div class="card-berita" id="card-berita">
         <div class="header-berita">
             <div class="header-left">
-                <h1><i class="fas fa-newspaper"></i>Data Berita </h1>
+                <h1><i class="fas fa-newspaper"></i>List Pesan  </h1>
                 <div class="count-badge">
                     <i class="fas fa-list"></i> 
                     Total: <strong>{{ countBerita }}</strong>
@@ -747,25 +747,6 @@ body {
                     <div class="search-box">
                         <input type="text" id="searchInput" placeholder="Cari berita...">
                     </div>
-                {% if request.user.is_superuser %}
-                    {% if info == 'lembaga' %}
-                        <a href="{% url 'website:berita_lembaga' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
-                            <i class="fas fa-plus"></i>
-                        </a>
-                    {% elif info == 'banom' %}
-                        <a href="{% url 'website:beritaBanom' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
-                            <i class="fas fa-plus"></i>
-                        </a>
-                    {% elif info == 'ranting' %}
-                        <a href="{% url 'website:beritaRanting' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
-                            <i class="fas fa-plus"></i>
-                        </a>
-                    {% elif info == 'konsultasi' %}
-                        <a href="{% url 'website:formKonsultasi' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
-                            <i class="fas fa-plus"></i>
-                        </a>
-                    {% endif %}
-                {% endif %}
             </div>
         </div>
 
@@ -774,17 +755,8 @@ body {
                 <thead>
                     <tr>
                         <th style="width: 5%;">#</th>
-                        <th style="width: 12%;">Penulis</th>
-                        <th style="width: 28%;">Judul</th>
-                        <th style="width: 12%;">
-                            {% if info == 'banom' %}
-                              Banom
-                            {% elif info == 'lembaga' %}
-                            Lembaga
-                            {% elif info == 'ranting' %}
-                            Ranting
-                            {% endif %}
-                        </th>
+                        <th style="width: 12%;">Nama</th>
+                        <th style="width: 28%;">No. WA</th>
                         <th style="width: 13%;">Tanggal</th>
                         {% if request.user.is_superuser %}
                         <th style="width: 20%; text-align: center;">Aksi</th>
@@ -798,18 +770,11 @@ body {
                             <td>{{ forloop.counter }}</td>
                             <td>
                                 <i class="fas fa-user-circle"></i>
-                                <span class="text-capitalize">{{ i.user }}</span>
-                            </td>
-                            <td title="{{ i.judul }}">
-                                {% if i.judul %}
-                                    <strong>{{ i.judul|truncatewords:8 }}</strong>
-                                {% else %}
-                                    <span style="color: var(--slate-400);">-</span>
-                                {% endif %}
+                                <span class="text-capitalize">{{ i.nama }}</span>
                             </td>
                             <td>
-                                {% if i.kategori %}
-                                    <span class="category-tag">{{ i.kategori }}</span>
+                                {% if i.nomor_wa %}
+                                    <span class="category-tag">{{ i.nomor_wa }}</span>
                                 {% else %}
                                     <span style="color: var(--slate-400);">-</span>
                                 {% endif %}
@@ -824,8 +789,7 @@ body {
                             {% if request.user.is_superuser %}
                             <td>
                                 <div class="btn-group">
-                                    {% if info == 'lembaga' %}
-                                        <a href="{% url 'website:editBeritaLembaga' %}?status=edit&id={{ i.id }}" 
+                                        <a href="{% url 'website:pesanForm' %}?status=edit&id={{ i.id }}" 
                                            class="btn btn-warning btn-sm" 
                                            title="Edit Berita">
                                             <i class="fas fa-edit"></i>
@@ -836,31 +800,6 @@ body {
                                                 title="Hapus Berita">
                                             <i class="fas fa-trash-alt"></i>
                                         </button>
-                                    {% elif info == 'banom' %}
-                                        <a href="{% url 'website:editBeritaBanom' %}?status=edit&id={{ i.id }}" 
-                                           class="btn btn-warning btn-sm" 
-                                           title="Edit Berita">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <button data-id="{{ i.id }}" 
-                                                data-info="{{info}}"
-                                                class="btn btn-danger btn-sm hapus" 
-                                                title="Hapus Berita">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </button>
-                                    {% elif info == 'ranting' %}
-                                        <a href="{% url 'website:editBeritaRanting' %}?status=edit&id={{ i.id }}" 
-                                           class="btn btn-warning btn-sm" 
-                                           title="Edit Berita">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <button data-id="{{ i.id }}" 
-                                                data-info="{{info}}"
-                                                class="btn btn-danger btn-sm hapus" 
-                                                title="Hapus Berita">
-                                            <i class="fas fa-trash-alt"></i>
-                                        </button>
-                                    {% endif %}
                                 </div>
                             </td>
                             {% endif %}
@@ -961,16 +900,7 @@ document.querySelectorAll('.hapus').forEach(btn => {
     btn.addEventListener('click', function() {
         const idData = this.dataset.id;
         const info = this.dataset.info;
-        let urlHapus;
-        console.log(info);
-        console.log('hapus data berita');
-        if (info === 'lembaga') {
-            urlHapus = '/hapus/data/berita/lembaga/';
-        } else if (info === 'banom') {
-            urlHapus = '/hapus/data/berita/banom/';
-        } else if (info === 'ranting'){
-            urlHapus = '/hapus/data/berita/ranting/';
-        }
+        const urlHapus = "/hapus/pesan/user/";
         const button = this;
 
         swal.fire({

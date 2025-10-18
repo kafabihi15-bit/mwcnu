@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 {% load static %}
 
 {% block head %}
@@ -292,7 +292,7 @@
     </div>
 
     <section class="form-container">
-        <form id="{{ status_id }}" action="{{ urlForm }}" method="post" enctype="multipart/form-data" novalidate>
+        <form id="{{ status_id }}" action="{{ urlForm }}" method="post" novalidate>
             {% csrf_token %}
             {% for field in form %}
                 {% if field.name != 'status' %}
@@ -334,23 +334,11 @@
             {% endfor %}
 
             <div class="form-actions">
-
-                <button class="tombol tombol-save save simpan" type="submit" data-nama="simpan">
+                <button class="tombol tombol-save save simpan" type="submit" >
                     <i class="fas fa-save"></i> Simpan Draf
                 </button>
-
-                {% if statusForm == 'update' %}
-                <button class="tombol tombol-publish publish d-none" type="submit" data-nama="publish">
-                    <i class="fas fa-rocket"></i> Publish
-                </button>
-                {% else %}
-                <button class="tombol tombol-publish publish" type="submit" data-nama="publish">
-                    <i class="fas fa-rocket"></i> Publish
-                </button>
-                {% endif %}
-
-                <a href="{% url 'berita:data-berita-all' %}" class="tombol tombol-batal">
-                    <i class="fas fa-times"></i> Batal
+                <a href="" id="kembali" class="tombol tombol-batal">
+                    <i class="fas fa-times"></i> Kembali
                 </a>
             </div>
         </form>
@@ -359,15 +347,17 @@
 
 <script>
 /* === PREVIEW FILE === */
-document.querySelectorAll('input[type="file"]').forEach(input => {
-    input.addEventListener('change', function() {
-        const preview = this.parentElement.querySelector('.file-preview');
-        if (this.files.length > 0) {
-            const file = this.files[0];
-            const size = (file.size / 1024 / 1024).toFixed(2);
-            preview.textContent = `✓ ${file.name} (${size} MB)`;
-            preview.style.display = 'block';
-        }
+document.addEventListener('DOMContentLoaded', function(){
+    document.querySelectorAll('input[type="file"]').forEach(input => {
+        input.addEventListener('change', function() {
+            const preview = this.parentElement.querySelector('.file-preview');
+            if (this.files.length > 0) {
+                const file = this.files[0];
+                const size = (file.size / 1024 / 1024).toFixed(2);
+                preview.textContent = `✓ ${file.name} (${size} MB)`;
+                preview.style.display = 'block';
+            }
+        });
     });
 });
 </script>
@@ -382,144 +372,44 @@ document.getElementById('{{ status_id }}').addEventListener('submit', function(e
         CKEDITOR.instances[instance].updateElement();
     }
 
-    // ambil field
-    const judul = document.querySelector("#id_judul")?.value.trim() || "";
-    const kategori = document.querySelector("#id_kategori")?.value.trim() || "";
-    const isi = CKEDITOR.instances["id_isi"].getData().trim();
-    const foto = document.querySelector("[name=gambar_1]").files[0];
-    const statusForm = document.getElementById("{{statusForm}}").dataset.status;
-
-     if (!judul) {
-        Swal.fire({
-            icon: "warning",
-            title: "Form tidak valid",
-            text: "Judul berita wajib diisi!",
-        });
-        return;
-    }
-
-    if (!kategori) {
-        Swal.fire({
-            icon: "warning",
-            title: "Form tidak valid",
-            text: "Kategori berita wajib diisi!",
-        });
-        return;
-    }
-
-    if (statusForm !== "update") {
-        if (!foto) {
-            Swal.fire({
-                icon: "warning",
-                title: "Form tidak valid",
-                text: "Gambar berita tidak boleh kosong!",
-            });
-            return;
-        }
-    }
-
-    if (!isi) {
-        Swal.fire({
-            icon: "warning",
-            title: "Form tidak valid",
-            text: "Isi berita tidak boleh kosong!",
-        });
-        return;
-    }
-
-    const tombol = e.submitter.dataset.nama;
     const form = e.target;
     const formData = new FormData(form);
-    formData.append('aksi', tombol);
 
-    if (tombol === 'publish') {
-        Swal.fire({
-            icon: 'question',
-            title: 'Konfirmasi',
-            text: 'Apakah Anda yakin ingin langsung mempublikasikan berita ini?',
-            showCancelButton: true,
-            confirmButtonText: 'Ya, Publikasikan',
-            cancelButtonText: 'Batal',
-        }).then((result) => {
-            if (result.isConfirmed) {
-                fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (data.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Berhasil!',
-                            text: data.message || "Data berhasil disimpan",
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
-                            window.location.reload();
-                        });
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Gagal!',
-                            text: data.message || "Data gagal disimpan",
-                        });
-                    }
-                })
-                .catch(err => {
-                    console.error(err);
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error!',
-                        text: "Terjadi kesalahan koneksi.",
-                    });
-                });
-            }
-        })
-    } else{
-        fetch(form.action, {
-            method: 'POST',
-            body: formData,
-            headers: { 'X-Requested-With': 'XMLHttpRequest' }
-        })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Berhasil!',
-                    text: data.message || "Data berhasil disimpan",
-                    showConfirmButton: false,
-                    timer: 2000
-                }).then(() => {
-                    if (statusForm === "update"){
-                        window.location.reload();
-                       } 
-                       this.reset();
-                       CKEDITOR.instances["id_isi"].setData('');
-                });
-            } else {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Gagal!',
-                    text: data.message || "Data gagal disimpan",
-                });
-            }
-        })
-        .catch(err => {
-            console.error(err);
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: data.message || "Data berhasil disimpan",
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => {
+                this.reset();
+                CKEDITOR.instances["id_isi"].setData('');
+            });
+        } else {
             Swal.fire({
                 icon: 'error',
-                title: 'Error!',
-                text: "Terjadi kesalahan koneksi.",
+                title: 'Gagal!',
+                text: data.message || "Data gagal disimpan",
             });
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error!',
+            text: "Terjadi kesalahan koneksi.",
         });
-    }
+    });
 });
 
 </script>
-
-
-
 {% endblock content %}

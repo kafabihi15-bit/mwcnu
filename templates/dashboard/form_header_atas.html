@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 {% block content %}
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
@@ -328,7 +328,7 @@
     <article class="header-edit-card">
         <h1 class="header-edit-title">Edit Header</h1>
         <p class="header-edit-subtitle">Kelola informasi header website Anda</p>
-        <form action="{% url 'website:edit-header' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
+        <form action="{% url 'website:HeaderAtas' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
             {% csrf_token %}
             <div id="formFields">
                 {{ form.as_p }}
@@ -405,12 +405,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
-        if (submitButton.disabled) {
-            e.preventDefault();
-            return;
-        }
-        submitButton.disabled = true;
-        buttonText.innerHTML = `<div class="header-loading"><div class="header-spinner"></div><span>Menyimpan...</span></div>`;
 
         const form = document.getElementById('headerEditForm');
         const formData = new FormData(form);
@@ -428,8 +422,16 @@ document.addEventListener('DOMContentLoaded', function() {
                     title:'Berhasil',
                     text:data.message
                 }).then(() => {
-                    window.location.reload();
+                    window.location.reload();   
                 });
+            } else{
+                swal.fire({
+                    icon:'error',
+                    title:'Gagal',
+                    text:data.message
+                }).then(() => {
+                    this.reset();
+                })
             }
         })
     });

@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 {% block content %}
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
@@ -223,7 +223,8 @@
         }
     }
 
-/* ================== DARK MODE FIX ================== */
+
+    /* ================== DARK MODE FIX ================== */
 
 /* Container background dark */
 .header-edit-main.header-dark-theme {
@@ -327,15 +328,16 @@
     <article class="header-edit-card">
         <h1 class="header-edit-title">Edit Header</h1>
         <p class="header-edit-subtitle">Kelola informasi header website Anda</p>
-        <form action="{% url 'website:edit-logo' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
+        <form action="{% url 'website:edit-header' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
             {% csrf_token %}
             <div id="formFields">
-                {{ form }}
+                {{ form.as_p }}
             </div>
             <div class="header-submit-wrapper">
-                <button class="btn btn-success px-2 mt-3" type="submit" id="submitButton">
+                <button class="btn btn-success px-2" type="submit" id="submitButton">
                     <span id="buttonText">Simpan</span>
                 </button>
+                <button class="btn btn-success" onclick="kembali()">Kembali</button>
             </div>
         </form>
     </article>
@@ -360,6 +362,11 @@
   });
 </script>
 
+<script>
+ function kembali() {
+     window.location.href = "{% url 'website:dasboard-admin' %}";
+ }
+</script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const headerContainer = document.querySelector('.header-bg-container');

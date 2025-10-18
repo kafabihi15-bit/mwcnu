@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 
 {% block head %}
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -737,7 +737,7 @@ body {
     <div class="card-berita" id="card-berita">
         <div class="header-berita">
             <div class="header-left">
-                <h1><i class="fas fa-newspaper"></i>List Pesan  </h1>
+                <h1><i class="fas fa-newspaper"></i>Data Berita </h1>
                 <div class="count-badge">
                     <i class="fas fa-list"></i> 
                     Total: <strong>{{ countBerita }}</strong>
@@ -747,6 +747,11 @@ body {
                     <div class="search-box">
                         <input type="text" id="searchInput" placeholder="Cari berita...">
                     </div>
+                {% if request.user.is_superuser %}
+                        <a href="{% url 'berita:formKajian' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                {% endif %}
             </div>
         </div>
 
@@ -755,8 +760,10 @@ body {
                 <thead>
                     <tr>
                         <th style="width: 5%;">#</th>
-                        <th style="width: 12%;">Nama</th>
-                        <th style="width: 28%;">No. WA</th>
+                        <th style="width: 12%;">Penulis</th>
+                        <th style="width: 28%;">Judul</th>
+                        <th style="width: 5%;">Lokasi</th>
+                        <th style="width: 12%; text-align: center;">Views</th>
                         <th style="width: 13%;">Tanggal</th>
                         {% if request.user.is_superuser %}
                         <th style="width: 20%; text-align: center;">Aksi</th>
@@ -770,15 +777,23 @@ body {
                             <td>{{ forloop.counter }}</td>
                             <td>
                                 <i class="fas fa-user-circle"></i>
-                                <span class="text-capitalize">{{ i.nama }}</span>
+                                <span class="text-capitalize">{{ i.user }}</span>
                             </td>
-                            <td>
-                                {% if i.nomor_wa %}
-                                    <span class="category-tag">{{ i.nomor_wa }}</span>
+                            <td title="{{ i.judul }}">
+                                {% if i.judul %}
+                                    <strong>{{ i.judul|truncatewords:8 }}</strong>
                                 {% else %}
                                     <span style="color: var(--slate-400);">-</span>
                                 {% endif %}
                             </td>
+                            <td style="padding: 0px;" class="p-0">
+                                {% if i.lokasi %}
+                                    <span class="category-tag">{{ i.lokasi }}</span>
+                                {% else %}
+                                    <span style="color: var(--slate-400);">-</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center">{{ i.view }}</td>
                             <td>
                                 {% if i.tanggal %}
                                     {{ i.tanggal|date:"d M Y" }}
@@ -789,7 +804,7 @@ body {
                             {% if request.user.is_superuser %}
                             <td>
                                 <div class="btn-group">
-                                        <a href="{% url 'website:pesanForm' %}?status=edit&id={{ i.id }}" 
+                                        <a href="{% url 'berita:editKajian' %}?status=edit&id={{ i.id }}" 
                                            class="btn btn-warning btn-sm" 
                                            title="Edit Berita">
                                             <i class="fas fa-edit"></i>
@@ -899,8 +914,9 @@ document.addEventListener('DOMContentLoaded', function() {
 document.querySelectorAll('.hapus').forEach(btn => {
     btn.addEventListener('click', function() {
         const idData = this.dataset.id;
-        const info = this.dataset.info;
-        const urlHapus = "/hapus/pesan/user/";
+        
+        const urlHapus = '/berita/hapus/kajian/user/';
+        
         const button = this;
 
         swal.fire({

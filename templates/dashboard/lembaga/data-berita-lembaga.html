@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 
 {% block head %}
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -53,7 +53,7 @@ html, body {
 
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e0e7ff 100%);
+    background-color: white;
     min-height: 100vh;
     color: var(--slate-700);
 }
@@ -108,11 +108,26 @@ body {
 .header-right {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.4rem;
     flex-wrap: wrap;
     justify-content: flex-end;
 }
-
+.header-right .search-box{
+    border-radius: 10px;
+}
+#searchInput{
+    border: 1px solid var(--slate-200);
+    padding: 5px;
+    border-radius: 10px;
+}
+#searchInput::placeholder{
+    color: var(--slate-400);
+}
+#searchInput:focus{
+    outline: none;
+    border-color: rgb(0, 192, 105);
+    box-shadow: 0 0 15px 2px rgba(0, 255, 140, 0.2);
+}
 .card-berita h1 {
     font-size: 2rem;
     font-weight: 700;
@@ -660,6 +675,9 @@ body {
     .header-right {
         gap: 0.5rem;
     }
+    .containerBerita{
+        padding: 0;
+    }
 
     .btn-icon {
         width: 38px;
@@ -719,21 +737,35 @@ body {
     <div class="card-berita" id="card-berita">
         <div class="header-berita">
             <div class="header-left">
-                <h1><i class="fas fa-newspaper"></i>Data Berita</h1>
+                <h1><i class="fas fa-newspaper"></i>Data Berita </h1>
                 <div class="count-badge">
                     <i class="fas fa-list"></i> 
                     Total: <strong>{{ countBerita }}</strong>
                 </div>
             </div>
             <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Cari berita...">
+                    </div>
                 {% if request.user.is_superuser %}
-                <a href="{% url 'berita:form-berita' %}?status=add" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
-                    <i class="fas fa-plus"></i>
-                </a>
+                    {% if info == 'lembaga' %}
+                        <a href="{% url 'website:berita_lembaga' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    {% elif info == 'banom' %}
+                        <a href="{% url 'website:beritaBanom' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    {% elif info == 'ranting' %}
+                        <a href="{% url 'website:beritaRanting' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    {% elif info == 'konsultasi' %}
+                        <a href="{% url 'website:formKonsultasi' %}" class="btn btn-primary btn-icon" title="Tambah Berita Baru">
+                            <i class="fas fa-plus"></i>
+                        </a>
+                    {% endif %}
                 {% endif %}
-                <button type="button" class="btn btn-warning btn-icon btn-cari" title="Cari Berita">
-                    <i class="fas fa-search"></i>
-                </button>
             </div>
         </div>
 
@@ -744,18 +776,25 @@ body {
                         <th style="width: 5%;">#</th>
                         <th style="width: 12%;">Penulis</th>
                         <th style="width: 28%;">Judul</th>
-                        <th style="width: 12%;">Kategori</th>
+                        <th style="width: 12%;">
+                            {% if info == 'banom' %}
+                              Banom
+                            {% elif info == 'lembaga' %}
+                            Lembaga
+                            {% elif info == 'ranting' %}
+                            Ranting
+                            {% endif %}
+                        </th>
                         <th style="width: 13%;">Tanggal</th>
-                        <th style="width: 10%;">Status</th>
                         {% if request.user.is_superuser %}
-                        <th style="width: 20%;">Aksi</th>
+                        <th style="width: 20%; text-align: center;">Aksi</th>
                         {% endif %}
                     </tr>
                 </thead>
                 <tbody>
                     {% if page_obj %}
                         {% for i in page_obj %}
-                        <tr class="column-berita">
+                        <tr>
                             <td>{{ forloop.counter }}</td>
                             <td>
                                 <i class="fas fa-user-circle"></i>
@@ -777,49 +816,51 @@ body {
                             </td>
                             <td>
                                 {% if i.tanggal %}
-                                    <i class="fas fa-calendar-alt"></i>
                                     {{ i.tanggal|date:"d M Y" }}
                                 {% else %}
                                     <span style="color: var(--slate-400);">-</span>
                                 {% endif %}
                             </td>
-                            <td>
-                                {% if i.status %}
-                                    <span class="badge badge-success">
-                                        <i class="fas fa-check-circle"></i> Aktif
-                                    </span>
-                                {% else %}
-                                    <span class="badge badge-danger">
-                                        <i class="fas fa-times-circle"></i> Inaktif
-                                    </span>
-                                {% endif %}
-                            </td>
                             {% if request.user.is_superuser %}
                             <td>
                                 <div class="btn-group">
-                                    <a href="{% url 'berita:form-berita' %}?status=edit&id={{ i.id }}" 
-                                       class="btn btn-warning btn-sm" 
-                                       title="Edit Berita">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                    {% if i.status %}
+                                    {% if info == 'lembaga' %}
+                                        <a href="{% url 'website:editBeritaLembaga' %}?status=edit&id={{ i.id }}" 
+                                           class="btn btn-warning btn-sm" 
+                                           title="Edit Berita">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
                                         <button data-id="{{ i.id }}" 
-                                                class="btn btn-primary btn-sm unpublish" 
-                                                title="Unpublish">
-                                            <i class="fas fa-eye-slash"></i>
+                                                data-info="{{info}}"
+                                                class="btn btn-danger btn-sm hapus" 
+                                                title="Hapus Berita">
+                                            <i class="fas fa-trash-alt"></i>
                                         </button>
-                                    {% else %}
+                                    {% elif info == 'banom' %}
+                                        <a href="{% url 'website:editBeritaBanom' %}?status=edit&id={{ i.id }}" 
+                                           class="btn btn-warning btn-sm" 
+                                           title="Edit Berita">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
                                         <button data-id="{{ i.id }}" 
-                                                class="btn btn-primary btn-sm publish" 
-                                                title="Publish">
-                                            <i class="fas fa-eye"></i>
+                                                data-info="{{info}}"
+                                                class="btn btn-danger btn-sm hapus" 
+                                                title="Hapus Berita">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    {% elif info == 'ranting' %}
+                                        <a href="{% url 'website:editBeritaRanting' %}?status=edit&id={{ i.id }}" 
+                                           class="btn btn-warning btn-sm" 
+                                           title="Edit Berita">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button data-id="{{ i.id }}" 
+                                                data-info="{{info}}"
+                                                class="btn btn-danger btn-sm hapus" 
+                                                title="Hapus Berita">
+                                            <i class="fas fa-trash-alt"></i>
                                         </button>
                                     {% endif %}
-                                    <button data-id="{{ i.id }}" 
-                                            class="btn btn-danger btn-sm hapus" 
-                                            title="Hapus Berita">
-                                        <i class="fas fa-trash-alt"></i>
-                                    </button>
                                 </div>
                             </td>
                             {% endif %}
@@ -835,7 +876,6 @@ body {
                         </td>
                     </tr>
                     {% endif %}
-                    <h4 id="noResultMessage" class="no-result" style="display:none;">Berita tidak ditemukan...</h4>
                 </tbody>
             </table>
         </div>
@@ -876,28 +916,19 @@ body {
                 {% endfor %}
 
                 {% if page_obj.has_next %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.next_page_number }}" title="Halaman Berikutnya">
-                        <i class="fas fa-chevron-right"></i>
-                    </a>
-                </li>
-                {% else %}
-                <li class="page-item disabled">
-                    <span class="page-link"><i class="fas fa-chevron-right"></i></span>
-                </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}" title="Halaman Berikutnya">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </li>
+                    {% else %}
+                    <li class="page-item disabled">
+                        <span class="page-link"><i class="fas fa-chevron-right"></i></span>
+                    </li>
                 {% endif %}
             </ul>
         </div>
         {% endif %}
-
-        <div class="action-footer">
-            <a href="{% url 'berita:data-berita-user' %}" class="btn btn-success">
-                <i class="fas fa-pen-fancy"></i> Tulisan Saya
-            </a>
-            <a href="{% url 'berita:data-galery' %}" class="btn btn-success">
-                <i class="fas fa-images"></i> Data Galery
-            </a>
-        </div>
     </div>
 </main>
 
@@ -925,139 +956,21 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
-const btnCari = document.querySelector('.btn-cari');
-btnCari.addEventListener('click', function(e) {
-    e.preventDefault();
-    window.location.href = "{% url 'berita:cari-berita' %}";
-});
-
-// Publish
-document.querySelectorAll('.publish').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const idData = this.dataset.id;
-        const urlPublish = '/berita/publish-berita/';
-        const button = this;
-
-        swal.fire({
-            icon: 'question',
-            title: 'Publikasikan Berita?',
-            text: 'Berita akan menjadi terlihat oleh publik.',
-            showCancelButton: true,
-            confirmButtonColor: '#059669',
-            cancelButtonColor: '#94a3b8',
-            confirmButtonText: 'Ya, publikasikan',
-            cancelButtonText: 'Batal'
-        }).then(result => {
-            if (result.isConfirmed) {
-                button.innerHTML = '<span class="spinner"></span>';
-                
-                fetch(urlPublish, {
-                    method: 'POST',
-                    body: JSON.stringify({'id': idData}),
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': '{{ csrf_token }}'
-                    }
-                }).then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                                                swal.fire({
-                            icon: 'success',
-                            title: 'Berhasil!',
-                            text: 'Berita berhasil dipublikasikan.',
-                            timer: 2000,
-                            showConfirmButton: false
-                        }).then(() => {
-                            location.reload();
-                        });
-                    } else {
-                        swal.fire({
-                            icon: 'error',
-                            title: 'Gagal!',
-                            text: 'Terjadi kesalahan saat mempublikasikan berita.',
-                        });
-                        button.innerHTML = '<i class="fas fa-eye"></i>';
-                    }
-                })
-                .catch(() => {
-                    swal.fire({
-                        icon: 'error',
-                        title: 'Error!',
-                        text: 'Tidak dapat menghubungi server.',
-                    });
-                    button.innerHTML = '<i class="fas fa-eye"></i>';
-                });
-            }
-        });
-    });
-});
-
-// Unpublish
-document.querySelectorAll('.unpublish').forEach(btn => {
-    btn.addEventListener('click', function() {
-        const idData = this.dataset.id;
-        const urlUnpublish = '/berita/unpublish-berita/';
-        const button = this;
-
-        swal.fire({
-            icon: 'warning',
-            title: 'Nonaktifkan Berita?',
-            text: 'Berita tidak akan terlihat oleh publik.',
-            showCancelButton: true,
-            confirmButtonColor: '#dc2626',
-            cancelButtonColor: '#94a3b8',
-            confirmButtonText: 'Ya, nonaktifkan',
-            cancelButtonText: 'Batal'
-        }).then(result => {
-            if (result.isConfirmed) {
-                button.innerHTML = '<span class="spinner"></span>';
-
-                fetch(urlUnpublish, {
-                    method: 'POST',
-                    body: JSON.stringify({'id': idData}),
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': '{{ csrf_token }}'
-                    }
-                }).then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        swal.fire({
-                            icon: 'success',
-                            title: 'Berhasil!',
-                            text: 'Berita berhasil dinonaktifkan.',
-                            timer: 2000,
-                            showConfirmButton: false
-                        }).then(() => {
-                            location.reload();
-                        });
-                    } else {
-                        swal.fire({
-                            icon: 'error',
-                            title: 'Gagal!',
-                            text: 'Terjadi kesalahan saat menonaktifkan berita.',
-                        });
-                        button.innerHTML = '<i class="fas fa-eye-slash"></i>';
-                    }
-                })
-                .catch(() => {
-                    swal.fire({
-                        icon: 'error',
-                        title: 'Error!',
-                        text: 'Tidak dapat menghubungi server.',
-                    });
-                    button.innerHTML = '<i class="fas fa-eye-slash"></i>';
-                });
-            }
-        });
-    });
-});
-
 // Hapus
 document.querySelectorAll('.hapus').forEach(btn => {
     btn.addEventListener('click', function() {
         const idData = this.dataset.id;
-        const urlHapus = '/berita/hapus-berita/';
+        const info = this.dataset.info;
+        let urlHapus;
+        console.log(info);
+        console.log('hapus data berita');
+        if (info === 'lembaga') {
+            urlHapus = '/hapus/data/berita/lembaga/';
+        } else if (info === 'banom') {
+            urlHapus = '/hapus/data/berita/banom/';
+        } else if (info === 'ranting'){
+            urlHapus = '/hapus/data/berita/ranting/';
+        }
         const button = this;
 
         swal.fire({
@@ -1114,4 +1027,66 @@ document.querySelectorAll('.hapus').forEach(btn => {
     });
 });
 </script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+
+    // buat atau ambil elemen pesan no-result (satu row di tbody)
+    function ensureNoResultRow() {
+        const tbody = document.querySelector('.table tbody');
+        let noResultRow = tbody.querySelector('.no-result-row');
+        if (!noResultRow) {
+            noResultRow = document.createElement('tr');
+            noResultRow.className = 'no-result-row';
+            noResultRow.style.display = 'none';
+            noResultRow.innerHTML = `
+                <td colspan="${document.querySelectorAll('.table thead th').length}">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <p>Tidak ada hasil pencarian</p>
+                    </div>
+                </td>`;
+            tbody.appendChild(noResultRow);
+        }
+        return noResultRow;
+    }
+
+    const noResultRow = ensureNoResultRow();
+
+    function filterBerita() {
+        const keyword = (searchInput.value || '').trim().toLowerCase();
+        // ambil baris-data (exclude .no-result-row)
+        const rows = Array.from(document.querySelectorAll('.table tbody tr'))
+                        .filter(r => !r.classList.contains('no-result-row'));
+
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            // ambil teks dari kolom penting (penulis, judul, kategori)
+            const penulis = (row.cells[1]?.textContent || '').toLowerCase();
+            const judul  = (row.cells[2]?.textContent || '').toLowerCase();
+            const kategori = (row.cells[3]?.textContent || '').toLowerCase();
+
+            const match = !keyword || penulis.includes(keyword) || judul.includes(keyword) || kategori.includes(keyword);
+
+            row.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+        });
+
+        // tampilkan baris "tidak ada hasil" bila perlu
+        noResultRow.style.display = visibleCount === 0 ? '' : 'none';
+    }
+
+    if (searchInput) {
+        // filter saat mengetik (debounce ringan agar tidak terlalu sering)
+        let debounceTimer = null;
+        searchInput.addEventListener('input', function () {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(filterBerita, 120);
+        });
+    }
+});
+</script>
+
 {% endblock content %}

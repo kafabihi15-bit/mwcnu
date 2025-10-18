@@ -1,4 +1,4 @@
-{% extends "dasboard/index_user.html" %}
+{% extends "dashboard/index_user.html" %}
 {% load static %}
 
 {% block head %}
@@ -137,7 +137,12 @@
     .file-input-wrapper input[type="file"] {
         display: none;
     }
-
+    .file-input-wrapper input[type="checkbox"] {
+        display: none;
+    }
+    .file-input-wrapper label[for="gambar-clear_id"] {
+        display: none;        
+    }
     .file-input-label {
         display: flex;
         align-items: center;
@@ -292,7 +297,7 @@
     </div>
 
     <section class="form-container">
-        <form id="{{ status_id }}" action="{{ urlForm }}" method="post" novalidate>
+        <form id="{{ status_id }}" action="{{ urlForm }}" method="post" enctype="multipart/form-data" novalidate>
             {% csrf_token %}
             {% for field in form %}
                 {% if field.name != 'status' %}
@@ -334,7 +339,7 @@
             {% endfor %}
 
             <div class="form-actions">
-                <button class="tombol tombol-save save simpan" type="submit" >
+                <button class="tombol tombol-save save simpan" type="submit" data-nama="simpan">
                     <i class="fas fa-save"></i> Simpan Draf
                 </button>
                 <a href="" id="kembali" class="tombol tombol-batal">
@@ -346,34 +351,85 @@
 </div>
 
 <script>
+    document.addEventListener("DOMContentLoaded", function(){
+        document.getElementById("kembali").addEventListener('click', function(e){
+            e.preventDefault();
+            window.history.back();
+        })
+    })
+</script>
+
+<script>
 /* === PREVIEW FILE === */
-document.addEventListener('DOMContentLoaded', function(){
-    document.querySelectorAll('input[type="file"]').forEach(input => {
-        input.addEventListener('change', function() {
-            const preview = this.parentElement.querySelector('.file-preview');
-            if (this.files.length > 0) {
-                const file = this.files[0];
-                const size = (file.size / 1024 / 1024).toFixed(2);
-                preview.textContent = `✓ ${file.name} (${size} MB)`;
-                preview.style.display = 'block';
-            }
-        });
+document.querySelectorAll('input[type="file"]').forEach(input => {
+    input.addEventListener('change', function() {
+        const preview = this.parentElement.querySelector('.file-preview');
+        if (this.files.length > 0) {
+            const file = this.files[0];
+            const size = (file.size / 1024 / 1024).toFixed(2);
+            preview.textContent = `✓ ${file.name} (${size} MB)`;
+            preview.style.display = 'block';
+        }
     });
 });
 </script>
 
 <script>
-/* === SUBMIT FORM DENGAN FETCH & SWEETALERT === */
 document.getElementById('{{ status_id }}').addEventListener('submit', function(e) {
     e.preventDefault();
 
-    // Update semua CKEditor ke textarea
     for (let instance in CKEDITOR.instances) {
         CKEDITOR.instances[instance].updateElement();
     }
 
+    const judul = document.querySelector("#id_judul")?.value.trim() || "";
+    const kategori = document.querySelector("#id_kategori")?.value.trim() || "";
+    const isi = CKEDITOR.instances["id_isi"].getData().trim();
+    const foto = document.querySelector("[name=gambar]").files[0];
+    const statusForm = document.getElementById("{{statusForm}}").dataset.status;
+
+     if (!judul) {
+        Swal.fire({
+            icon: "warning",
+            title: "Form tidak valid",
+            text: "Judul berita wajib diisi!",
+        });
+        return;
+    }
+
+    if (!kategori) {
+        Swal.fire({
+            icon: "warning",
+            title: "Form tidak valid",
+            text: "Kategori berita wajib diisi!",
+        });
+        return;
+    }
+
+    if (statusForm !== "update") {
+        if (!foto) {
+            Swal.fire({
+                icon: "warning",
+                title: "Form tidak valid",
+                text: "Gambar berita tidak boleh kosong!",
+            });
+            return;
+        }
+    }
+
+    if (!isi) {
+        Swal.fire({
+            icon: "warning",
+            title: "Form tidak valid",
+            text: "Isi berita tidak boleh kosong!",
+        });
+        return;
+    }
+
+    const tombol = e.submitter.dataset.nama;
     const form = e.target;
     const formData = new FormData(form);
+    formData.append('aksi', tombol);
 
     fetch(form.action, {
         method: 'POST',
@@ -389,9 +445,12 @@ document.getElementById('{{ status_id }}').addEventListener('submit', function(e
                 text: data.message || "Data berhasil disimpan",
                 showConfirmButton: false,
                 timer: 2000
-            }).then(() => {
-                this.reset();
-                CKEDITOR.instances["id_isi"].setData('');
+            }).then(() => { 
+                if (statusForm !== "update") {
+                    this.reset();
+                    CKEDITOR.instances["id_isi"].setData('');
+                } 
+            
             });
         } else {
             Swal.fire({
