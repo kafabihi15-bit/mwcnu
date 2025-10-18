@@ -1,0 +1,470 @@
+{% extends "dasboard/index_user.html" %}
+{% load static %}
+{% block head %}
+{{ block.super }}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+{{ form.media }}
+{% endblock head %}
+
+{% block content %}
+<style>
+:root {
+    --bg-dark:rgb(0, 233, 167);
+    --primary: #4e73df;
+    --primary-hover: #2e59d9;
+    --secondary: #858796;
+    --light: #f8f9fc;
+    --danger: #e74a3b;
+    --danger-hover: #c0392b;
+    --warning: #f6c23e;
+    --warning-hover: #dda20a;
+    --shadow: rgba(0, 0, 0, 0.08);
+    --primary-green: #059669;
+    --secondary-green: #10b981;
+    --light-green: #d1fae5;
+    --dark-green: #047857;
+    --accent-green: #34d399;
+    --emerald-gradient: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+}
+
+/* Pagination */
+.pagination .page-item.active .page-link {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+.pagination .page-link {
+    color: var(--primary);
+    transition: all 0.3s ease;
+    border-radius: 50px;
+    padding: 6px 12px;
+    margin: 0 3px;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+}
+
+.pagination .page-link:hover {
+    background-color: #eaf2ff;
+    border-color: var(--primary);
+}
+
+/* Container dan Card */
+.containerBerita {
+    width: 100%;
+    padding: 2rem 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+    .card-berita {
+        width: 100%;
+        max-width: 1200px;
+        background-color: white;
+        border-left: 4px solid var(--dark-green);
+        border-radius: 10px;
+        box-shadow: 0 6px 18px var(--shadow);
+        padding: 2rem;
+        transition: 0.3s;
+        animation: fadeUp 0.6s ease;
+    }
+
+
+.card-berita h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin-bottom: 0.5rem;
+}
+
+#jumlahBrita {
+    cursor: no-drop;
+    font-size: 0.9rem;
+    border-radius: 30px;
+    padding: 5px 15px;
+}
+
+/* Tombol Aksi */
+.group-tombol {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    background-color: #047857;
+}
+
+.btn {
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 30px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    border-color: var(--dark-green);
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green);
+    border-color: var(--primary-hover);
+    color: white;
+}
+.btn-warning:hover {
+    background-color: var(--dark-green);
+    border-color: var(--dark-green);
+    color: white;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger-hover);
+    border-color: var(--danger-hover);
+}
+
+/* Tabel */
+.table thead th {
+    background-color: var(--primary-green);
+    color: white;
+    vertical-align: middle;
+    font-size: 0.95rem;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    font-size: 0.95rem;
+    background-color: #fff;
+}
+
+.table tbody tr {
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #eef6ff;
+    transform: scale(1.005);
+}
+
+.btn-group .btn {
+    min-width: 75px;
+    font-size: 0.85rem;
+    border-radius: 5px;
+}
+/* Modal */
+.modal-header {
+    background-image: linear-gradient(to right, var(--accent-green), var(--primary-green));
+    color: white;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+
+.modal-content {
+    border-radius: 0.5rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    animation: fadeInModal 0.4s ease-in-out;
+}
+
+.modal-footer button {
+    border-radius: 25px;
+}
+
+
+/*mode dark */
+ .containerBerita .card-berita.bg-dark{
+     color: white;
+     background-color: var(--bg-dark);
+     border-radius: 30px 0 0 30px;
+     box-shadow: 0 0 10px 1px var(--bg-dark);
+     border-left: 9px solid var(--bg-dark);
+ }
+ .containerBerita .card-berita.bg-dark h1{
+     color: white;
+ }
+
+ .containerBerita .card-berita.bg-dark .table tbody td{
+    background-color: transparent;
+    color: white;
+}
+
+
+
+/* Keyframe Animations */
+@keyframes fadeUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-berita {
+        padding: 1rem;
+    }
+    .btn-group .btn {
+        min-width: unset;
+    }
+    .table {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .card-berita h1 {
+        font-size: 1.2rem;
+    }
+    #jumlahBrita{
+        font-size: 0.5rem;
+    }
+}
+
+@media screen and (max-width: 355px) {
+    #jumlahBrita {
+        display: none;
+    }
+}
+
+
+.cke_image_resizer {
+    display: block !important;
+    background: red !important; /* Untuk debugging */
+}
+
+.cke_dialog {
+    z-index: 99999 !important;
+}
+
+.cke_dialog_background_cover {
+  z-index: 2049 !important;
+}
+
+</style>
+
+<main class="containerBerita">
+    <div class="card-berita" id="card-berita">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+            <div>
+                <h1>Tulisan | {{ user }}</h1>
+                <small id="jumlahBrita" class="btn btn-primary cu text-light">Jumlah | <strong>{{ countTulisan }}</strong></small>
+            </div>
+            <div class="btn-group group-tombol" role="group">
+                <a href="{% url 'berita:form-berita' %}?status=add" type="button" class="btn btn-primary btn-tambah">
+                    <i class="fa-solid fa-plus"></i> 
+                </a>
+                <button type="button" class="btn btn-warning btn-cari"> <i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle" style="min-width: 1000px;">
+                <thead class="table-secondary text-center">
+                    <tr>
+                        <th>#</th>
+                        <th>Judul</th>
+                        <th>Kategori</th>
+                        <th>tanggal</th>
+                        <th>Update</th>
+                        <th>Status</th>
+                        {% if request.user.is_authenticated %}
+                        <th>Aksi</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    {% if page_obj %}
+                    {% for i in page_obj %}
+                    <tr>
+                        <td class="text-center">{{ forloop.counter }}</td>
+                        <td class="text-start">
+                            {% if i.judul %}
+                            {{ i.judul }}
+                            {% else %}
+                            -
+                              
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if i.kategori %}
+                            {{ i.kategori }}
+                              {% else %}
+                              -
+                            {% endif %}    
+                        </td>
+                        <td>
+                            {% if i.tanggal %}
+                            {{ i.tanggal }}
+                            {% else %}
+                            -
+                              
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if i.update %}
+                            {{ i.update }}
+                            {% else %}      
+                            -
+                            {% endif %}
+                        </td>
+                        <td>{{ i.status }}</td>
+
+                        <td class="text-center">
+                            <div class="btn-group" role="group">
+                                <a href="{% url 'berita:form-berita' %}?status=edit&id={{ i.id }}" class="btn btn-warning btn-sm edit"><i class="fa-solid fa-marker"></i></a>
+                                <button data-id="{{ i.id }}"  class="btn btn-danger btn-sm hapus"><i class="fa-solid fa-trash"></i></button>
+                            </div>  
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-5 fs-4">Tidak ada data</td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+{% if page_obj.has_other_pages %}
+<nav aria-label="Pagination" class="mt-4 d-flex justify-content-center">
+    <ul class="pagination pagination-rounded shadow-sm">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+            </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">&laquo;</span></li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+            {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% elif num == 1 or num == page_obj.paginator.num_pages %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+            {% elif num == page_obj.number|add:"-3" or num == page_obj.number|add:"3" %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                <span aria-hidden="true">&raquo;</span>
+            </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">&raquo;</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+ <button class="btn btn-success mt-3" onclick="kembali()">Kembali</button>
+</div>
+</main>
+
+
+<script>
+    function kembali(){
+        window.history.back();
+    }
+  document.addEventListener('DOMContentLoaded', function () {
+    let savedTheme = localStorage.getItem('theme') || 'light';
+    const html = document.documentElement;
+    html.setAttribute('data-theme', savedTheme);
+    html.classList.remove('light', 'dark');
+    html.classList.add(savedTheme);
+    
+    if (savedTheme == 'dark') {
+         const contentTabel = document.getElementById('card-berita');
+         contentTabel.classList.add('bg-dark');
+        }
+  });
+</script>
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function () {
+        const tmbCaridata = document.querySelector('.btn-cari');
+        tmbCaridata.addEventListener('click',function(){
+            window.location.href = "{% url 'berita:cari-tulisan' %}"
+        })
+
+    const tmbHapus = document.querySelectorAll('.hapus');
+    tmbHapus.forEach(function (button) {
+        button.addEventListener('click',function(){
+            const idData = this.dataset.id;
+            const urlHapusData = '/berita/hapus-berita/user/';
+    
+            swal.fire({
+                title: 'Yakin?',
+                text: 'Data ini akan dihapus!',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal',
+            }).then(result => {
+                if (result.isConfirmed){
+                   fetch(urlHapusData, {
+                       method:'POST',
+                       body:JSON.stringify({
+                           'id':idData}),
+                       headers:{
+                           'Content-Type':'aplication/json',
+                           'X-CSRFToken':'{{ csrf_token }}',
+                       }
+                   }).then(response => response.json())
+                   .then(data => {
+                    if (data.success){
+                        window.location.reload();
+                    } else{
+                        window.location.reload();
+                    }
+                   })
+                   .catch(error => {
+                       swal.fire('Error', 'Terjadi kesalahan saat menghapus data.', 'error');
+                   })
+                }
+            })
+        })
+    })
+
+});
+
+</script>
+{% endblock content %}

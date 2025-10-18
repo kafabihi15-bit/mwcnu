@@ -1,0 +1,506 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<br><br><br>
+
+<style>
+:root {
+    --green: #2e7d32;
+    --green-light: #43a047;
+    --green-soft: #e8f5e9;
+    --text-dark: #333;
+    --text-light: #666;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(46, 125, 50, 0.1);
+    --shadow-hover: 0 12px 30px rgba(46, 125, 50, 0.2);
+}
+
+/* === BASE === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: var(--text-dark);
+    transition: background 0.3s, color 0.3s;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #000, #333);
+    color: #f4f4f4;
+}
+
+/* === CONTAINER === */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* === HEADING === */
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 2.5rem;
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    border-radius: 2px;
+}
+
+/* === BERITA UTAMA === */
+.newBerita {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: white;
+    border-radius: 24px;
+    overflow: hidden;
+    height: 460px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 3rem;
+}
+
+.newBerita:hover {
+    transform: scale(1.01);
+    box-shadow: var(--shadow-hover);
+}
+
+.newBerita img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.newBerita:hover img {
+    transform: scale(1.05);
+}
+
+.newBerita::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 55%;
+    background: linear-gradient(to top, rgba(46,139,87,0.95), rgba(0,0,0,0));
+}
+
+.newBerita .overlay-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px 30px;
+    z-index: 2;
+}
+
+.newBerita h5 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+.newBerita small {
+    display: block;
+    font-size: 0.95rem;
+    color: #e2f3e7;
+}
+
+/* === FILTER BAR === */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2.2rem;
+}
+
+.search-box input {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    min-width: 260px;
+    transition: all 0.3s ease;
+}
+.search-box input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 8px rgba(76,175,80,0.25);
+    outline: none;
+}
+
+.category-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 4px;
+}
+.category-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+.category-scroll::-webkit-scrollbar-thumb {
+    background: #a5d6a7;
+    border-radius: 10px;
+}
+.category-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding-bottom: 6px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch; /* penting untuk iOS */
+}
+
+.category-scroll::-webkit-scrollbar {
+    height: 6px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+    background: #a5d6a7;
+    border-radius: 10px;
+}
+
+/* Tambahan agar tombol tidak menyusut di layar kecil */
+.category-btn {
+    flex-shrink: 0; /* tombol tidak mengecil */
+    padding: 8px 16px;
+    background: var(--green-soft);
+    border: 1px solid #a5d6a7;
+    color: var(--green);
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap; /* biar teks tidak patah */
+}
+
+/* Agar bar-nya selalu bisa digeser di HP */
+@media (max-width: 768px) {
+    .category-scroll {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+    }
+}
+
+
+.category-btn {
+    padding: 8px 16px;
+    background: var(--green-soft);
+    border: 1px solid #a5d6a7;
+    color: var(--green);
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+.category-btn:hover,
+.category-btn.active {
+    background: var(--green);
+    color: #fff;
+}
+
+/* === GRID BERITA === */
+.berita {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* === CARD BERITA === */
+.card-berita-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.card-berita {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.card-berita:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card-berita:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.card-body {
+    padding: 18px 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 10px;
+    text-transform: capitalize;
+}
+
+.card-text {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #555;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+/* === NO RESULT === */
+.no-result {
+    text-align: center;
+    color: #777;
+    padding: 2rem 0;
+    font-style: italic;
+}
+
+/* === PAGINATION === */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.pagination {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.pagination li {
+    display: inline-block;
+}
+
+.pagination a, 
+.pagination span {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--green-light);
+    color: var(--green);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.pagination a:hover {
+    background: var(--green);
+    color: white;
+}
+
+.pagination .active span {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+}
+
+.pagination .disabled span {
+    color: #bbb;
+    border-color: #ddd;
+    cursor: not-allowed;
+}
+
+
+/* === RESPONSIVE === */
+@media (max-width: 992px) {
+    h1 { font-size: 2.2rem; }
+    .newBerita { height: 400px; }
+}
+@media (max-width: 768px) {
+    .filter-bar { flex-direction: column; align-items: stretch; }
+    .search-box input { width: 100%; }
+}
+@media (max-width: 500px) {
+    .newBerita { height: 320px; border-radius: 16px; }
+    .newBerita .overlay-content { padding: 20px 16px; }
+    .newBerita h5 { font-size: 1.3rem; }
+}
+</style>
+
+<div class="container">
+
+    {% if newBerita %}
+    <a href="{% url 'berita:detail-berita' %}?detail={{newBerita.id}}" class="newBerita">
+        <img src="{{ newBerita.gambar_1.url }}" alt="Berita Utama">
+        <div class="overlay-content">
+            <h5>{{ newBerita.judul }}</h5>
+            {% if newBerita.view %}
+            <small>👁️ {{ newBerita.view }} views</small>
+            {% endif %}
+        </div>
+    </a>
+    {% endif %}
+
+    {% if newBerita %}
+    <div class="filter-bar">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder=" Cari berita...">
+        </div>
+        <div class="category-scroll" id="categoryScroll">
+            <button class="category-btn active" data-category="all">Semua</button>
+            {% for kategori in kategori_berita %}
+            <button class="category-btn" data-category="{{ kategori }}">{{ kategori }}</button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <section class="berita" id="beritaList">
+        {% if page_obj %}
+        {% for item in page_obj %}
+        <a href="{% url 'berita:detail-berita' %}?detail={{item.id}}" 
+           class="card-berita-link" 
+           data-category="{{ item.kategori.kategori }}">
+            <div class="card-berita">
+                <img src="{{ item.gambar_1.url }}" class="card-img-top" alt="Gambar Berita">
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.judul }}</h5>
+                    <div class="card-footer">
+                        <span class="text-capitalize">
+                            <i class="fa-solid fa-user"></i> <i>{{ item.user.username }}</i>
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-calendar-days"></i> <i>{{ item.tanggal|date:"d F Y" }}</i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+        {% else %}
+        <h4 class="no-result">Tidak ada berita</h4>
+        {% endif %}
+    </section>
+
+    <h4 id="noResultMessage" class="no-result" style="display:none;">Berita tidak ditemukan...</h4>
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Page navigation" class="pagination-wrapper">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+            <li><a href="?page={{ page_obj.previous_page_number }}">&laquo; Sebelumnya</a></li>
+            {% else %}
+            <li class="disabled"><span>&laquo; Sebelumnya</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="active"><span>{{ num }}</span></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li><a href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li><a href="?page={{ page_obj.next_page_number }}">Selanjutnya &raquo;</a></li>
+            {% else %}
+            <li class="disabled"><span>Selanjutnya &raquo;</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('searchInput');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const cards = document.querySelectorAll('.card-berita-link');
+    const noResultMessage = document.getElementById('noResultMessage');
+
+    function filterNews() {
+        const keyword = searchInput.value.toLowerCase();
+        const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            const category = card.dataset.category.toLowerCase();
+            const matchSearch = text.includes(keyword);
+            const matchCategory = (activeCategory === 'all' || category === activeCategory.toLowerCase());
+
+            if (matchSearch && matchCategory) {
+                card.style.display = 'block';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        noResultMessage.style.display = visibleCount ? 'none' : 'block';
+    }
+
+    if (searchInput) searchInput.addEventListener('keyup', filterNews);
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterNews();
+        });
+    });
+
+    if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark');
+    }
+});
+</script>
+{% endblock content %}

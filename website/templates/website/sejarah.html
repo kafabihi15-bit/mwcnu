@@ -1,0 +1,463 @@
+{% extends "dasboard/index_user.html" %}
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+        --primary-green: #00ED6B;
+        --secondary-green: #00b353;
+        --dark-green: #016B47;
+        --light-green: #4DF0B8;
+        --accent-green: #7FFFD4;
+        --pure-white: #ffffff;
+        --off-white: #fafbfc;
+        --light-gray: #f8fafc;
+        --border-gray: #e2e8f0;
+        --text-dark: #1a202c;
+        --text-gray: #64748b;
+        --shadow-light: rgba(0, 237, 107, 0.1);
+        --shadow-medium: rgba(0, 237, 107, 0.2);
+        --shadow-dark: rgba(0, 107, 71, 0.3);
+        --glass-overlay: rgba(255, 255, 255, 0.85);
+        --dark-overlay: rgba(0, 237, 167, 0.15);
+        --border-radius: 16px;
+        --border-radius-lg: 24px;
+        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    .header-edit-main {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: auto;
+        padding: 3rem 2rem;
+        position: relative;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    .header-edit-main::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: 
+            radial-gradient(circle at 20% 30%, var(--shadow-light) 0%, transparent 60%),
+            radial-gradient(circle at 80% 70%, var(--shadow-light) 0%, transparent 60%),
+            linear-gradient(135deg, transparent 0%, rgba(0, 237, 107, 0.03) 100%);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .header-edit-main.header-bg-container {
+        background-image: url(/static/img/mejad.webp);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-blend-mode: overlay;
+    }
+
+    .header-edit-main.header-bg-container::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--glass-overlay);
+        backdrop-filter: blur(8px);
+        z-index: 2;
+    }
+
+    .header-edit-card {
+        background-color: #4DF0B8;
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 680px;
+        padding: 3rem 0rem;
+        background: var(--pure-white);
+        border-radius: var(--border-radius-lg);
+        border: 1px solid var(--border-gray);
+        box-shadow: 
+            0 20px 25px -5px rgba(0, 0, 0, 0.1),
+            0 10px 10px -5px rgba(0, 0, 0, 0.04),
+            0 0 0 1px rgba(255, 255, 255, 0.05);
+        animation: headerFadeInUp 0.6s ease-out;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: var(--transition);
+    }
+
+    @keyframes headerFadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-edit-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+        -webkit-background-clip: text;
+        color: transparent;
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.025em;
+    }
+
+    .header-edit-subtitle {
+        font-size: 1rem;
+        color: var(--text-gray);
+        text-align: center;
+        font-family: 'Inter', sans-serif;
+        margin-bottom: 2.5rem;
+    }
+
+    .header-form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+        width: 35rem;
+    }
+
+    .header-form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--text-dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .header-form-input,
+    .header-form-textarea,
+    .header-form-select,
+    .header-form-file {
+        width: 100%;
+        padding: 0.875rem 1rem;
+        border: 2px solid var(--border-gray);
+        border-radius: var(--border-radius);
+        background-color: var(--pure-white);
+        font-size: 0.95rem;
+        color: var(--text-dark);
+        transition: var(--transition);
+    }
+
+    .header-form-input:focus,
+    .header-form-textarea:focus,
+    .header-form-select:focus,
+    .header-form-file:focus {
+        outline: none;
+        border-color: var(--primary-green);
+        box-shadow: 0 0 0 3px var(--shadow-light);
+        transform: translateY(-1px);
+    }
+
+    .header-form-textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .header-form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.5rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        padding-right: 2.5rem;
+    }
+
+    /* Checkbox Styling */
+    .header-form-checkbox {
+        width: auto !important;
+        margin-right: 0.5rem;
+        transform: scale(1.2);
+        accent-color: var(--primary-green);
+        cursor: pointer;
+        display: none;
+    }
+    .header-form-group label{
+        display: none;
+    }
+    .header-form-group:has(.header-form-checkbox) .header-form-label {
+        display: flex;
+        align-items: center;
+    }
+
+    /* Success/Error States */
+    .header-form-success {
+        border-color: #10b981 !important;
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
+    }
+    .header-form-error {
+        border-color: #ef4444 !important;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+    }
+
+    /* CKEditor 4 & 5 placeholder */
+    .cke_editable::before,
+    .ck-editor__editable[role="textbox"]::before {
+        content: attr(data-placeholder);
+        color: var(--text-gray);
+        font-style: italic;
+        margin: 10px;
+        pointer-events: none;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.95rem;
+    }
+
+    @media screen and (max-width: 768px) {
+        .header-form-group{
+            width: 25rem;
+        }
+    }
+    @media screen and (max-width: 555px){
+        .header-form-group{
+            width: 19rem;
+        }
+        .header-edit-card{
+            background-color: transparent;
+            padding: 0rem;
+        }
+    }
+
+
+    /* ================== DARK MODE FIX ================== */
+
+/* Container background dark */
+.header-edit-main.header-dark-theme {
+    background: linear-gradient(135deg, var(--dark-bg-primary) 0%, var(--dark-bg-secondary) 100%);
+}
+.header-edit-main.header-dark-theme::before {
+    background: 
+        radial-gradient(circle at 20% 30%, var(--dark-shadow-green) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, var(--dark-shadow-green) 0%, transparent 60%),
+        linear-gradient(135deg, transparent 0%, rgba(34, 197, 94, 0.05) 100%);
+}
+.header-edit-main.header-dark-theme.header-bg-container::after {
+    background: var(--dark-glass-overlay);
+    backdrop-filter: blur(12px);
+}
+
+/* Card dark */
+.dark .header-edit-card {
+    background: var(--dark-surface-elevated) !important;
+    border: 1px solid var(--dark-border) !important;
+    box-shadow: 0 0 20px -1px var(--light-green) !important;
+}
+
+/* Typography dark */
+.dark .header-edit-subtitle { color: var(--dark-text-secondary); }
+.dark .header-form-label { color: var(--dark-text-primary); }
+
+/* Form fields dark */
+.dark .header-form-input,
+.dark .header-form-textarea,
+.dark .header-form-select,
+.dark .header-form-file {
+    background-color: var(--dark-surface);
+    border: 2px solid rgb(13, 204, 169);
+    color: var(--dark-text-primary);
+    box-shadow: 0 0 15px -5px rgb(13, 204, 169);
+
+}
+.dark .header-form-input::placeholder,
+.dark .header-form-textarea::placeholder {
+    color: var(--dark-text-muted);
+}
+.dark .header-form-input:focus,
+.dark .header-form-textarea:focus,
+.dark .header-form-select:focus,
+.dark .header-form-file:focus {
+    border-color: var(--dark-green-primary);
+    box-shadow: 0 0 0 3px var(--dark-shadow-green);
+    background-color: var(--dark-surface-elevated);
+    box-shadow: 0 0 15px -2px white;
+}
+
+/* Checkbox dark */
+.dark .header-form-checkbox {
+    accent-color: var(--dark-green-primary);
+    filter: brightness(1.1);
+}
+
+/* Success & error state */
+.dark .header-form-success {
+    border-color: var(--dark-green-primary) !important;
+    box-shadow: 0 0 0 3px var(--dark-shadow-green) !important;
+    background-color: var(--dark-surface-elevated) !important;
+}
+.dark .header-form-error {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 3px rgba(248,113,113,0.2) !important;
+    background-color: var(--dark-surface-elevated) !important;
+}
+
+/* Button dark */
+.dark .btn-success {
+    background: linear-gradient(135deg, var(--light-green), var(--secondary-green));
+    border: 1px solid var(--dark-green-primary);
+    color: white;
+    padding: 0.5rem 1rem
+}
+.dark .btn-success:hover {
+    border-color: var(--dark-green-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px var(--dark-shadow-green);
+}
+.dark .btn-success:disabled {
+    background: var(--dark-border);
+    border-color: var(--dark-border);
+    color: var(--dark-text-muted);
+    cursor: not-allowed;
+}
+
+/* Scrollbar dark */
+.dark .header-form-textarea::-webkit-scrollbar-thumb {
+    background: var(--dark-border);
+}
+.dark .header-form-textarea::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-border-light);
+}
+
+</style>
+
+<main class="container header-edit-main header-bg-container">
+    <article class="header-edit-card">
+        <h1 class="header-edit-title">Form Sejarah</h1>
+        <p class="header-edit-subtitle">Kelola informasi sejarah website Anda</p>
+        <form action="{% url 'website:form-sejarah' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
+            {% csrf_token %}
+            <div id="formFields">
+                {{ form.as_p }}
+            </div>
+            <div class="header-submit-wrapper">
+                <button class="btn btn-success px-2" type="submit" id="submitButton">
+                    <span id="buttonText">Simpan</span>
+                </button>
+                <button class="btn btn-success" onclick="kembali()">Kembali</button>
+            </div>
+        </form>
+    </article>
+</main>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    let savedTheme = localStorage.getItem('theme') || 'light';
+    const html = document.documentElement;
+    html.setAttribute('data-theme', savedTheme);
+    html.classList.remove('light', 'dark');
+    html.classList.add(savedTheme);
+    
+    if (savedTheme === 'dark'){
+        const headerContainer = document.querySelector('.header-edit-card');
+        headerContainer.classList.add('dark');
+    } else{
+        const headerContainer = document.querySelector('.header-edit-card');
+        headerContainer.classList.remove('dark');
+    }
+
+  });
+</script>
+
+<script>
+ function kembali() {
+     window.location.href = "{% url 'website:dasboard-admin' %}";
+ }
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const headerContainer = document.querySelector('.header-bg-container');
+    if (localStorage.getItem('theme') === 'dark') {
+        headerContainer.classList.add('header-dark-theme');
+    }
+
+    // Style form fields
+    document.querySelectorAll('#formFields p').forEach(p => {
+        p.classList.add('header-form-group');
+        p.querySelectorAll('input, textarea, select').forEach(el => {
+            if (el.type === 'file') el.classList.add('header-form-file');
+            else if (el.type === 'checkbox') el.classList.add('header-form-checkbox');
+            else if (el.tagName === 'TEXTAREA') el.classList.add('header-form-textarea');
+            else if (el.tagName === 'SELECT') el.classList.add('header-form-select');
+            else el.classList.add('header-form-input');
+        });
+    });
+
+    // Field focus animation + validation
+    document.querySelectorAll('.header-form-input, .header-form-textarea, .header-form-select, .header-form-file').forEach(input => {
+        input.addEventListener('focus', () => input.closest('.header-form-group').classList.add('header-focused'));
+        input.addEventListener('blur', () => input.closest('.header-form-group').classList.remove('header-focused'));
+        if (input.type !== 'checkbox') {
+            input.addEventListener('input', function() {
+                this.classList.toggle('header-form-success', this.value.trim() && this.checkValidity());
+                this.classList.toggle('header-form-error', this.value.trim() && !this.checkValidity());
+            });
+        }
+    });
+
+    // Submit button loading state
+    const submitButton = document.getElementById('submitButton');
+    const buttonText = document.getElementById('buttonText');
+    const form = document.getElementById('headerEditForm');
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (submitButton.disabled) {
+            e.preventDefault();
+            return;
+        }
+        submitButton.disabled = true;
+        buttonText.innerHTML = `<div class="header-loading"><div class="header-spinner"></div><span>Menyimpan...</span></div>`;
+
+        const form = document.getElementById('headerEditForm');
+        const formData = new FormData(form);
+        fetch(form.action, {
+            method:"POST",
+            body:formData,
+            headers:{
+                'X-CSRFToken': 'csrf_token',
+            }
+        }).then(res => res.json())
+        .then(data => {
+            if (data.success){
+                swal.fire({
+                    icon:'success',
+                    title:'Berhasil',
+                    text:data.message
+                }).then(() => {
+                    window.location.reload();
+                });
+            } else{
+                swal.fire({
+                    icon:'error',
+                    title:'Gagal',
+                    text:data.message
+                })
+            }
+            submitButton.disabled = false;
+            buttonText.innerHTML = "Simpan";
+        }).catch(err => {
+            swal.fire({
+                icon:'error',
+                title:'Error',
+                text:err ? err: ' Terjadi kesalahan, silahkan coba lagi.'
+            })
+        })
+    });
+
+    // Animate on scroll
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, { threshold: 0.1 });
+    observer.observe(document.querySelector('.header-edit-card'));
+});
+</script>
+{% endblock content %}

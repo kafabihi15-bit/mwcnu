@@ -1,0 +1,1045 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MWCNU PAITON</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/beranda.css' %}?v={{ acak }}" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Content Head -->
+    {% block contentHead %} {% endblock contentHead %}
+  </head>
+  <body>
+    <style>
+      * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    .container-content{
+      width: 100vw;
+      height: auto;
+      overflow: hidden;
+      padding: 0 15rem;
+    }
+    .container.navbar-content{
+      background-color: #03d372;
+      width: 1900px;
+    }
+      .header-top::after{
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 130px;
+        top: 0;
+        left: 0;
+        z-index: -1;
+      }
+      .header-top{
+        height: 130px;
+        width: 100vw;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 1rem;
+      }
+      .header-top .header-logo{
+        
+        width: auto;
+        overflow: hidden;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 1.3rem;
+      }
+
+      .header-top .header-logo img{
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .header-top .informasi-header{
+        
+        width:auto;
+        height:100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        flex-direction: column;
+      }
+      .header-top .informasi-header h6{
+        font-size: 1rem;
+        font-weight: bold;
+        color: #088d4f;
+        padding: 0;
+        margin: 0;
+        letter-spacing: 3px;
+        text-align: center;
+      }
+      .header-top .informasi-header h2{
+        color:#088d4f ;
+        font-weight: bold;
+      }
+      .header-top .informasi-header span{
+        opacity: 0.6;
+        font-size: 0.7rem;
+      }
+      @media screen and (max-width:1600px) {
+        .container-content{
+          padding: 0 8rem;
+          padding-top: 1rem;
+        }
+      }
+      @media screen and (max-width:1570px){
+        .container-content{
+          padding: 0 3rem;
+          padding-top: 1rem;
+        }
+      }
+      @media screen and (max-width:991px) {
+        .header-top .header-logo{
+          display: none;
+        }
+        .header-top .informasi-header{
+          justify-content: center;
+          align-items: center;
+        }
+        .header-top .informasi-header h6{
+          letter-spacing: 0px;
+        }
+        .container-content{
+          padding: 0 10rem;
+          padding-top: 1rem;
+        }
+      }
+      @media screen and (max-width:745px){
+        .container-content{
+          padding: 0 5rem;
+          padding-top: 1rem;
+        }
+      }
+      @media screen and (max-width:500px) {
+        .header-top .informasi-header h6{
+          display: none;
+        }
+        .header-top{
+          height: 90px;
+        }
+        .navbar{
+          padding: 0 1rem;
+        }
+        .container-content{
+          padding: 0 0rem;
+          padding-top: 1rem;
+        }
+      }
+    </style>
+    <div class="loading-animation" id="loadingBar"></div>
+    <!-- Header atas -->
+    <header class="header-top">
+      <div class="header-logo">
+        <img src="{% static 'img/mwcnu.png' %}" alt="mwcnu">
+        <img src="{% static 'img/NU-w.png' %}" alt="mwcnu">
+      </div>
+      <div class="informasi-header">
+        <h6>MAJELIS WAKIL CABANG NAHDLATUL ULAMA</h6>
+        <h2>MWCNU PAITON</h2>
+        <span>Jl. Taman No. 05 Paiton PO Box |  Probolinggo 67291</span>
+        <span>Probolinggo N0. Hp,WA 085257325168 / 0853 30170199</span>
+      </div>
+    </header>
+    <!-- batas header atas -->
+
+    <!-- navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark py-3 z-3 stacked"
+      id="mainNavbar"
+    >
+      <div class="container-fluid navbar-content">
+        <!-- Logo dan Brand -->
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <div
+            class="logo rounded-circle bg-white me-2 shadow-sm"
+            style="width: 45px; height: 45px; overflow: hidden"
+          >
+            <img
+              src="{{ logo.logo.url }}"
+              alt="Logo NU"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+          </div>
+          <span class="fw-semibold" style="font-family: 'Inter', sans-serif">
+            <em>{{ logo.caption }}</em>
+          </span>
+        </a>
+
+        <!-- Toggle button (for small screen) -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Navbar links -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav ms-auto align-items-lg-center justify-content-center w-100">
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'website:beranda' %}"
+                ><i class="fas fa-home me-1"></i>Beranda</a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'berita:beritaViews' %}"
+                ><i class="fas fa-newspaper me-1"></i>Berita</a
+              >
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href=""
+                id="menuDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fa-solid fa-school"></i>
+                Profile
+              </a>
+              <ul class="dropdown-menu">
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{% url 'struktur:strukturPengurusViews' %}"
+                    ><i class="fas fa-info-circle me-2"></i>Pengurus MWC NU</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{% url 'struktur:visiMisiViews' %}"
+                    ><i class="fas fa-users me-2"></i>Visi Misi dan Tujuan</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{% url 'struktur:programKerjaListView' %}"
+                    ><i class="fas fa-users me-2"></i>Program Kerja </a
+                  >
+                </li>
+                <li><hr class="dropdown-divider" /></li>
+                <li>
+                  <a
+                    class="dropdown-item"
+                    href="{% url 'website:tentangKami' %}"
+                    ><i class="fas fa-info-circle me-2"></i>Sejarah</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="{% url 'website:kontakKami' %}"
+                    ><i class="fas fa-phone me-2"></i>Kontak</a
+                  >
+                </li>
+                <li class="">
+                  {% if user.is_authenticated %}
+                  <a class="dropdown-item logoutAkun" href="{% url 'website:logout' %}"
+                    ><i class="fas fa-sign-out-alt me-1"></i>Logout</a
+                  >
+                  {% else %}
+                  <a class="dropdown-item" href="{% url 'website:login' %}"
+                    ><i class="fas fa-sign-in-alt me-1"></i>Login</a
+                  >
+                  {% endif %}
+                </li>
+
+
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="menuDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fa-solid fa-landmark"></i>
+                Lembaga
+              </a>
+              <ul class="dropdown-menu">
+                {% if lembaga %}
+                  {% for item in lembaga %}
+                    <li>
+                      <a
+                        class="dropdown-item text-capitalize"
+                        href="{% url 'website:detailLembaga' %}?ktg={{item.nama_lembaga}}"
+                        ><i class="fas fa-info-circle me-2"></i>{{ item.nama_lembaga }}</a
+                      >
+                    </li>
+                  {% endfor %}
+                {% else %}
+                  <li>
+                    <a
+                      class="dropdown-item text-capitalize"
+                      href=""
+                      ><i class="fas fa-info-circle me-2"></i>Lembaga Kosong</a
+                    >
+                  </li>
+                {% endif %}
+              </ul>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="menuDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fa-solid fa-warehouse"></i>
+                Banom
+              </a>
+              <ul class="dropdown-menu">
+                {% if banom %}
+                    {% for item in banom %}
+                      <li>
+                        <a
+                          class="dropdown-item text-capitalize"
+                          href="{% url 'website:detailBanom' %}?ktg={{item.nama_lembaga}}"
+                          ><i class="fas fa-info-circle me-2"></i>{{ item.nama_lembaga }}</a
+                        >
+                      </li>
+                    {% endfor %}
+                  {% else %}
+                    <li>
+                      <a
+                        class="dropdown-item text-capitalize"
+                        href=""
+                        ><i class="fas fa-info-circle me-2"></i>Banom Kosong</a
+                      >
+                    </li>
+                  {% endif %}
+              </ul>
+            </li>
+
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                id="menuDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                <i class="fa-solid fa-city"></i>
+                Ranting
+              </a>
+              <ul class="dropdown-menu">
+                {% if ranting %}
+                    {% for item in ranting %}
+                      <li>
+                        <a
+                          class="dropdown-item text-capitalize"
+                          href="{% url 'website:detailRanting' %}?ktg={{item.nama_lembaga}}"
+                          ><i class="fas fa-info-circle me-2"></i>{{ item.nama_lembaga }}</a
+                        >
+                      </li>
+                    {% endfor %}
+                  {% else %}
+                    <li>
+                      <a
+                        class="dropdown-item text-capitalize"
+                        href=""
+                        ><i class="fas fa-info-circle me-2"></i>Ranting Kosong</a
+                      >
+                    </li>
+                  {% endif %}
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a
+                href="{% url 'berita:kajianViews' %}"
+                target="_parent"
+                class="nav-link"
+                >
+                <i class="fa-solid fa-file-pen"></i>
+                Kajian
+                </a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a
+                href="{% url 'website:formKonsultasi' %}"
+                target="_parent"
+                class="nav-link"
+                ><i class="fas fa-question-circle me-1"></i>Konsultasi
+                </a
+              >
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'berita:galeryTampilan' %}"
+                >
+                <i class="fa-solid fa-photo-film"></i>
+                Foto Kegiatan
+                </a>
+            </li>
+            <li class="nav-item">
+              <button
+                class="btn btn-sm text-white ms-2"
+                onclick="toggleDarkMode()"
+              >
+                <i class="fas fa-moon" id="darkModeIcon"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  <!-- batas navbar -->
+    <style>
+      :root {
+        --gradient-btn: linear-gradient(90deg, #95ff00, #03d372);
+      }
+
+
+.slider {
+  width: 100%; /* mengikuti lebar container */
+  height: 150px;
+  overflow: hidden;
+  position: relative;
+  background-color: white;
+  padding: 15px 0;
+  border-radius: 10px;
+}
+
+.slides {
+  display: flex;
+  width: 100%; /* biarkan flex menentukan panjang total */
+  height: 100%;
+  transition: transform 1s ease-in-out;
+}
+
+.slide {
+  flex: 0 0 100%; /* setiap slide selebar slider */
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* agar tidak gepeng / ketarik */
+}
+
+@media (max-width: 768px) {
+  .slider {
+    height: 130px;
+  }
+}
+@media (max-width: 480px) {
+  .slider {
+    height: 120px;
+  }
+}
+
+      .alert {
+        position: absolute;
+        top: 6rem;
+        left: 50%;
+        width: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+      }
+      /* Perbaikan padding dan responsivitas */
+      .navbar-brand {
+        font-size: 1rem;
+        white-space: nowrap;
+      }
+      .navbar-nav .nav-link {
+        font-size: 0.95rem;
+        padding: 0.5rem 0.75rem;
+      }
+      /* From Uiverse.io by cssbuttons-io animation tombol*/
+      .navbar .btn {
+        position: relative;
+        font-size: 17px;
+        text-transform: uppercase;
+        text-decoration: none;
+        padding: 0.5em 2em;
+        display: inline-block;
+        cursor: pointer;
+        border-radius: 6em;
+        transition: all 0.2s;
+        border: none;
+        font-family: inherit;
+        font-weight: 500;
+        color: white;
+        background-image: var(--gradient-btn);
+      }
+      .navbar .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+      .navbar .btn:active {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+      }
+      .navbar .btn::after {
+        content: "";
+        display: inline-block;
+        height: 100%;
+        width: 100%;
+        border-radius: 100px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        transition: all 0.4s;
+      }
+
+      .navbar .btn::after {
+        background-image: var(--gradient-btn);
+      }
+
+      .navbar .btn:hover::after {
+        transform: scaleX(1.4) scaleY(1.6);
+        opacity: 0;
+      }
+
+      #navbarContent ul li a i {
+        display: none;
+      }
+      /* Scroll efek */
+      #mainNavbar.scrolled {
+        background-color: #055a5e !important;
+        transition: background-color 0.3s ease-in-out;
+      }
+
+      .alert-danger1 {
+        background-color: white;
+        color: red;
+        border-radius: 20px 0px 0px 20px;
+        border-left: 3px solid red;
+      }
+      .alert-light {
+        background-color: white;
+        color: rgb(4, 119, 57);
+        border-radius: 20px 0px 0px 20px;
+        border-left: 4px solid rgb(4, 119, 57);
+      }
+/* Footer Styles Hijau */
+    footer {
+      background: linear-gradient(135deg, #065f46 0%, #047857 30%, #059669 60%, #10b981 100%);
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+      color: rgba(255,255,255,0.9);
+      width: 100vw;
+    }
+
+    footer::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80, #16a34a);
+      background-size: 300% 100%;
+      animation: gradientFlow 4s ease-in-out infinite;
+    }
+
+    @keyframes gradientFlow {
+      0%,100% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+    }
+
+    footer .container {
+      position: relative;
+      z-index: 2;
+      padding: 60px 20px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px 1fr 250px;
+      gap: 50px;
+      align-items: start;
+    }
+    .dasboardku{
+      background-color: #018c70;
+      position: fixed;
+      bottom: 5rem;
+      right: 2rem;
+      z-index: 10000;
+      padding: 10px;
+      border-radius: 50%;
+      height: 60px;
+      width: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      animation: mantul 4s linear infinite;
+    }
+    @keyframes mantul {
+      0% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-30px);
+      }
+      50% {
+        transform: translateY(0);
+      }
+      70% {
+        transform: translateY(-20px);
+      }
+      85% {
+        transform: translateY(0);
+      }
+      95% {
+        transform: translateY(-10px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    .card-dasboard{
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      line-height: 1rem;
+      
+    }
+    .card-dasboard span{
+      font-size: 1.3rem;
+      color: white;
+    }
+    .card-dasboard span i{
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+    .card-dasboard small{
+      font-size: 0.5rem;
+      color: white;
+      opacity: 0.8;
+    }
+    /* Logo */
+    .logoFooter {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.3);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      display: block;
+      margin: 0 auto 20px;
+      transition: transform 0.4s ease;
+    }
+    .logoFooter:hover { transform: scale(1.1) rotate(15deg); }
+
+    /* Card Style */
+    .kontakAndMedia, .link {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 30px 25px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease;
+    }
+    .kontakAndMedia:hover, .link:hover { transform: translateY(-5px); }
+
+    h5 {
+      color: #4ade80;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    h5::after {
+      content: '';
+      display: block;
+      margin: 10px auto 0;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #16a34a, #22c55e, #4ade80);
+      border-radius: 2px;
+    }
+
+    /* Kontak */
+    .kontakAndMedia table {
+      width: 100%;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .kontakAndMedia table td {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .kontakAndMedia table td:first-child {
+      font-weight: bold;
+      color: #bbf7d0;
+      width: 80px;
+    }
+
+    /* Media Sosial */
+    .media {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      list-style: none;
+      padding: 0;
+      margin: 15px 0 0;
+    }
+    .media li a {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    .media li a:hover {
+      background: #22c55e;
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    /* Links */
+    .link a {
+      display: block;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .link a:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateX(8px);
+    }
+    .link ul{
+      margin: 0;
+    }
+
+    /* Copyright */
+    .footerCopyRight {
+      background: rgba(0,0,0,0.4);
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .footerCopyRight strong {
+      color: #22c55e;
+    }
+
+    /* Responsive */
+    @media(max-width:1024px) {
+      footer .container { grid-template-columns: 1fr 1fr; }
+      .link { grid-column: 1 / -1; }
+    }
+    @media(max-width:768px) {
+      footer .container { grid-template-columns: 1fr; text-align:center; }
+      .logoFooter { margin-bottom: 15px; }
+    }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+      @media screen and (max-width: 992px) {
+        #navbarContent ul li a i {
+          display: inline-block;
+        }
+      }
+
+      /* Responsive logo */
+      @media (max-width: 768px) {
+        .navbar-brand span {
+          font-size: 0.9rem;
+        }
+        .navbar .btn {
+          font-size: 1rem;
+        }
+      }
+      @media screen and (max-width: 430px) {
+        .alert {
+          top: 6.5rem;
+          width: 75%;
+        }
+        .slider{
+          padding-bottom: 0;
+        }
+      }
+    </style>
+
+
+    <!-- alert -->
+     {% include "website/element/alert.html" %}
+    <!-- abatas alert -->
+
+    <!-- Content block -->
+    {% block content %} 
+
+    {% endblock content %}
+<main class="fixedNav">
+    <header class="navFixed">
+        <section>
+            <span class="card-nav">
+                <a href="{% url 'berita:beritaViews' %}">
+                    <span class="{% if activeBerita %}active{% endif %}">
+                        <i class="fa-solid fa-book"></i>
+                    </span>
+                    <small>Berita</small>
+                </a>
+            </span>
+            <span class="card-nav">
+                <a href="{% url 'website:beranda' %}">
+                    <span class="{% if beranda %}active{% endif %}">
+                        <i class="fa-solid fa-house"></i>
+                    </span>
+                    <small>Beranda</small>
+                </a>
+            </span>
+            {% if request.user.is_authenticated %}
+            <span class="card-nav">
+                <a href="{% url 'website:dasboard-admin' %}">
+                    <span class="{% if dashboard %}active{% endif %}">
+                        <i class="fa-solid fa-chart-area"></i>
+                    </span>
+                    <small>Dashboard</small>
+                </a>
+            </span>
+            {% endif %}
+            <span class="card-nav">
+                <a href="{% url 'berita:galeryTampilan' %}">
+                    <span class="{% if activeGalery %}active{% endif %}">
+                        <i class="fa-solid fa-image"></i>
+                    </span>
+                    <small>Foto Kegiatan</small>
+                </a>
+            </span>
+        </section>
+    </header>
+</main>
+
+{% if request.user.is_authenticated %}
+  
+<a href="{% url 'website:dasboard-admin' %}" class="dasboardku">
+  <div class="card-dasboard">
+    <span>
+      <i class="fa-solid fa-chart-line"></i>
+    </span>
+    <small>Dashboard</small>
+  </div>
+</a>
+{% endif %}
+
+<footer>
+        <section class="container">
+            <img class="logoFooter" src="{{ logo.logo.url }}" alt="Logo NU" />
+            <article class="kontakAndMedia">
+                <ul>
+                    <li>
+                        <h5>Kontak</h5>
+                        <table>
+                            <tr>
+                                <td>Alamat</td>
+                                <td> {{ kontak.alamat }}</td>
+                            </tr>
+                            <tr>
+                                <td>No. Telp</td>
+                                <td>{{ kontak.no_hp }}</td>
+                            </tr>
+                            <tr>
+                                <td>Email</td>
+                                <td> {{ kontak.email }}</td>
+                            </tr>
+                        </table>
+                    </li>
+                    <li>
+                        <ul class="media">
+                          {% if kontak.urlInstagram %}
+                          <li>
+                            <a href="{{ kontak.urlInstagram }}"><i class="fa-brands fa-instagram"></i></a>
+                          </li>
+                          {% endif %}
+
+                          {% if kontak.urlFacebook %}
+                          <li>
+                            <a href="{{ kontak.urlFacebook }}"><i class="fa-brands fa-facebook"></i></a>
+                          </li>
+                          {% endif %}
+
+                          {% if kontak.urlTiktok %}
+                          <li>
+                            <a href="{{ kontak.urlTiktok }}"><i class="fa-brands fa-tiktok"></i></a>
+                          </li>
+                          {% endif %}
+                        </ul>
+                    </li>
+                </ul>
+            </article>
+            <article class="link">
+                <ul>
+                    <h5>Link</h5>
+                    <li><a href="/">Beranda</a></li>
+                    {% if request.user.is_authenticated %}
+                      <li><a href="#">Dashboard</a></li>
+                    {% endif %}
+                    <li><a href="{% url 'website:tentangKami' %}">Tentang</a></li>
+                    <li><a href="{% url 'website:kontakKami' %}">Kontak</a></li>
+                    <li><a href="{% url 'website:login' %}">Login</a></li>
+                </ul>
+            </article>
+        </section>
+    </footer>
+    <div class="footerCopyRight">
+        <strong class="text-white">Copyright<sup>&copy;</sup></strong>
+        <i>{{ footer.namaFooter }}</i>
+    </div>
+
+
+
+    <!-- scrip js sampai bawah -->
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+      // Auto-hide alert messages
+      setTimeout(() => {
+        document.querySelectorAll(".pesan-flash").forEach((el) => {
+          el.classList.remove("show");
+          setTimeout(() => el.remove(), 300); // delay for fade out
+        });
+      }, 5000);
+
+      // Dark mode
+      function toggleDarkMode() {
+        const body = document.body;
+        const icon = document.getElementById("darkModeIcon");
+        body.classList.toggle("dark-mode");
+        if (body.classList.contains("dark-mode")) {
+          icon.className = "fas fa-sun";
+          localStorage.setItem("darkMode", "enabled");
+        } else {
+          icon.className = "fas fa-moon";
+          localStorage.setItem("darkMode", "disabled");
+        }
+      }
+
+      if (localStorage.getItem("darkMode") === "enabled") {
+        document.body.classList.add("dark-mode");
+        document.getElementById("darkModeIcon").className = "fas fa-sun";
+      }
+
+      // Scroll navbar effect
+      window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("mainNavbar");
+        if (window.scrollY > 100) {
+          navbar.classList.add("scrolled");
+        } else {
+          if (navbar){
+            navbar.classList.remove("scrolled");
+          }
+        }
+      });
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      // Loading animation
+      window.addEventListener("load", () => {
+        const loadingBar = document.getElementById("loadingBar");
+        if (loadingBar){
+          loadingBar.classList.add("active");
+        }
+        setTimeout(() => {
+          if (loadingBar){
+            loadingBar.style.display = "none";
+          }
+        }, 500);
+      });
+    </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".logoutAkun").forEach(function(btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        swal.fire({
+          title: 'Yakin?',
+          text: 'Apakah anda yakin ingin logout?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#3085d6',
+          cancelButtonColor: '#d33',
+          confirmButtonText: 'Ya',
+          cancelButtonText: 'Tidak'
+        }).then(result => {
+            if (result.isConfirmed) {
+              fetch("{% url 'website:logout' %}").then(res => res.json())
+              .then(data => {
+                if (data.success){
+                  swal.fire({
+                    icon:'success',
+                    title:'Berhasil',
+                    text:data.message
+                  }).then(() => {
+                    window.location.href = "{% url 'website:beranda' %}"
+                  })
+                }
+              })  
+            }            
+        })
+      })
+    })
+    });
+</script>
+
+  </body>
+</html>

@@ -1,0 +1,166 @@
+{% extends "index_user.html" %}
+{% load static %}
+{% block content %}
+
+  <div class="container d-flex align-content-center justify-content-between mb-2">
+    <div class="col1"></div>
+    <div class="col2 dasboard-option">
+      <a href="{% url 'blog:kitabform' %}" class="btn btn-primary shadow"><i class="fa-solid fa-plus"></i>&nbsp;Tambah</a>
+    </div>
+</div>
+
+    <div class="container updateConatiner">
+      <div class="table-responsive">
+        <table class="table display" id="myTable">
+          <thead class="table-primary text- text-center">
+            <tr>
+            <th>No</th>
+            <th>Username</th>
+            <th>Nama Depan</th>
+            <th>Nama Belakang</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Login Terakhir</th>
+            <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody class="text-center text-dark">
+                {% for i in dataUser %}
+                <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{i.username}}</td>
+                <td>
+                    {% if i.first_name %}
+                    {{i.first_name}}
+                    {% else %}
+                    -
+                    {% endif %}
+                  </td>
+                <td> 
+                    {% if i.last_name %}
+                    {{i.last_name}} 
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td> 
+                    {% if i.email %}
+                    {{i.email}} 
+                    {% else %}
+                    -
+                    {% endif %}
+                    </td>
+                <td>
+
+                    {% if i.username == request.user.username %}
+                      Active
+                      {% elif i.is_superuser %}
+                      <button class="btn btn-outline-success">Login</button>
+                      {% else %}
+                      <button class="btn btn-outline-secondary">Login</button>
+                    {% endif %}
+
+                </td>
+                     <td>
+                       {% if i.last_login %}
+                       {{i.last_login|date}}
+                       {% else %}
+                       Tidak pernah login
+                       {% endif %}
+
+                     </td>
+                <td>
+                  <div class="manage">
+                    <a class="btn btn-warning text-light update-button shadow" data-bs-target="#modalBox{{ i.id }}" data-bs-toggle="modal">update</a>
+                    <button class="btn btn-danger delete-button shadow" data-id="{{ i.id }}" data-url="{% url 'biodata:delet-user' %}"><i class="fa-regular fa-trash-can"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+                 <div class="modal fade" id="modalBox{{ i.id }}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+                 <div class="modal-dialog modal-dialog-centered modal-lg">
+                   <div class="modal-content">
+                     <form method="POST" action="{% url 'biodata:update-user' i.id %}">
+                       {% csrf_token %}
+                       <div class="modal-header">
+                         <h5 class="modal-title text-center bg-primary w-25 text-light rounded-2 py-3">Update User</h5>
+                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                       </div>
+                       <div class="modal-body">
+                         <div class="mb-3">
+                           <label class="text-muted">Username</label>
+                           <input type="text" class="form-control" name="username" placeholder="Username" value="{{ i.username }}" required>
+                         </div>
+                         <div class="mb-3">
+                           <label class="text-muted">Nama Depan</label>
+                           <input type="text" class="form-control" name="first_name" placeholder="Nama Depan" value="{{ i.first_name }}">
+                         </div>
+                         <div class="mb-3">
+                           <label class="text-muted">Nama Belakang</label>
+                           <input type="text" class="form-control" name="last_name" placeholder="Nama Belakang" value="{{ i.last_name }}">
+                         </div>
+                         <div class="mb-3">
+                           <label class="text-muted">Email</label>
+                           <input type="email" class="form-control" name="email" placeholder="Email" value="{{ i.email }}">
+                         </div>
+                       
+                          <div class="mb-3">
+                            <label for="is_staff" class="text-muted">Is staff {{ i.is_staff }}</label> <br>
+                             <input type="checkbox" id="is_staff" name="is_staff" class="form-check-input" {% if i.is_staff %} checked {% endif %}>
+                          </div>
+                       </div>
+                       <div class="modal-footer"> 
+                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                         <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                       </div>
+                     </form>
+                   </div>
+                 </div>
+              </div>
+                {% endfor %}
+              </tbody>
+
+        </table>
+      </div>
+
+
+
+      <!-- Button trigger modal -->
+
+  </div>
+
+  <style>
+    *{
+        font-family: Arial;
+    }
+
+    .container .table-responsive table tbody .manage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+
+    @media screen and (max-width:760px) {
+      .conten1{
+        height: 200px;
+      }
+      .dasboard-option{
+        display: none;
+      }
+    }
+
+    @media screen and (max-width:450px) {
+      .conten1{
+        height: 170px;
+      }
+    }
+  </style>
+
+  <script src="{% static 'dasboard/js/UpdateUserAkun.js'%}"></script>
+  <script>
+    
+  </script>
+{% endblock content %}

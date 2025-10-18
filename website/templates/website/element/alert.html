@@ -1,0 +1,238 @@
+{% load static %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    /* === ALERT CONTAINER (pojok kanan atas) === */
+    .alert-container {
+        position: fixed;
+        top: 20px;
+        right: 230px; /* Jarak 20px dari tepi kanan */
+        z-index: 2000;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        pointer-events: none;
+        width: auto;
+        /* 💡 PERBAIKAN UTAMA: Hapus max-width: 90vw; agar container hanya selebar konten */
+        /* max-width: 90vw; DIHAPUS */ 
+    }
+
+    /* === ALERT BOX === */
+    .alert {
+        padding: 16px 20px;
+        border-radius: 12px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(-30px);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        /* 💡 Perbaikan: Lebar diatur 400px (atau biarkan 350px jika mau lebih kecil) */
+        width: 400px; 
+        max-width: 100%;
+        pointer-events: all;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .alert.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .alert.hide {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    /* === VARIASI WARNA === */
+    .alert-success {
+        background: linear-gradient(135deg, #4CAF50, #81C784);
+    }
+    .alert-error {
+        background: linear-gradient(135deg, #FF5252, #FF1744);
+    }
+    .alert-warning {
+        background: linear-gradient(135deg, #FFC107, #FF9800);
+        color: #333;
+    }
+    .alert-info {
+        background: linear-gradient(135deg, #29B6F6, #0288D1);
+    }
+
+    /* === ISI ALERT === */
+    .alert-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 6px;
+    }
+
+    .alert-icon {
+        font-size: 22px;
+        margin-right: 10px;
+        animation: pulse 2s infinite;
+    }
+
+    .alert-title {
+        font-size: 16px;
+        font-weight: 700;
+        flex: 1;
+        /* Tambahkan min-width untuk mencegah title terpotong */
+        min-width: 0; 
+    }
+
+    .alert-close {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 2px 6px;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
+
+    .alert-close:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .alert-message {
+        font-size: 14px;
+        line-height: 1.4;
+        opacity: 0.95;
+        padding-left: 2px;
+        /* Memastikan teks panjang memecah baris */
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .alert-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        height: 3px;
+        background: rgba(255, 255, 255, 0.85);
+        width: 100%;
+        transition: width 0.1s linear;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.15); }
+    }
+
+    /* === RESPONSIVE (Layar Kecil) === */
+    @media (max-width: 768px) {
+        .alert-container {
+            top: 10px;
+            right: 0%;;
+            transform: translateX(-50%);
+            align-items: center; /* Memastikan alert di tengah horizontal */
+            width: 100%;
+            gap: 8px;
+            /* Tambahkan padding agar alert tidak menempel di tepi layar HP */
+            padding: 0 10px; 
+        }
+        .alert {
+            /* Gunakan 100% lebar container (yang kini memiliki padding) */
+            width: 100%;
+            max-width: 400px; 
+        }
+    }
+    @media (max-width: 470pxpx) {
+        .alert-container{
+            right: 10px;
+            transform: translateX(-10%);
+        }
+    }
+
+</style>
+
+<ul id="alertContainer" class="alert-container"></ul>
+
+<script>
+let alertId = 0;
+const alertTypes = {
+    success: { icon: '✅', title: 'Berhasil!', class: 'alert-success' },
+    error: { icon: '❌', title: 'Kesalahan!', class: 'alert-error' },
+    warning: { icon: '⚠️', title: 'Peringatan!', class: 'alert-warning' },
+    info: { icon: 'ℹ️', title: 'Informasi', class: 'alert-info' }
+};
+
+function showAlert(type, customMessage = null, customTitle = null) {
+    const alertData = alertTypes[type] || alertTypes.info;
+    const container = document.getElementById('alertContainer');
+    const currentId = ++alertId;
+
+    const alertElement = document.createElement('div');
+    alertElement.className = `alert ${alertData.class}`;
+    alertElement.id = `alert-${currentId}`;
+
+    alertElement.innerHTML = `
+        <div class="alert-header">
+            <span class="alert-icon">${alertData.icon}</span>
+            <span class="alert-title">${customTitle || alertData.title}</span>
+            <button class="alert-close" onclick="closeAlert(${currentId})">×</button>
+        </div>
+        <div class="alert-message">${customMessage || "Pesan tidak tersedia."}</div>
+        <div class="alert-progress" id="progress-${currentId}"></div>
+    `;
+
+    container.appendChild(alertElement);
+    setTimeout(() => alertElement.classList.add('show'), 100);
+
+    const progressBar = document.getElementById(`progress-${currentId}`);
+    let width = 100;
+    const interval = setInterval(() => {
+        width -= 2;
+        progressBar.style.width = width + '%';
+        if (width <= 0) {
+            clearInterval(interval);
+            closeAlert(currentId);
+        }
+    }, 100);
+
+    alertElement.dataset.interval = interval;
+}
+
+/* ✅ versi final — tombol X langsung stop progress dan fade out lembut */
+window.closeAlert = function(id) {
+    const alertElement = document.getElementById(`alert-${id}`);
+    if (!alertElement) return;
+
+    // hentikan timer progress
+    const interval = alertElement.dataset.interval;
+    if (interval) clearInterval(interval);
+
+    // hilangkan dengan animasi halus
+    alertElement.classList.remove('show');
+    alertElement.classList.add('hide');
+
+    // hapus elemen setelah animasi selesai
+    setTimeout(() => {
+        alertElement.remove();
+    }, 400);
+};
+</script>
+
+{% if messages %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    {% for message in messages %}
+        showAlert("{{ message.tags }}", `{{ message|escapejs }}`);
+    {% endfor %}
+});
+</script>
+{% endif %}

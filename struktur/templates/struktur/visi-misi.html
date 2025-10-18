@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+{% block contentHead %}
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+{% endblock contentHead %}
+{% block content %}
+    <style>
+        :root {
+            --primary-color: #169976;
+            --primary-dark: #0f6e54;
+            --primary-light: #1fb88a;
+            --accent-color: #f8f9fa;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --shadow-sm: 0 2px 8px rgba(22, 153, 118, 0.1);
+            --shadow-md: 0 4px 16px rgba(22, 153, 118, 0.15);
+            --shadow-lg: 0 8px 24px rgba(22, 153, 118, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f5f1 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .container-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header .header-icon {
+            font-size: 3rem;
+            opacity: 0.2;
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Cards Section */
+        .content-wrapper {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .visi-misi-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(22, 153, 118, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .visi-misi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            transition: width 0.4s ease;
+        }
+
+        .visi-misi-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .visi-misi-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        .card-icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(22, 153, 118, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .card-icon-wrapper i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        .card-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, transparent 100%);
+        }
+
+        .card-content {
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        /* Footer Update Info */
+        .update-info {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            border-left: 4px solid var(--primary-color);
+            animation: fadeIn 1s ease-out;
+        }
+
+        .update-info i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .update-info span {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 991px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header .header-icon {
+                font-size: 2.5rem;
+            }
+
+            .visi-misi-card {
+                padding: 30px;
+                margin-bottom: 25px;
+            }
+
+            .card-title {
+                font-size: 1.5rem;
+            }
+
+            .card-content {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            body {
+                padding: 15px 0;
+            }
+
+            .page-header {
+                padding: 30px 20px;
+                margin-bottom: 30px;
+                border-radius: 15px;
+            }
+
+            .page-header h1 {
+                font-size: 1.75rem;
+            }
+
+            .page-header .header-icon {
+                display: none;
+            }
+
+            .visi-misi-card {
+                padding: 25px 20px;
+                margin-bottom: 20px;
+                border-radius: 15px;
+            }
+
+            .card-icon-wrapper {
+                width: 60px;
+                height: 60px;
+                margin-bottom: 15px;
+            }
+
+            .card-icon-wrapper i {
+                font-size: 1.75rem;
+            }
+
+            .card-title {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+
+            .card-content {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            .update-info {
+                padding: 15px 20px;
+                border-radius: 12px;
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+
+            .update-info span {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .visi-misi-card {
+                padding: 20px 15px;
+            }
+
+            .card-title {
+                font-size: 1.25rem;
+            }
+
+            .card-content {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Large Desktop */
+        @media (min-width: 1400px) {
+            .container-content {
+                max-width: 1320px;
+            }
+
+            .page-header h1 {
+                font-size: 3rem;
+            }
+
+            .visi-misi-card {
+                padding: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="container-content">
+        <!-- Header Section -->
+         {% if visiMisi %}
+        <div class="page-header">
+            <h1>{{visiMisi.judul}}</h1>
+            <i class="fas fa-bullseye header-icon"></i>
+        </div>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <div class="row">
+                <!-- Visi Card -->
+                <div class="col-12 col-lg-6">
+                    <div class="visi-misi-card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h2 class="card-title">Visi</h2>
+                        <p class="card-content">
+                            {{visiMisi.visi}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Misi Card -->
+                <div class="col-12 col-lg-6">
+                    <div class="visi-misi-card">
+                        <div class="card-icon-wrapper">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h2 class="card-title">Misi</h2>
+                        <p class="card-content">
+                            {{visiMisi.misi}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Info -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="update-info">
+                        <i class="fas fa-clock"></i>
+                        <span>Visi & Misi diperbarui pada 18 Oktober 2025</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="row m-5 mt-3">
+            <div class="container-fluid d-flex flex-column justify-content-center align-items-center">
+                <div style="border-radius: 20px;" class="mt-3 w-100 w-lg-50 border-3 shadow-sm p-2 p-lg-5 d-flex flex-column justify-content-center align-items-center
+                border-randed r">
+                    <img class="text-muted" src="qw/ew" alt="Tidak ada visi & misi">
+                    <h6 class="mt-3 text-muted text-center"><i>Admin belum menambahkan visi & misi.</i></h6>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+{% endblock content %}

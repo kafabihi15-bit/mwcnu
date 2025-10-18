@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  <br><br><br>
+
+<style>
+:root{
+    --gradient-btn: linear-gradient(90deg, #95ff00, #03d372);
+}
+    .boxUtama{
+        width: 100vw;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+    }
+    /* From Uiverse.io by kennyotsu-monochromia */ 
+.container1 {
+  width: 100%;
+  height: 100%;
+  --color: #E1E1E1;
+  background-color: #F3F3F3;
+  background-image: linear-gradient(0deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%,transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%,transparent),
+      linear-gradient(90deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%,transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%,transparent);
+  background-size: 55px 55px;
+  padding: 6rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.container1 h1{
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.boxUtama.dark .container1{
+  box-shadow: 0 0 20px 5px rgb(1, 253, 165);
+}
+.boxUtama.dark .container1 h1,small{
+  color: black;
+}
+/* From Uiverse.io by cssbuttons-io */ 
+.btn {
+  position: relative;
+  font-size: 17px;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.5em 1.5em;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6em;
+  transition: all 0.2s;
+  border: none;
+  font-family: inherit;
+  font-weight: 500;
+  color: white;
+  background-image: var(--gradient-btn);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn::after {
+  content: "";
+  display: inline-block;
+  height: 100%;
+  width: 100%;
+  border-radius: 100px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  transition: all 0.4s;
+}
+
+.btn::after {
+  background-image: var(--gradient-btn);
+}
+
+.btn:hover::after {
+  transform: scaleX(1.4) scaleY(1.6);
+  opacity: 0;
+}
+.kontak{
+  width: 70%;
+  height: auto;
+  padding: 3rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.kontak:hover .card{
+  opacity: 0.5;
+  filter: blur(3px);
+  transform: rotate(4deg) scale(0.8);
+  transition: all 0.3s ease-in-out;
+}
+.kontak .card:hover{
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1.1);
+}
+.telfon{
+  background-color: aliceblue;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 2rem;
+}
+.boxUtama.dark .telfon{
+  background-color: transparent;
+  box-shadow: 0 0 15px 1px rgb(1, 253, 165);
+}
+.kontak section i{
+  font-size: 4rem;
+  transform: rotate(-45deg);
+  color: #03d372;
+  margin-bottom: 2rem;
+}
+.kontak .telp p{
+  font-family: sans-serif;
+  color:black;
+}
+.boxUtama.dark .telp p{
+  color: white;
+}
+.kontak ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.telfon .telp ul li{
+  color: #757474;
+  margin-bottom: 0.5rem;
+}
+.boxUtama.dark .telfon .telp ul li,.boxUtama.dark .telfon .telp ul li a{
+  color: white;
+}
+ul:hover li{
+  opacity: 0.3;
+  filter: blur(2px);
+  transform: scale(0.9);
+  transition: all 0.1s ease-in-out;
+}
+ul li:hover{
+  transform: scale(1);
+  opacity: 1;
+  filter: blur(0px);
+}
+.telfon .telp ul li i{
+  color: #03d372;
+  font-size: 1.2rem;
+}
+ul li a{
+  text-decoration: none;
+  color: #757474;
+}
+.pesan{
+  background-color:aliceblue;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 0 2rem;
+}
+
+.pesan section.icon-pesan i{
+  transform: rotate(0deg);
+}
+
+.card{
+  width: 500px;
+  height: 350px;
+  padding: 3rem 2rem;
+}
+
+.boxUtama.dark .pesan{
+  background-color: transparent;
+  box-shadow: 0 0 15px 1px rgb(1, 253, 165);
+}
+
+.boxUtama.dark .card .itemPesan p{
+  color: white;
+}
+
+@media screen and (max-width: 956px) {
+  .kontak{
+    flex-direction: column;
+  }
+}
+
+@media screen and (max-width: 724px){
+  .kontak{
+    width: 90%;
+    padding: 2rem 1rem;
+  }
+  .telfon{
+    width: 100%;
+  }
+  .pesan{
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 400px){
+  .container1{
+    padding: 4rem 0;
+  }
+  .container1 h1{
+    font-size: 2rem;
+  }
+  .kontak{
+    width: 100%;
+    padding: 0;
+    gap: 0;
+    padding-top: 1rem;
+  }
+  .telfon{
+    height: 370px;
+  }
+  .pesan{
+    height: 370px;
+  }
+}
+</style>
+
+<main class="boxUtama">
+  <div class="container1">
+      <h1>Kontak Kami</h1>
+      <small>Silahkan hubungi kami melalui kontak di bawah ini</small>
+  </div>
+
+  <section class="kontak">
+    <div class="telfon card">
+        <section><i class="fa-solid fa-phone-volume"></i></section>
+        <div class="telp">
+            <p>Bisa menghubungi kami melalui di bawah ini:</p>
+            <ul>
+                <li><i class="fa-solid fa-phone"></i> {{ kontak.no_hp }}</li>
+                {% if kontak.urlInstagram %}
+                <li><a href="{{ kontak.urlInstagram }}"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+                {% endif %}
+
+                {% if kontak.urlFacebook %}
+                <li><a href="{{ kontak.urlFacebook }}"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+                {% endif %}
+
+                {% if kontak.urlTiktok %}
+                <li><a href="{{ kontak.urlTiktok }}"><i class="fa-brands fa-tiktok"></i> Tiktok</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+    <div class="pesan card">
+        <section class="icon-pesan"><i class="fa-solid fa-comments"></i></section>
+        <div class="itemPesan">
+            <p>Kirimkan pesan anda untuk kami, 
+                saran dan masukan yang membangun kami memang sangang membutuhkan.</p>
+                <button class="btn" data-bs-toggle="modal" data-bs-target="#editKontak" id="">Kirim pesan</button>
+        </div>
+    </div>
+  </section>
+</main>
+
+
+<!-- Modal -->
+<div class="modal fade" id="editKontak" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <form action="{% url 'website:pesanView' %}" method="post" id="formKontaktData">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="exampleModalLabel">Kirim Pesan</h1>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            {% csrf_token %}
+            <div class="modal-body" id="modalBody">
+              {{form.as_p}}
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-primary">Kirim</button>
+            </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const editKontakModal = document.getElementById('editKontak');
+
+if (editKontakModal) {
+    editKontakModal.addEventListener('show.bs.modal', function () {
+        // Pindahkan fokus ke tombol modal
+        editKontakModal.querySelector('.btn-primary').focus();
+    });
+}
+
+// ATAU jika masih tidak berhasil, coba pada event setelah modal benar-benar tersembunyi
+/*
+editKontakModal.addEventListener('hidden.bs.modal', function () {
+    document.activeElement.blur();
+});
+*/
+  let saveTheme = localStorage.getItem('darkMode');
+  const box = document.querySelector('.boxUtama');
+
+  console.log(saveTheme);
+  if (saveTheme == 'enabled') {
+      box.classList.add('dark');
+  } else {
+      box.classList.remove('dark');
+  }
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    // Gunakan 'let' untuk formPesan agar cakupannya lebih jelas
+    let formPesan = document.getElementById('formKontaktData');
+    const editKontakModal = document.getElementById('editKontak');
+
+    // --- SETUP FOKUS PERMANEN (HANYA SEKALI) ---
+    if (editKontakModal) {
+        // Listener ini akan berjalan setiap kali modal menutup
+        editKontakModal.addEventListener('hide.bs.modal', function () {
+             // Pindahkan fokus secara paksa jika masih di dalam modal
+             if (editKontakModal.contains(document.activeElement)) {
+                document.activeElement.blur();
+             }
+        });
+    }
+    // ------------------------------------
+
+    if (!formPesan) return;
+
+    formPesan.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        let formdata = new FormData(e.target);
+
+        fetch(formPesan.action, {
+            method: formPesan.method,
+            body: formdata,
+            headers: {
+                'X-CSRFToken': '{{ csrf_token }}'
+            }
+        })
+        .then(res => res.json()) // Sudah benar
+        .then(data => {
+            if (data.success) {
+                swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.message
+                }).then(() => {
+                    // Gunakan variabel modal yang sudah ada
+                    const modal = bootstrap.Modal.getInstance(editKontakModal);
+                    document.activeElement.blur();
+                    if (modal){
+                         modal.hide();
+                    }
+                });
+            } else{
+              swal.fire({
+                icon:'error',
+                title:'Error',
+                text:data.message ? data.message : 'Terjadi sedikit kesalahan',
+              }).then(() => {
+                document.activeElement.blur();
+                // Gunakan variabel modal yang sudah ada
+                const modal = bootstrap.Modal.getInstance(editKontakModal);
+                
+                if (modal){
+                     modal.hide();
+                }
+              })
+            }
+            // ... penanganan error ...
+        }).catch(err => {
+          alert(err ? err : 'Terjadi kesalahan koneksi');
+        })
+        // ... penanganan catch ...
+    });
+});
+</script>
+
+{% endblock content %}

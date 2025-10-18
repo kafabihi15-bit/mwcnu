@@ -1,0 +1,355 @@
+{% load static %}
+
+<style>
+    * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    main.container {
+        width: 95%;
+        overflow: hidden;
+        background-color: #09eb89;
+        padding-bottom: 2rem;
+    }
+
+    /* Hero Section */
+    .hero-section {
+        width: 100%;
+        margin-top: 3rem;
+        position: relative;
+    }
+
+    .hero-content {
+        width: 100%;
+        height: 690px;
+        overflow: hidden;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 20px;
+    }
+
+    .hero-content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.8) 100%);
+        z-index: 2;
+        transition: all 0.4s ease;
+    }
+
+    .hero-content:hover {
+        transform: translateY(-8px);
+    }
+
+    .hero-content:hover::before {
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.9) 100%);
+    }
+
+    .hero-content img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .hero-content:hover img {
+        transform: scale(1.08);
+    }
+
+    .hero-content .eye {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        z-index: 10;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+
+    .hero-content .eye i {
+        font-size: 3rem;
+        color: white;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(10px);
+        padding: 30px 40px;
+        border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content:hover .eye {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    .hero-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem 2rem 2rem;
+        z-index: 5;
+        color: white;
+        transition: transform 0.4s ease;
+    }
+
+    .hero-content:hover .hero-caption {
+        transform: translateY(-10px);
+    }
+    .hero-caption h4 {
+        font-size: 2.3rem;
+        font-weight: 700;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin-bottom: 0.8rem;
+        line-height: 1.3;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-caption .isi-berita {
+        display: block;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 1.1rem;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+        text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-footer {
+        display: flex;
+        gap: 1.5rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .span-footer {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 0.95rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.2rem;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .span-footer:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+
+    /* Terpopuler Section */
+    .dark-mode .terpopuler{
+        background: transparent;
+        box-shadow: 0 0 30px 5px rgba(0, 255, 179, 0.3);
+    }
+    .terpopuler {
+        width: 100%;
+        background: white;
+        border-radius: 25px;
+        padding: 1.5rem 2rem;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    }
+    .dark-mode .terpopuler h4{
+        color: white;
+    }
+    .terpopuler h4 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        font-family: 'Segoe UI', sans-serif;
+        color: #1a1a1a;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid #09eb89;
+        position: relative;
+    }
+
+    .card-terpopuler {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .card-terpopuler:hover {
+        transform: translateX(8px);
+        background: rgba(9, 235, 137, 0.06);
+        border-radius: 12px;
+    }
+
+    .card-img-terpopuler {
+        width: 90px;
+        height: 90px;
+        min-width: 90px;
+        overflow: hidden;
+        border-radius: 15px;
+        border: 2px solid rgba(0, 123, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .card-terpopuler:hover .card-img-terpopuler {
+        transform: scale(1.05);
+        border-color: rgba(4, 117, 44, 0.3);
+    }
+
+    .card-img-terpopuler img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+    }
+
+    .card-terpopuler:hover .card-img-terpopuler img {
+        transform: scale(1.1);
+    }
+
+    .card-terpopuler .card-body {
+        padding: 0;
+        width: 100%;
+    }
+    .dark-mode .card-terpopuler .card-body h6{
+        color: white;
+    }
+    .card-terpopuler .card-body h6 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+        transition: color 0.3s ease;
+    }
+
+    .card-terpopuler:hover .card-body h6 {
+        color: #04ae64;
+    }
+
+    .isi-terpopuler {
+        color: #666;
+        font-size: 0.85rem;
+        line-height: 1.5;
+    }
+
+    /* Empty state */
+    .empty-hero {
+        text-align: center;
+        padding: 4rem 1rem;
+        background: #f9fafb;
+        border-radius: 20px;
+        box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .empty-hero img {
+        width: 130px;
+        opacity: 0.7;
+        margin-bottom: 1rem;
+    }
+
+    .empty-hero h5 {
+        font-size: 1.5rem;
+        color: #2d3748;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .empty-hero p {
+        color: #718096;
+        font-size: 0.95rem;
+    }
+
+    @media screen and (max-width: 768px) {
+        .hero-content {
+            height: 450px;
+        }
+
+        .hero-caption h4 {
+            font-size: 1.5rem;
+        }
+
+        .hero-caption .isi-berita {
+            font-size: 0.9rem;
+        }
+    }
+
+    @media screen and (max-width: 576px) {
+        .hero-content {
+            height: 380px;
+        }
+    }
+</style>
+
+<main class="container-content">
+    {% if last_berita %}
+    <div class="hero-section">
+        <div class="row p-3 pt-0 p-lg-0">
+            <div id="NewBerita" class="col-12 col-lg-7 p-md-0 mb-4 mb-lg-0">
+                <div class="hero-content">
+                    <div class="eye"><i class="fa-solid fa-eye"></i></div>
+                    <img src="{{ last_berita.gambar_1.url }}" alt="{{ last_berita.judul }}">
+                    <div class="hero-caption text-capitalize">
+                        <h4>{{ last_berita.judul }}</h4>
+                        <span class="isi-berita">{{ last_berita.isi|safe|truncatewords:10 }}</span>
+                        <div class="hero-footer">
+                            <span class="span-footer"><i class="fa-solid fa-user"></i> {{ last_berita.user }}</span>
+                            <span class="span-footer"><i class="fa-solid fa-calendar-days"></i> {{ last_berita.tanggal|date:"d M Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-4 offset-lg-1 p-md-0">
+                <div class="terpopuler">
+                    <h4>Terpopuler</h4>
+                    {% if berita_terpopuler %}
+                        {% for i in berita_terpopuler %}
+                        <div class="card-terpopuler" data-id="{{ i.id }}">
+                            <div class="card-img-terpopuler">
+                                <img src="{{ i.gambar_1.url }}" alt="{{ i.judul }}">
+                            </div>
+                            <div class="card-body">
+                                <h6>{{ i.judul }}</h6>
+                                <div class="isi-terpopuler">{{ i.isi|safe|truncatewords:10 }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center text-muted py-4">
+                            <em>Belum ada berita terpopuler.</em>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-hero my-5">
+        <img src="{% static 'img/empty-news.svg' %}" alt="Tidak ada berita">
+        <h5>Belum Ada Berita</h5>
+        <p>Berita terbaru akan muncul di sini setelah admin menambahkannya.</p>
+    </div>
+    {% endif %}
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const newBerita = document.getElementById("NewBerita");
+    if (newBerita) {
+        newBerita.addEventListener("click", () => {
+            window.location.href = "{% url 'berita:detail-berita' %}?detail={{ last_berita.id }}";
+        });
+    }
+
+    document.querySelectorAll('.card-terpopuler').forEach(card => {
+        card.addEventListener('click', () => {
+            window.location.href = "{% url 'berita:detail-berita' %}?detail=" + card.dataset.id;
+        });
+    });
+});
+</script>

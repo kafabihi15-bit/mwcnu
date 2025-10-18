@@ -1,0 +1,485 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Container */
+.container-content {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 80px 40px;
+}
+
+.container-content h2 {
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 60px;
+    text-align: center;
+    position: relative;
+    letter-spacing: -1px;
+    text-transform: uppercase;
+}
+
+.container-content h2::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 6px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px;
+}
+
+.container-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px;
+}
+
+/* Content Grid */
+.content-grid {
+    position: relative;
+}
+
+/* Masonry Grid Layout */
+.content-image {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    grid-auto-flow: dense;
+    margin-bottom: 50px;
+}
+
+/* Image Styling with Various Sizes */
+.content-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    position: relative;
+}
+
+.content-image img:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 70px rgba(102, 126, 234, 0.35);
+    z-index: 10;
+}
+
+/* Different Grid Sizes for Visual Interest */
+.content-image img:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+    min-height: 500px;
+}
+
+.content-image img:nth-child(2),
+.content-image img:nth-child(3) {
+    min-height: 300px;
+}
+
+.content-image img:nth-child(4) {
+    grid-column: span 2;
+    min-height: 350px;
+}
+
+.content-image img:nth-child(5),
+.content-image img:nth-child(6) {
+    min-height: 280px;
+}
+
+.content-image img:nth-child(7) {
+    grid-row: span 2;
+    min-height: 450px;
+}
+
+.content-image img:nth-child(8),
+.content-image img:nth-child(9) {
+    min-height: 300px;
+}
+
+.content-image img:nth-child(10) {
+    grid-column: span 2;
+    min-height: 350px;
+}
+
+/* Hover Overlay Effect */
+.content-image img::before {
+    content: '🔍';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 48px;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 2;
+}
+
+.content-image img::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: 16px;
+}
+
+/* Card Footer */
+.card-footer {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #4facfe);
+    background-size: 300% 100%;
+    animation: gradientFlow 3s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.card-footer p {
+    font-size: 18px;
+    font-weight: 600;
+    color: #444;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card-footer p::before {
+    content: '📍';
+    font-size: 24px;
+}
+
+.card-footer p::after {
+    content: '📅';
+    font-size: 24px;
+}
+
+/* Lightbox Modal */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+
+.lightbox.active {
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 30px 100px rgba(0, 0, 0, 0.8);
+    animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 59, 59, 0.9);
+    transform: rotate(90deg) scale(1.1);
+    border-color: transparent;
+}
+
+/* Loading Animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-image img {
+    animation: fadeInUp 0.6s ease-out backwards;
+}
+
+.content-image img:nth-child(1) { animation-delay: 0.1s; }
+.content-image img:nth-child(2) { animation-delay: 0.15s; }
+.content-image img:nth-child(3) { animation-delay: 0.2s; }
+.content-image img:nth-child(4) { animation-delay: 0.25s; }
+.content-image img:nth-child(5) { animation-delay: 0.3s; }
+.content-image img:nth-child(6) { animation-delay: 0.35s; }
+.content-image img:nth-child(7) { animation-delay: 0.4s; }
+.content-image img:nth-child(8) { animation-delay: 0.45s; }
+.content-image img:nth-child(9) { animation-delay: 0.5s; }
+.content-image img:nth-child(10) { animation-delay: 0.55s; }
+
+/* Responsive - Tablet */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .container-content {
+        padding: 60px 30px;
+    }
+
+    .container-content h2 {
+        font-size: 48px;
+        margin-bottom: 50px;
+    }
+
+    .content-image {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+    }
+
+    .content-image img:nth-child(1) {
+        min-height: 400px;
+    }
+
+    .content-image img:nth-child(2),
+    .content-image img:nth-child(3),
+    .content-image img:nth-child(5),
+    .content-image img:nth-child(6),
+    .content-image img:nth-child(8),
+    .content-image img:nth-child(9) {
+        min-height: 260px;
+    }
+
+    .content-image img:nth-child(4),
+    .content-image img:nth-child(10) {
+        min-height: 320px;
+    }
+
+    .content-image img:nth-child(7) {
+        min-height: 400px;
+    }
+
+    .card-footer {
+        padding: 25px 35px;
+    }
+
+    .card-footer p {
+        font-size: 16px;
+        gap: 15px;
+    }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 767px) {
+    .container-content {
+        padding: 50px 20px;
+    }
+
+    .container-content h2 {
+        font-size: 36px;
+        margin-bottom: 40px;
+    }
+
+    .container-content h2::before {
+        width: 50px;
+        height: 5px;
+        top: -15px;
+    }
+
+    .container-content h2::after {
+        width: 100px;
+        height: 3px;
+        bottom: -15px;
+    }
+
+    .content-image {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* Reset all images to single column on mobile */
+    .content-image img {
+        grid-column: span 1 !important;
+        grid-row: span 1 !important;
+        min-height: 280px !important;
+    }
+
+    .content-image img:nth-child(1) {
+        min-height: 350px !important;
+    }
+
+    .card-footer {
+        padding: 20px 25px;
+        border-radius: 16px;
+    }
+
+    .card-footer p {
+        font-size: 14px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .card-footer p::before,
+    .card-footer p::after {
+        font-size: 20px;
+    }
+
+    .lightbox-close {
+        width: 50px;
+        height: 50px;
+        font-size: 28px;
+        top: 20px;
+        right: 20px;
+    }
+
+    .lightbox img {
+        max-width: 95%;
+        max-height: 85vh;
+    }
+}
+
+/* Responsive - Small Mobile */
+@media (max-width: 480px) {
+    .container-content {
+        padding: 40px 15px;
+    }
+
+    .container-content h2 {
+        font-size: 28px;
+        margin-bottom: 35px;
+    }
+
+    .content-image {
+        gap: 12px;
+    }
+
+    .content-image img {
+        min-height: 240px !important;
+        border-radius: 12px;
+    }
+
+    .content-image img:nth-child(1) {
+        min-height: 300px !important;
+    }
+
+    .card-footer {
+        padding: 18px 20px;
+    }
+
+    .card-footer p {
+        font-size: 13px;
+    }
+
+    .lightbox-close {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+        top: 15px;
+        right: 15px;
+    }
+}
+</style>
+  <section class="container-content">
+    <h2>Foto Kegiatan</h2>
+    <div class="content-grid">
+        <div class="content-image">
+            {% if galery.gambar %}
+            <img src="{{ galery.gambar.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar1 %}
+            <img src="{{ galery.gambar1.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar2 %}
+            <img src="{{ galery.gambar2.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar3 %}
+            <img src="{{ galery.gambar3.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar4 %}
+            <img src="{{ galery.gambar4.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar5 %}
+            <img src="{{ galery.gambar5.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar6 %}
+            <img src="{{ galery.gambar6.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar7 %}
+            <img src="{{ galery.gambar7.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar8 %}
+            <img src="{{ galery.gambar8.url }}" alt="galery Galery" loading="lazy">
+            {% endif %}
+            {% if galery.gambar9 %}
+            <img src="{{ galery.gambar9.url }}" alt="Foto Galery" loading="lazy">
+            {% endif %}
+        </div>  
+        <div class="card-footer">
+          <p>{{ galery.lokasi }} | {{ galery.tanggal|date:"d F Y" }}</p>
+        </div>
+    </div>
+  </section>
+{% endblock content %}

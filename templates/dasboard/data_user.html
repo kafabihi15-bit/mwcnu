@@ -1,0 +1,986 @@
+{% extends "dasboard/index_user.html" %} {% block content %}
+
+<style>
+  :root {
+    --primary-green: #059669;
+    --secondary-green: #10b981;
+    --light-green: #d1fae5;
+    --dark-green: #047857;
+    --accent-green: #34d399;
+    --bg-dark: rgb(0, 233, 167);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --border-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Modern Container */
+  .containerBerita {
+    width: 100%;
+    padding: 1.5rem;
+    min-height: calc(100vh - 100px);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  }
+
+  /* Glass Card Effect */
+  .card-berita {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-lg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: var(--transition);
+    animation: fadeInUp 0.6s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Header Section */
+  .header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid #e9ecef;
+  }
+
+  .title-wrapper {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .card-berita h1 {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    color: #6c757d;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* Search Box Modern */
+  .search-wrapper {
+    display: flex;
+    gap: 0.75rem;
+    flex: 1;
+    max-width: 400px;
+    min-width: 250px;
+  }
+
+  .search-wrapper input {
+    flex: 1;
+    padding: 0.75rem 1.25rem;
+    border: 2px solid #e9ecef;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    background: white;
+  }
+
+  .search-wrapper input:focus {
+    outline: none;
+    border-color: var(--secondary-green);
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    transform: translateY(-2px);
+  }
+
+  #btn-cari {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #btn-cari:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  }
+
+  #btn-cari:active {
+    transform: translateY(-1px);
+  }
+
+  /* Table Container */
+  .table-container {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    background: white;
+    margin-bottom: 1.5rem;
+  }
+
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Modern Table */
+  .table {
+    margin-bottom: 0;
+    width: 100%;
+    min-width: 1000px;
+  }
+
+  .table thead th {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+    border: none;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .table tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid #f1f3f5;
+  }
+
+  .table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 0%, rgba(5, 150, 105, 0.05) 100%);
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  }
+
+  .table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    color: #495057;
+    font-size: 0.95rem;
+  }
+
+  /* Status Badge */
+  .status-badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .status-admin {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+  }
+
+  .status-staff {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(240, 147, 251, 0.3);
+  }
+
+  /* Action Buttons */
+  .btn-group {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  .btn-group .btn {
+    min-width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .btn-group .btn:hover {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .btn-warning {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    color: white;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+  }
+
+  .btn-warning:hover {
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    color: white;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+  }
+
+  .btn-success:hover {
+    box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+  }
+
+  .btn-danger:hover {
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+  }
+
+  /* Pagination Modern */
+  .pagination {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 1rem 0;
+  }
+
+  .pagination .page-item .page-link {
+    border: none;
+    background: white;
+    color: var(--primary-green);
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow-sm);
+    margin: 0;
+  }
+
+  .pagination .page-item .page-link:hover {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    color: white;
+    box-shadow: var(--shadow-md);
+  }
+
+  .pagination .page-item.disabled .page-link {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Modal Modern */
+  .modal-content {
+    border: none;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .modal-header {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    padding: 1.5rem;
+    border: none;
+  }
+
+  .modal-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+  }
+
+  .modal-body {
+    padding: 2rem;
+  }
+
+  .modal-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #e9ecef;
+  }
+
+  /* Dark Mode */
+  .containerBerita .card-berita.bg-dark {
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px 5px rgba(0, 233, 167, 0.3);
+    border: 1px solid rgba(0, 233, 167, 0.3);
+  }
+
+  .card-berita.bg-dark h1 {
+    color: white;
+    background: linear-gradient(135deg, var(--accent-green), var(--bg-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card-berita.bg-dark .subtitle {
+    color: #9ca3af;
+  }
+
+  .card-berita.bg-dark .table-container {
+    background: rgba(31, 41, 55, 0.8);
+  }
+
+  .table thead.text-dark th {
+    background: linear-gradient(135deg, rgb(0, 172, 114), var(--bg-dark));
+  }
+
+  table tbody.text-dark td {
+    color: #e5e7eb;
+  }
+
+  table tbody.text-dark tr:hover {
+    background: rgba(0, 233, 167, 0.1);
+  }
+
+  .card-berita.bg-dark .search-wrapper input {
+    background: rgba(31, 41, 55, 0.8);
+    border-color: rgba(0, 233, 167, 0.3);
+    color: white;
+  }
+
+  .card-berita.bg-dark .search-wrapper input::placeholder {
+    color: #9ca3af;
+  }
+
+  /* Empty State */
+  .empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: #6c757d;
+  }
+
+  .empty-state i {
+    font-size: 4rem;
+    color: #dee2e6;
+    margin-bottom: 1rem;
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1200px) {
+    .card-berita {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .containerBerita {
+      padding: 1rem;
+    }
+
+    .card-berita {
+      padding: 1rem;
+      border-radius: 12px;
+    }
+
+    .card-berita h1 {
+      font-size: 1.5rem;
+    }
+
+    .header-section {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .search-wrapper {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .table-container {
+      border-radius: 8px;
+    }
+
+    .btn-group {
+      flex-wrap: wrap;
+    }
+
+    .btn-group .btn {
+      min-width: 36px;
+      height: 36px;
+      font-size: 0.85rem;
+    }
+
+    .pagination {
+      flex-wrap: wrap;
+    }
+
+    .pagination .page-item .page-link {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .card-berita h1 {
+      font-size: 1.25rem;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+    }
+
+    .search-wrapper input {
+      font-size: 0.9rem;
+      padding: 0.6rem 1rem;
+    }
+
+    #btn-cari {
+      padding: 0.6rem 1rem;
+    }
+
+    .table thead th,
+    .table tbody td {
+      font-size: 0.85rem;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      padding: 0.3rem 0.75rem;
+    }
+  }
+
+  /* Smooth Loading Animation */
+  .loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .loading-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(16, 185, 129, 0.2);
+    border-top-color: var(--secondary-green);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Custom Scrollbar */
+  .table-responsive::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .table-responsive::-webkit-scrollbar-track {
+    background: #f1f3f5;
+    border-radius: 10px;
+  }
+
+  .table-responsive::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+    border-radius: 10px;
+  }
+
+  .table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-green);
+  }
+</style>
+
+<main class="containerBerita">
+  <div class="card-berita" id="card-berita">
+    <div class="header-section">
+      <div class="title-wrapper">
+        <h1>📊 Data User Management</h1>
+        <div class="subtitle">
+          <i class="fa-solid fa-users"></i>
+          <span>Kelola pengguna sistem dengan mudah</span>
+        </div>
+      </div>
+      
+      <div class="search-wrapper">
+        <input
+          class="form-control"
+          type="text"
+          id="myInput"
+          placeholder="🔍 Cari username, nama, atau email..."
+        />
+        <button id="btn-cari" class="btn btn-primary">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span class="d-none d-sm-inline">Cari</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <div class="table-responsive" id="tabel-user">
+        <table class="table align-middle">
+          <thead class="table-primary text-center">
+            <tr>
+              <th>#</th>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Login Terakhir</th>
+              <th>Status</th>
+              {% if request.user.is_superuser %}
+              <th>Aksi</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% if page_obj %} 
+                {% for i in page_obj %}
+                <tr>
+                  <td class="text-center"><strong>{{ forloop.counter }}</strong></td>
+                  <td>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <i class="fa-solid fa-user-circle" style="color: var(--primary-green);"></i>
+                      <strong>{% if i.username %} {{ i.username }} {% else %} - {% endif %}</strong>
+                    </div>
+                  </td>
+                  <td>
+                    {% if i.email %} 
+                    <a href="mailto:{{ i.email }}" style="color: var(--primary-green); text-decoration: none;">
+                      <i class="fa-solid fa-envelope"></i> {{ i.email }}
+                    </a>
+                    {% else %} - {% endif %}
+                  </td>
+                  <td>
+                    <small>{% if i.last_login %} {{ i.last_login }} {% else %} - {% endif %}</small>
+                  </td>
+                  <td class="text-center">
+                    <span class="status-badge {% if i.is_superuser %}status-admin{% else %}status-staff{% endif %}">
+                      {% if i.is_superuser %} 
+                      <i class="fa-solid fa-crown"></i> Admin 
+                      {% else %} 
+                      <i class="fa-solid fa-user"></i> Staff 
+                      {% endif %}
+                    </span>
+                  </td>
+                  {% if request.user.is_superuser %}
+                      <td class="text-center">
+                        <div class="btn-group" role="group">
+                          <!-- <button -->
+                            <!-- type="button" -->
+                            <!-- data-index="{{ i.id }}" -->
+                            <!-- class="btn btn-warning btn-sm edit" -->
+                            <!-- title="Edit User" -->
+                          <!-- > -->
+                            <!-- <i class="fa-solid fa-pen-to-square"></i> -->
+                          <!-- </button> -->
+                            {% if i.is_superuser %}
+                                {% if i.username == request.user.username %}
+                                    <button
+                                      type="button"
+                                      data-id="{{ i.id }}"
+                                      class="btn btn-success btn-sm admin active disabled"
+                                      title="Akun Aktif"
+                                    >
+                                      <i class="fa-solid fa-check"></i>
+                                    </button>
+                                    {% else %}
+                                    <button
+                                      type="button"
+                                      data-id="{{ i.id }}"
+                                      class="btn btn-success btn-sm unadmin"
+                                      title="Jadikan Staff"
+                                    >
+                                      <i class="fa-solid fa-user-minus"></i>
+                                    </button>
+                                {% endif %} 
+                          {% else %}
+                          <button
+                            type="button"
+                            data-id="{{ i.id }}"
+                            class="btn btn-success btn-sm admin"
+                            title="Jadikan Admin"
+                          >
+                            <i class="fa-solid fa-user-plus"></i>
+                          </button>
+                          {% endif %}
+                          <button
+                            data-id="{{ i.id }}"
+                            class="btn btn-danger btn-sm hapus"
+                            title="Hapus User"
+                          >
+                            <i class="fa-solid fa-trash-alt"></i>
+                          </button>
+                        </div>
+                      </td>
+                  {% endif %}
+                </tr>
+                {% endfor %} 
+            {% else %}
+            <tr>
+              <td colspan="8" class="empty-state">
+                <i class="fa-solid fa-inbox"></i>
+                <h5 style="margin-top: 1rem; color: #6c757d;">Tidak ada data user</h5>
+                <p style="color: #adb5bd; font-size: 0.9rem;">Belum ada user yang terdaftar dalam sistem</p>
+              </td>
+            </tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Pagination" class="mt-4 d-flex justify-content-center">
+      <ul class="pagination pagination-rounded">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+            <i class="fa-solid fa-chevron-left"></i>
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link"><i class="fa-solid fa-chevron-left"></i></span>
+        </li>
+        {% endif %} 
+        
+        {% for num in page_obj.paginator.page_range %} 
+        {% if num == page_obj.number %}
+        <li class="page-item active">
+          <span class="page-link">{{ num }}</span>
+        </li>
+        {% elif num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% elif num == 1 or num == page_obj.paginator.num_pages %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% elif num == page_obj.number|add:"-3" or num == page_obj.number|add:"3" %}
+        <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% endif %} 
+        {% endfor %} 
+        
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+            <i class="fa-solid fa-chevron-right"></i>
+          </a>
+        </li>
+        {% else %}
+        <li class="page-item disabled">
+          <span class="page-link"><i class="fa-solid fa-chevron-right"></i></span>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+  </div>
+</main>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header text-white">
+        <h1 class="modal-title fs-5" id="editModalLabel">
+          <i class="fa-solid fa-user-pen"></i> Edit User
+        </h1>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="formEdit" action="" method="post">
+        {% csrf_token %}
+        <div class="modal-body" id="ModalBody">
+          <!-- Form content will be loaded here -->
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+            <i class="fa-solid fa-xmark"></i> Tutup
+          </button>
+          <button type="submit" class="btn btn-success">
+            <i class="fa-solid fa-save"></i> Simpan Perubahan
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    const cardBerita = document.getElementById("card-berita");
+    const tdTabel = document.querySelector("tbody");
+    const thTabel = document.querySelector("thead");
+
+    if (savedTheme == "dark") {
+      thTabel.classList.add("text-dark");
+      if (tdTabel) tdTabel.classList.add("text-dark");
+      if (cardBerita) cardBerita.classList.add("bg-dark");
+    }
+
+    // Search functionality
+    const tmbCari = document.getElementById("btn-cari");
+    const loadingOverlay = document.getElementById("loadingOverlay");
+
+    tmbCari.addEventListener("click", function (e) {
+      const keyword = document.getElementById("myInput").value;
+      const urlCari = "{% url 'website:search-user' %}";
+      
+      loadingOverlay.classList.add("active");
+
+      fetch(urlCari, {
+        method: "POST",
+        body: JSON.stringify({ keyword: keyword }),
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": "{{ csrf_token }}",
+        },
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          loadingOverlay.classList.remove("active");
+          if (data.success) {
+            const tabelElement = document.getElementById("tabel-user");
+            tabelElement.innerHTML = data.user;
+            attachEventListeners();
+          } else {
+            window.location.href = "{% url 'website:user-all' %}";
+          }
+        })
+        .catch(() => {
+          loadingOverlay.classList.remove("active");
+        });
+    });
+
+    // Enter key search
+    document.getElementById("myInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        tmbCari.click();
+      }
+    });
+
+    function attachEventListeners() {
+      document.addEventListener('click', function(e) {
+        if(e.target.closest('.hapus')) {
+          e.preventDefault();
+          const btn = e.target.closest('.hapus');
+          const idData = btn.dataset.id;
+          const urlHapus = '/user/hapus/'+idData+'/';
+          
+          swal.fire({
+            title: "Yakin ingin menghapus?",
+            text: "Data user ini akan dihapus permanen!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#ef4444",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Ya, hapus!",
+            cancelButtonText: "Batal"
+          }).then((hasil) => {
+            if (hasil.isConfirmed) {
+              loadingOverlay.classList.add("active");
+              fetch(urlHapus)
+                .then((response) => response.json())
+                .then((data) => {
+                  loadingOverlay.classList.remove("active");
+                  if (data.success) {
+                    swal.fire({
+                      icon: "success",
+                      title: "Berhasil!",
+                      text: data.messages,
+                      timer: 2000
+                    }).then(() => window.location.reload());
+                  } else {
+                    swal.fire({
+                      icon: "error",
+                      title: "Gagal!",
+                      text: data.messages,
+                    });
+                  }
+                })
+                .catch((err) => {
+                  loadingOverlay.classList.remove("active");
+                  swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "Terjadi kesalahan sistem",
+                  });
+                });
+            }
+          });
+        }
+
+        if (e.target.closest('.admin')) {
+          e.preventDefault();
+          const btn = e.target.closest('.admin');
+          const idData = btn.dataset.id;
+          const urlAdmin = '/user/admin/' + idData + '/';
+
+          swal.fire({
+            title: "Jadikan Admin?",
+            text: "User ini akan mendapatkan akses admin!",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#10b981",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Ya, jadikan admin",
+            cancelButtonText: "Batal"
+          }).then((hasil) => {
+            if (hasil.isConfirmed) {
+              loadingOverlay.classList.add("active");
+              fetch(urlAdmin)
+                .then((response) => response.json())
+                .then((data) => {
+                  loadingOverlay.classList.remove("active");
+                  if (data.success) {
+                    swal.fire({
+                      icon: "success",
+                      title: "Berhasil!",
+                      text: data.messages,
+                      timer: 2000
+                    }).then(() => window.location.reload());
+                  } else {
+                    swal.fire({
+                      icon: "error",
+                      title: "Gagal!",
+                      text: data.messages,
+                    });
+                  }
+                })
+                .catch(() => {
+                  loadingOverlay.classList.remove("active");
+                  swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "Terjadi kesalahan sistem.",
+                  });
+                });
+            }
+          });
+        }
+
+        if (e.target.closest('.unadmin')) {
+          e.preventDefault();
+          const btn = e.target.closest('.unadmin');
+          const idData = btn.dataset.id;
+          const urlUnadmin = '/user/admin/' + idData + '/';
+
+          swal.fire({
+            title: "Jadikan Staff?",
+            text: "Akses admin user ini akan dicabut!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#f59e0b",
+            cancelButtonColor: "#6c757d",
+            confirmButtonText: "Ya, jadikan staff",
+            cancelButtonText: "Batal"
+          }).then((hasil) => {
+            if (hasil.isConfirmed) {
+              loadingOverlay.classList.add("active");
+              fetch(urlUnadmin)
+                .then((response) => response.json())
+                .then((data) => {
+                  loadingOverlay.classList.remove("active");
+                  if (data.success) {
+                    swal.fire({
+                      icon: "success",
+                      title: "Berhasil!",
+                      text: data.messages,
+                      timer: 2000
+                    }).then(() => window.location.reload());
+                  } else {
+                    swal.fire({
+                      icon: "error",
+                      title: "Gagal!",
+                      text: data.messages,
+                    });
+                  }
+                })
+                .catch(() => {
+                  loadingOverlay.classList.remove("active");
+                  swal.fire({
+                    icon: "error",
+                    title: "Error",
+                    text: "Terjadi kesalahan sistem.",
+                  });
+                });
+            }
+          });
+        }
+
+        if (e.target.closest('.edit')) {
+          e.preventDefault();
+          const btn = e.target.closest('.edit');
+          const idUser = btn.dataset.index;
+          const urlEdit = '/user/edit/' + idUser + '/';
+
+          loadingOverlay.classList.add("active");
+          fetch(urlEdit)
+            .then((response) => response.json())
+            .then((html) => {
+              loadingOverlay.classList.remove("active");
+              const formEdit = html.formEdit;  
+              document.getElementById("ModalBody").innerHTML = html.formEdit;
+              const editModal = new bootstrap.Modal(document.getElementById('editModal'));
+              editModal.show();
+            })
+            .catch(() => {
+              loadingOverlay.classList.remove("active");
+              swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "Gagal memuat data user.",
+              });
+            });
+        }
+      });
+    }
+
+    attachEventListeners(); // initial binding
+  });
+</script>
+{% endblock %}

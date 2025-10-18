@@ -1,0 +1,290 @@
+{% load static %}
+<style>
+/* ===============================
+   KAJIAN SECTION STYLE (ISOLATED)
+   =============================== */
+
+/* Container Utama */
+.dark-mode .container-content h2{
+    color: white;
+}
+.container-content h2 {
+    font-size: clamp(25px, 5vw, 35px);
+    font-weight: 700;
+    text-transform: capitalize;
+    color: #1a1a1a;
+    position: relative;
+    padding-bottom: 12px;
+}
+.container-content h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #00ff66 0%, #1ecb6e 100%);
+    border-radius: 3px;
+}
+
+/* 🔹 Layout Dua Kolom */
+.kajian-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: flex-start;
+    padding-bottom: 50px;
+}
+
+/* Kolom kiri (4 kartu kecil) */
+.kajian-left {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+/* Kolom kanan (1 kartu besar) */
+.kajian-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* 🔹 Card kecil (kajian lain) */
+.dark-mode .kajian-card{
+    background: transparent;
+}
+.kajian-card {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.kajian-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.kajian-card img {
+    width: 40%;
+    min-width: 140px;
+    object-fit: cover;
+    height: 150px;
+}
+
+.kajian-info {
+    flex: 1;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.kajian-info span:nth-child(1) {
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.kajian-info span:nth-child(2) {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #555;
+}
+
+.kajian-footer {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #1ecb6e;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    margin-top: auto;
+}
+
+.kajian-footer span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 🔹 Card besar (kajian utama) */
+.dark-mode .kajian-hero{
+    background:transparent;
+    box-shadow: 0 0 30px 5px rgba(0, 255, 179, 0.3);
+}
+.kajian-hero {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    transition: 0.4s ease;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+.kajian-hero:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 50px rgba(0, 0, 0, 0.15);
+}
+
+.kajian-hero img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+}
+
+.kajian-eye {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #1ecb6e;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 10;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.kajian-hero:hover .kajian-eye {
+    background: #1ecb6e;
+    color: white;
+    transform: scale(1.15) rotate(5deg);
+}
+
+/* Caption & Footer Hero */
+.kajian-caption {
+    padding: 30px;
+}
+
+.kajian-caption h4 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.kajian-caption .kajian-text {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.kajian-caption .kajian-footer {
+    border: none;
+    padding-top: 0;
+}
+
+/* ===============================
+   Responsive
+   =============================== */
+@media (max-width: 992px) {
+    .kajian-row {
+        flex-direction: column; /* 👉 Card besar di atas */
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+    }
+    .kajian-right {
+        justify-content: center;
+        order: -1;
+    }
+}
+
+/* Tidak ubah arah flex untuk card kecil di HP */
+@media (max-width: 576px) {
+    .kajian-card {
+        flex-direction: row; /* tetap horizontal */
+    }
+    .kajian-card img {
+        width: 45%;
+        height: 130px;
+    }
+    .kajian-info {
+        padding: 10px 15px;
+    }
+    .kajian-caption {
+        padding: 20px;
+    }
+}
+</style>
+
+<section class="container-content mb-3 mb-lg-5">
+    <h2>Kajian</h2>
+    <div class="kajian-row">
+        <!-- 🔹 Kolom kiri: 4 card kecil -->
+         {% if kajianLain %}
+            <div class="kajian-left">
+                {% for k in kajianLain %}
+                <div class="kajian-card" data-id="{{ k.id }}}">
+                    <img src="{{ k.gambar.url }}" alt="{{ k.judul }}">
+                    <div class="kajian-info">
+                        <span>{{ k.judul }}</span>
+                        <span>{{ k.isi|safe|truncatewords:10 }}</span>
+                        <div class="kajian-footer">
+                            <span><i class="fa-solid fa-location-dot"></i> {{ k.lokasi }}</span>
+                            <span><i class="fa-solid fa-calendar-days"></i> {{ k.tanggal|date:"d M Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+        <div class="row">
+            <img src="dsdsdsd/aas" alt="invalid foto anggota">
+            <div>Belum ada kajian</div>
+        </div>
+        {% endif %}
+        <!-- 🔹 Kolom kanan (1 card besar) -->
+
+        {% if kajian %}
+        <div class="kajian-right">
+            <div class="kajian-hero" data-id="{{ kajian.id }}">
+                <div class="kajian-eye"><i class="fa-solid fa-eye"></i></div>
+                <img src="{{ kajian.gambar.url }}" alt="{{ kajian.judul }}">
+                <div class="kajian-caption text-capitalize">
+                    <h4>{{ kajian.judul }}</h4>
+                    <span class="kajian-text">{{ kajian.isi|safe|truncatewords:10 }}</span>
+                    <div class="kajian-footer">
+                        <span><i class="fa-solid fa-location-dot"></i> {{ kajian.lokasi }}</span>
+                        <span><i class="fa-solid fa-calendar-days"></i> {{ kajian.tanggal|date:"d M Y" }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        document.querySelectorAll(".kajian-card").forEach(card => {
+            card.addEventListener("click", function(e){
+                e.preventDefault();
+                const id = card.dataset.id;
+                window.location.href = `{% url 'berita:DetailKajian' %}?detail=${id}`
+            });
+        });
+
+        document.querySelector(".kajian-hero").addEventListener("click", function(e){
+            e.preventDefault();
+            const id = this.dataset.id;
+            window.location.href = `{% url 'berita:DetailKajian' %}?detail=${id}`
+        });
+    });
+</script>

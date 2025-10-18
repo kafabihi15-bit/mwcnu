@@ -1,0 +1,235 @@
+{% extends "dasboard/index_user.html" %}
+{% load static %}
+{% block content %}
+<style>
+    .contentForm {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .header-edit-card {
+        width: 70%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+        box-shadow: 0 0 15px 1px rgba(176, 176, 176, 0.47);
+        border-radius: 1rem;
+        background-color: white;
+    }
+    .header-edit-card h4 {
+        width: 100%;
+        background-image: linear-gradient(250deg, rgb(7, 251, 157), rgb(3, 141, 122));
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 1rem;
+        color: white;
+    }
+    .header-edit-card form {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .header-edit-card form input,
+    .header-edit-card form textarea {
+        margin-bottom: 10px;
+        box-shadow: 0 0 5px 1px rgba(176, 176, 176, 0.47);
+    }
+    @media screen and (max-width: 768px) {
+        .header-edit-card {
+            width: 100%;
+            padding: 1rem;
+        }
+    }
+
+
+/* ================== DARK MODE FIX ================== */
+
+/* Container background dark */
+.header-edit-main.header-dark-theme {
+    background: linear-gradient(135deg, var(--dark-bg-primary) 0%, var(--dark-bg-secondary) 100%);
+}
+.header-edit-main.header-dark-theme::before {
+    background: 
+        radial-gradient(circle at 20% 30%, var(--dark-shadow-green) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, var(--dark-shadow-green) 0%, transparent 60%),
+        linear-gradient(135deg, transparent 0%, rgba(34, 197, 94, 0.05) 100%);
+}
+.header-edit-main.header-dark-theme.header-bg-container::after {
+    background: var(--dark-glass-overlay);
+    backdrop-filter: blur(12px);
+}
+
+/* Card dark */
+.dark .header-edit-card {
+    background: var(--dark-surface-elevated) !important;
+    border: 1px solid var(--dark-border) !important;
+    box-shadow: 0 0 20px -1px var(--light-green) !important;
+}
+
+/* Typography dark */
+.dark .header-edit-subtitle { color: var(--dark-text-secondary); }
+.dark .header-form-label { color: var(--dark-text-primary); }
+
+/* Form fields dark */
+.dark input,
+.dark textarea,
+.dark .header-form-select,
+.dark .header-form-file {
+    background-color: var(--dark-surface);
+    border: 2px solid rgb(13, 204, 169);
+    color:white;
+    box-shadow: 0 0 15px -5px rgb(13, 204, 169);
+
+}
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: var(--dark-text-muted);
+}
+.dark input:focus,
+.dark textarea:focus,
+.dark .header-form-select:focus,
+.dark .header-form-file:focus {
+    border-color: var(--dark-green-primary);
+    box-shadow: 0 0 0 3px var(--dark-shadow-green);
+    background-color: var(--dark-surface-elevated);
+    box-shadow: 0 0 15px -2px white;
+    color: white;
+}
+
+/* Success & error state */
+.dark .header-form-success {
+    border-color: var(--dark-green-primary) !important;
+    box-shadow: 0 0 0 3px var(--dark-shadow-green) !important;
+    background-color: var(--dark-surface-elevated) !important;
+}
+.dark .header-form-error {
+    border-color: #f87171 !important;
+    box-shadow: 0 0 0 3px rgba(248,113,113,0.2) !important;
+    background-color: var(--dark-surface-elevated) !important;
+}
+
+/* Button dark */
+.dark .btn-success {
+    border: 1px solid var(--dark-green-primary);
+    color: white;
+    padding: 0.5rem 1rem
+}
+.dark .btn-success:hover {
+    border-color: var(--dark-green-accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px -8px var(--dark-shadow-green);
+}
+.dark .btn-success:disabled {
+    background: var(--dark-border);
+    border-color: var(--dark-border);
+    color: var(--dark-text-muted);
+    cursor: not-allowed;
+}
+
+/* Scrollbar dark */
+.dark .header-form-textarea::-webkit-scrollbar-thumb {
+    background: var(--dark-border);
+}
+.dark .header-form-textarea::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-border-light);
+}
+
+</style>
+
+<div class="contentForm">
+    <div class="header-edit-card">
+        <h4>Form Kontak</h4>
+        <form action="/form/contact/" id="formKontak" method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-12 col-sm-6">
+                    {{ form.namaFooter }}
+                    {{ form.urlInstagram }}
+                    {{ form.urlFacebook }}
+                    {{ form.urlTiktok }}
+                </div>
+                <div class="col-12 col-sm-6">
+                    {{ form.no_hp }}
+                    {{ form.email }}
+                    {{ form.alamat }}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-success">Simpan</button>
+            <button type="button" onclick="kembali()" class="btn btn-success">Kembali</button>
+        </form>
+    </div>
+</div>
+
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    let savedTheme = localStorage.getItem('theme') || 'light';
+    const html = document.documentElement;
+    html.setAttribute('data-theme', savedTheme);
+    html.classList.remove('light', 'dark');
+    html.classList.add(savedTheme);
+    
+    if (savedTheme === 'dark'){
+        const headerContainer = document.querySelector('.header-edit-card');
+        headerContainer.classList.add('dark');
+    } else{
+        const headerContainer = document.querySelector('.header-edit-card');
+        headerContainer.classList.remove('dark');
+    }
+
+  });
+</script>
+
+<script>
+    function kembali() {
+        window.location.href = "{% url 'website:dasboard-admin' %}";
+    }
+
+    document.getElementById('formKontak').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const formdata = new FormData(form);
+        const csrftoken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+        fetch(form.action, {
+            method: 'POST',
+            body: formdata,
+            headers: {
+                'X-CSRFToken': csrftoken
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: 'Kontak berhasil disimpan',
+                }).then(() => {
+                    window.location.reload();
+                })
+            } else {
+                swal.fire({
+                    icon: 'error',
+                    title: 'Gagal disimpan',
+                    text:  data.message,
+                }).then(() => {
+                    window.location.reload();
+                })
+            }
+        })
+        .catch(error => {
+            swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: error,
+            }).then(() => {
+                window.location.reload();
+            })
+        });
+    });
+</script>
+{% endblock content %}

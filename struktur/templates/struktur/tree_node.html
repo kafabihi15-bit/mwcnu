@@ -1,0 +1,21 @@
+{% load static %}
+<li>
+  <div class="node">
+    {{ node.nama }}
+    {% if node.anggota %}
+      <div class="anggota">
+        {% for a in node.anggota %}
+          👤 {{ a }}<br>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% if node.bawahan %}
+    <ul>
+      {% for child in node.bawahan %}
+        {% include "struktur/tree_node.html" with node=child %}
+      {% endfor %}
+    </ul>
+  {% endif %}
+</li>

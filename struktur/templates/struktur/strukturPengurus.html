@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-4">
+                    <h1 class="display-5 fw-bold text-success mb-2">Struktur Organisasi</h1>
+                    <p class="lead text-muted">
+                        Struktur kepengurusan dan hubungan hierarki dalam organisasi
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📱 Mobile View -->
+    <div class="d-block d-lg-none">
+        <div class="row g-3" id="mobile-view">
+            {% for jabatan in jabatan_list %}
+            <div class="col-12">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header text-white py-3">
+                        <h5 class="mb-0 fw-bold">
+                            <i class="fas fa-user-tie me-2"></i>{{ jabatan.nama }}
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% with anggotas=jabatan.anggota.all %}
+                            {% if anggotas %}
+                                <h6 class="text-secondary mb-3">Anggota:</h6>
+                                <div class="row g-2">
+                                    {% for anggota in anggotas %}
+                                    <div class="col-12 col-sm-6">
+                                        <div class="d-flex align-items-center p-2 bg-light rounded">
+                                            {% if anggota.foto %}
+                                            <img src="{{ anggota.foto.url }}" 
+                                                 alt="{{ anggota.nama }}" 
+                                                 class="rounded-circle me-3"
+                                                 style="width: 50px; height: 50px; object-fit: cover;">
+                                            {% else %}
+                                            <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center me-3"
+                                                 style="width: 50px; height: 50px;">
+                                                <i class="fas fa-user text-white"></i>
+                                            </div>
+                                            {% endif %}
+                                            <div>
+                                                <strong class="d-block">{{ anggota.nama }}</strong>
+                                                <small class="text-muted">{{ anggota.jabatan.nama }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                <p class="text-muted mb-0">Belum ada anggota</p>
+                            {% endif %}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- 💻 Desktop View -->
+    <div class="d-none d-lg-block">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div id="orgchart-container"
+                     style="width: 100%; height: 700px; background: #f8f9fa; border-radius: 10px; overflow: hidden;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 👤 Anggota Detail Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0 tex-success">
+                        <i class="fas fa-users me-2"></i>Daftar Anggota Pengurus
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        {% for anggota in anggota_list %}
+                        <div class="col-12 col-md-4 col-lg-3">
+                            <div class="card border-0 shadow-sm text-center h-100">
+                                {% if anggota.foto %}
+                                <img src="{{ anggota.foto.url }}" class="card-img-top" alt="{{ anggota.nama }}"
+                                     style="height: 220px; object-fit: cover;">
+                                {% else %}
+                                <div class="d-flex align-items-center justify-content-center bg-secondary text-white"
+                                     style="height: 220px;">
+                                    <i class="fas fa-user fa-3x"></i>
+                                </div>
+                                {% endif %}
+                                <div class="card-body">
+                                    <h6 class="fw-bold mb-1">{{ anggota.nama }}</h6>
+                                    <p class="text-muted small mb-1">{{ anggota.jabatan.nama }}</p>
+                                    <p class="text-secondary small fst-italic mb-0">"{{ anggota.moto }}"</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-center text-muted">Belum ada anggota yang terdaftar.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://balkangraph.com/js/OrgChart.js"></script>
+
+<!-- ✅ Script untuk OrgChart -->
+<script>
+    const treeData = {{ tree_data|safe }};
+
+    // 🔹 Fungsi untuk ubah struktur ke format OrgChart
+    function flattenTree(data, parentId = null, arr = []) {
+        data.forEach(item => {
+            arr.push({
+                id: item.id,
+                pid: parentId,
+                name: item.nama,
+                title: item.anggota.join(", ") || "-"
+            });
+            if (item.children && item.children.length > 0) {
+                flattenTree(item.children, item.id, arr);
+            }
+        });
+        return arr;
+    }
+
+    const flatData = flattenTree(treeData);
+
+    // 🔹 Pastikan OrgChart tersedia
+    if (typeof OrgChart !== "undefined") {
+        const chart = new OrgChart(document.getElementById("orgchart-container"), {
+            template: "ula",
+            enableSearch: false,
+            nodeBinding: {
+                field_0: "name",
+                field_1: "title"
+            },
+            nodes: flatData,
+            mouseScrool: OrgChart.action.zoom,
+        });
+
+        // 🎨 Ganti warna tema ke #169976
+        chart.templates.ula.node = chart.templates.ula.node.replace(/#039BE5/g, "#169976");
+        chart.templates.ula.field_0 = chart.templates.ula.field_0.replace(/#ffffff/g, "#ffffff");
+        chart.templates.ula.field_1 = chart.templates.ula.field_1.replace(/#ffffff/g, "#e0f7ef");
+
+    } else {
+        console.error("❌ OrgChart tidak terdeteksi! Periksa koneksi CDN atau pastikan script dimuat setelah container.");
+    }
+</script>
+
+{% endblock %}

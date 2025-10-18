@@ -1,0 +1,94 @@
+{% extends "dasboard/index_user.html" %}
+{% block content %}
+<style>
+
+    :root{
+        --bg-dark:rgb(0, 233, 167);
+    }
+    .contentUtama{
+        width: 100%;
+        height: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color:transparent;
+        padding: 2rem;
+        box-shadow: 0 0 5px 1px #0000001a;
+    }
+    .content-form{
+        width: 60%;
+        height: auto;
+        padding: 4rem;
+        background-color: white;
+        box-shadow: 0 0 10px 2px #0000001a;
+        border-radius: 15px;
+        border-radius: 30px 0 0 30px/45px 0 0 45px;
+        border-left: 9px solid rgb(1, 136, 104);
+        transition: all 0.6s linear;
+    }
+    .content-form:hover{
+        box-shadow: -4px 0 15px 2px rgb(0, 181, 133);
+        transition: all 0.6s ease;
+    }
+    .content-form h1{
+        color: rgb(0, 128, 85);
+        font-family: Arial;
+        font-weight: bold;
+    }
+    .content-form form input{
+        margin-bottom: 0.7rem;
+    }
+    /*mode dark*/
+    .content-form.bg-dark{
+        background-color: rgb(0, 128, 117);
+        box-shadow: 0 0 10px 1px rgb(0, 233, 167);
+        border-left: 9px solid rgb(0, 233, 167);
+        transition: all 0.6s linear;
+    }
+    .content-form.bg-dark h1{
+        color: var(--bg-dark);
+    }
+
+    @media screen and (max-width:770px) {
+        .content-form{
+            width: 80%;
+            padding: 2rem 2rem;
+        }
+    }
+
+     @media screen and (max-width:470px) {
+        .content-form{
+            width: 100%;
+            padding: 2rem 1rem;
+        }
+     }
+</style>
+  <div class="container contentUtama">
+    <section class="content-form">
+        <h1>Edit User</h1>
+        <form action="{% url 'website:edit-user' %}" method="post">
+            {% csrf_token %}
+            {{ form }}
+            <button type="submit" class="btn btn-success mb-1">Simpan</button>
+            <a class="btn btn-warning mb-1" href="{% url 'website:edit-password-user' %}">Edit Password</a>
+        </form>
+    </section>
+  </div>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let savedTheme = localStorage.getItem('theme') || 'light';
+        const box1 = document.querySelector('.content-form');
+        if (box1){
+            if (savedTheme == 'dark'){
+                box1.classList.add('bg-dark');
+            }else{
+                box1.classList.remove('bg-dark');
+            }
+        }
+
+
+    });
+  </script>
+{% endblock content %}

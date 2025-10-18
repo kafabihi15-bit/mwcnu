@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="{{ berita.judul }}">
+  <meta property="og:description" content="{{ berita.deskripsi|truncatewords:20 }}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ berita.gambar_1.url }}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Detail Berita</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --primary: #16a34a;
+      --primary-dark: #15803d;
+      --primary-light: #dcfce7;
+      --accent: #10b981;
+      --secondary: #f0fdf4;
+      --text-dark: #1a202c;
+      --text-light: #64748b;
+      --white: #ffffff;
+      --gray-light: #f8fafc;
+      --gray-border: #e2e8f0;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+      --shadow-xl: 0 20px 50px rgba(0, 0, 0, 0.15);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #f8fafc 0%, #e0f2f1 100%);
+      color: var(--text-dark);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Hero Slider Section */
+    .hero-section {
+      width: 100%;
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(22, 163, 74, 0.05) 0%, transparent 100%);
+    }
+
+    .slider-container {
+      position: relative;
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 600px;
+      overflow: hidden;
+      border-radius: 0 0 32px 32px;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+    }
+
+    .slider img {
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Navigation Buttons */
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: none;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      font-size: 32px;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-btn:hover {
+      background: var(--white);
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: var(--shadow-lg);
+      color: var(--primary-dark);
+    }
+
+    .nav-btn:active {
+      transform: translateY(-50%) scale(0.95);
+    }
+
+    .prev-btn {
+      left: 24px;
+    }
+
+    .next-btn {
+      right: 24px;
+    }
+
+    /* Indicators */
+    .indicators {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(20px);
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .indicator {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .indicator.active {
+      background: var(--white);
+      width: 36px;
+      border-radius: 50px;
+      border-color: var(--primary);
+    }
+
+    .indicator:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: scale(1.2);
+    }
+
+    /* Main Container */
+    .article-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 48px;
+    }
+
+    /* Main Content */
+    .main-content {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 56px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    }
+
+    .article-title {
+      font-size: 2.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .article-meta {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      padding: 20px 0;
+      margin-bottom: 32px;
+      border-bottom: 2px solid var(--gray-border);
+      flex-wrap: wrap;
+    }
+
+    .author, .date {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .author::before {
+      content: '✍️';
+      font-size: 1.2rem;
+    }
+
+    .date::before {
+      content: '📅';
+      font-size: 1.2rem;
+    }
+
+    .article-content {
+      font-size: 1.125rem;
+      line-height: 1.9;
+      color: var(--text-dark);
+      margin-bottom: 48px;
+    }
+
+    .article-content p {
+      margin-bottom: 1.5rem;
+    }
+
+    .article-content h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .article-content h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 2rem 0 1rem;
+      color: var(--text-dark);
+    }
+
+    .article-content ul, .article-content ol {
+      margin: 1.5rem 0;
+      padding-left: 2rem;
+    }
+
+    .article-content li {
+      margin-bottom: 0.75rem;
+    }
+
+    /* Share Section */
+    .share-section {
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary) 100%);
+      padding: 32px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      border: 2px solid var(--primary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .share-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(22, 163, 74, 0.1) 0%, transparent 70%);
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 0.8; }
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: var(--white);
+      padding: 18px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 1;
+      border: 2px solid transparent;
+    }
+
+    .share-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-dark);
+    }
+
+    .share-btn:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-self: flex-start;
+      position: sticky;
+      top: 24px;
+    }
+
+    .sidebar-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      border: 1px solid var(--gray-border);
+    }
+
+    .sidebar-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .sidebar-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 3px solid var(--primary);
+      position: relative;
+    }
+
+    .sidebar-title::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .related-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .related-list li {
+      position: relative;
+      padding-left: 24px;
+      transition: var(--transition);
+    }
+
+    .related-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+      transition: var(--transition);
+    }
+
+    .related-list li:hover::before {
+      left: 4px;
+    }
+
+    .related-list a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-weight: 500;
+      line-height: 1.6;
+      transition: var(--transition);
+      display: block;
+    }
+
+    .related-list a:hover {
+      color: var(--primary);
+      padding-left: 8px;
+    }
+
+    .empty-state {
+      color: var(--text-light);
+      text-align: center;
+      padding: 32px 16px;
+      font-style: italic;
+      background: var(--gray-light);
+      border-radius: var(--radius-sm);
+      border: 2px dashed var(--gray-border);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .article-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .sidebar {
+        position: relative;
+        top: 0;
+      }
+
+      .slider-container {
+        height: 450px;
+      }
+
+      .main-content {
+        padding: 40px 32px;
+      }
+
+      .article-title {
+        font-size: 2.25rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .slider-container {
+        height: 350px;
+        border-radius: 0 0 24px 24px;
+      }
+
+      .nav-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+      }
+
+      .prev-btn {
+        left: 12px;
+      }
+
+      .next-btn {
+        right: 12px;
+      }
+
+      .main-content {
+        padding: 32px 24px;
+      }
+
+      .article-title {
+        font-size: 1.875rem;
+      }
+
+      .article-content {
+        font-size: 1.05rem;
+      }
+
+      .sidebar-card {
+        padding: 24px;
+      }
+
+      .article-container {
+        padding: 0 16px 60px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .slider-container {
+        height: 280px;
+      }
+
+      .article-title {
+        font-size: 1.625rem;
+      }
+
+      .article-meta {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .share-btn {
+        padding: 16px 32px;
+        font-size: 0.95rem;
+        width: 100%;
+        justify-content: center;
+      }
+
+      .indicators {
+        bottom: 16px;
+        padding: 8px 16px;
+      }
+    }
+
+    /* Loading Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .main-content, .sidebar-card {
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .sidebar-card:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+
+
+    /* Outlined Style */
+.back-btn-outline {
+  background: white;
+  color: #16a34a;
+  padding: 14px 32px;
+  border: 2px solid #16a34a;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Inter', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-btn-outline:hover {
+  background: #16a34a;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.3);
+}
+
+.back-btn-outline:active {
+  transform: translateY(0);
+}
+  </style>
+</head>
+<body>
+  <!-- Hero Section with Slider -->
+  <div class="hero-section">
+    <div class="slider-container">
+      <div class="slider" id="slider">
+        {% if berita.gambar_1 %}
+        <img src="{{ berita.gambar_1.url }}" alt="Berita 1">
+        {% endif %}
+        {% if berita.gambar_2 %}
+        <img src="{{ berita.gambar_2.url }}" alt="Berita 2">
+        {% endif %}
+        {% if berita.gambar_3 %}
+        <img src="{{berita.gambar_3.url}}" alt="Berita 3">
+        {% endif %}
+      </div>
+
+      <button class="nav-btn prev-btn" id="prevBtn">‹</button>
+      <button class="nav-btn next-btn" id="nextBtn">›</button>
+      <div class="indicators" id="indicators"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="article-container">
+    <main class="main-content">
+      <h1 class="article-title">{{ berita.judul }}</h1>
+      <div class="article-meta">
+        <div class="author" style="text-transform: capitalize;">{{ berita.user.username }}</div>
+        <div class="date">{{berita.tanggal|date:"d F Y"}}</div>
+      </div>
+      <div class="article-content">
+        {{ berita.isi|safe }}
+      </div>
+
+      <div class="share-section">
+        <a href="https://api.whatsapp.com/send?text={{ berita.judul|urlencode }}%0A{{ request.build_absolute_uri|urlencode }}" target="_blank" class="share-btn" class="share-btn">
+          📤 Bagikan ke WhatsApp
+        </a>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <button id="back" class="back-btn-outline"><i class="fa-solid fa-arrow-right-to-bracket"></i> Kembali</button>
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Berita Terkait</h3>
+        <ul class="related-list">
+          {% if beritaLain %}
+            {% for b in beritaLain %}
+            <li><a href="#">{{ b.judul }}</a></li>
+            {% endfor %}
+          {% else %}
+          <li style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 20px; text-align: center; border-radius: 12px; color: #64748b; font-style: italic; border: 2px dashed #d1fae5;">
+            📰 Belum ada berita terkait saat ini
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Kategori Lainnya</h3>
+        <ul class="related-list">
+          {% if kategoriLain %}
+            {% for i,b in kategoriLain.items %}
+            <li><a href="#">{{ i }}</a></li> aa
+            {% endfor %}
+
+          {% else %}
+           <li style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 20px; text-align: center; border-radius: 12px; color: #64748b; font-style: italic; border: 2px dashed #d1fae5;">
+             📰 Belum ada Kategori lainnya
+           </li>
+          {% endif %}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    document.getElementById("back").addEventListener("click", function(e) {
+      e.preventDefault();
+      window.history.back();
+    });
+  </script>
+
+  <script>
+    // Slider functionality
+    const slider = document.getElementById('slider');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const indicatorsContainer = document.getElementById('indicators');
+    
+    const slides = slider.querySelectorAll('img');
+    let currentSlide = 0;
+    const totalSlides = slides.length;
+
+    // Create indicators
+    slides.forEach((_, index) => {
+      const indicator = document.createElement('div');
+      indicator.classList.add('indicator');
+      if (index === 0) indicator.classList.add('active');
+      indicator.addEventListener('click', () => goToSlide(index));
+      indicatorsContainer.appendChild(indicator);
+    });
+
+    const indicators = document.querySelectorAll('.indicator');
+
+    function updateSlider() {
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateSlider();
+    }
+
+    nextBtn.addEventListener('click', nextSlide);
+    prevBtn.addEventListener('click', prevSlide);
+
+    // Auto-play slider
+    let autoPlayInterval = setInterval(nextSlide, 5000);
+
+    // Pause auto-play on hover
+    slider.addEventListener('mouseenter', () => {
+      clearInterval(autoPlayInterval);
+    });
+
+    slider.addEventListener('mouseleave', () => {
+      autoPlayInterval = setInterval(nextSlide, 5000);
+    });
+
+    // Touch/swipe support for mobile
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    slider.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    });
+
+    slider.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    });
+
+    function handleSwipe() {
+      if (touchStartX - touchEndX > 50) {
+        nextSlide();
+      } else if (touchEndX - touchStartX > 50) {
+        prevSlide();
+      }
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+  </script>
+</body>
+</html>

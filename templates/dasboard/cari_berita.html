@@ -1,0 +1,180 @@
+{% extends "dasboard/index_user.html" %}
+
+{% block content %}
+
+<style>
+  :root {
+    --primary: #0d6efd;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --card-shadow: rgba(0, 0, 0, 0.1);
+  }
+
+  .boxCari {
+    width: 100%;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #f0f4ff, #ffffff);
+    height: auto;
+  }
+
+  .kotakCari {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .kotakCari .card {
+    width: 100%;
+    max-width: 500px;
+    background-color: #ffffff;
+    padding-bottom: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 20px var(--card-shadow);
+    transition: all 0.3s ease;
+  }
+
+  .kotakCari .card-header {
+    font-weight: bold;
+    background: var(--primary);
+    color: white;
+    border-radius: 0.75rem 0.75rem 0 0;
+    padding: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .input-cari {
+    width: 100%;
+    padding: 0 1rem;
+  }
+
+  .input-group input {
+    border-radius: 0.5rem 0 0 0.5rem;
+    border: 1px solid #ced4da;
+    padding: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .input-group .btn {
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .boxCard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .card-berita {
+    width: 18rem;
+    height: 380px;
+    border: none;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  }
+
+  .card-berita:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .card-berita .card-img-top {
+    height: 50%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .card-berita .card-body {
+    padding: 1rem;
+  }
+
+  .card-berita .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .card-berita .card-text {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 1rem;
+  }
+
+  .detail.btn {
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+  }
+
+  @media screen and (max-width: 500px) {
+    .card-berita {
+      width: 100%;
+      height: auto;
+    }
+
+    .card-berita .card-img-top {
+      height: 200px;
+    }
+  }
+</style>
+
+<main class="boxCari">
+
+  <!-- Form Pencarian -->
+  <section class="kotakCari">
+    <div class="card text-center">
+      <div class="card-header">
+        Search Berita
+      </div>
+
+      <form action="{% url 'berita:cari-berita' %}" method="post">
+        {% csrf_token %}
+        <div class="card-body">
+          <div class="input-cari">
+            <div class="input-group">
+              <input name="cari" type="text" class="form-control" placeholder="Cari berita terkini..." aria-label="Search" aria-describedby="button-addon2">
+              <button class="btn btn-success" type="submit" id="button-addon2">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Hasil Pencarian -->
+   <section class="hasilPencarian">
+  {% if berita %}
+  <div class="container w-100 boxCard">
+    {% for i in berita %}
+    <div class="card-berita">
+      <img src="{{ i.gambar_1.url }}" class="card-img-top" alt="Gambar Berita">
+      <div class="card-body">
+        <h5 class="card-title">{{ i.judul }}</h5>
+        <p class="card-text">{{ i.isi|truncatewords:9|safe }}</p>
+        <a href="{% url 'berita:detail-berita' %}?detail={{ i.id }}" class="btn btn-success detail">Detail Berita</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="container d-flex justify-content-center align-items-center py-3">
+    <div class="card py-3 px-4 text-center">
+      <div class="card-body">
+        <h5 class="card-title">Cari Berita</h5>
+        <p class="card-text">Masukkan kata kunci yang benar untuk mencari berita anda.</p>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+</main>
+
+{% endblock content %}
+

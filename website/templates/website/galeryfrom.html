@@ -1,0 +1,453 @@
+{% extends "dasboard/index_user.html" %}
+{% load static %}
+
+{% block head %}
+{{ block.super }}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+{{ form.media }}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock head %}
+
+{% block content %}
+
+<style>
+    :root {
+        --primary: #11c790;
+        --primary-dark: #0fa876;
+        --light-bg: #ffffff;
+        --light-gray: #f8f9fa;
+        --border: #e2e8f0;
+        --text-dark: #2d3748;
+        --text-light: #718096;
+        --error: #e53e3e;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        background: var(--light-gray);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        padding: 2rem 1rem;
+        color: var(--text-dark);
+    }
+
+    /* Container utama */
+    .formberita {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        background: var(--light-bg);
+        padding: 1.8rem 1rem;
+        border-radius: 12px 12px 0 0;
+        border-bottom: 3px solid var(--primary);
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        box-shadow: var(--shadow);
+    }
+
+    .form-header i {
+        color: var(--primary);
+        font-size: 1.8rem;
+    }
+
+    .form-header h3 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--text-dark);
+    }
+
+    .form-container {
+        background: var(--light-bg);
+        border-radius: 0 0 12px 12px;
+        box-shadow: var(--shadow);
+        padding: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-group-wrapper {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group-wrapper label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.6rem;
+        color: var(--text-dark);
+    }
+
+    .required {
+        color: var(--error);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--border);
+        border-radius: 8px;
+        background: var(--light-gray);
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        border-color: var(--primary);
+        outline: none;
+        background: #fff;
+        box-shadow: 0 0 0 3px rgba(17, 199, 144, 0.15);
+    }
+
+    textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .help-text {
+        font-size: 0.8rem;
+        color: var(--text-light);
+        margin-top: 0.3rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    /* Input file */
+    .file-input-wrapper {
+        position: relative;
+    }
+
+    .file-input-wrapper input[type="file"] {
+        display: none;
+    }
+    .file-input-wrapper input[type="checkbox"] {
+        display: none;
+    }
+    .file-input-wrapper label[for="gambar-clear_id"] {
+        display: none;        
+    }
+    .file-input-label {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        justify-content: flex-start;
+        border: 2px dashed var(--primary);
+        border-radius: 8px;
+        padding: 1rem;
+        background: #f6fffa;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .file-input-label:hover {
+        background: #e6fff3;
+    }
+
+    .file-input-label i {
+        color: var(--primary);
+        font-size: 1.3rem;
+    }
+
+    .file-input-text strong {
+        color: var(--text-dark);
+        display: block;
+    }
+
+    .file-input-text small {
+        color: var(--text-light);
+    }
+
+    .file-preview {
+        margin-top: 0.5rem;
+        padding: 0.7rem 1rem;
+        background: #f0fdf4;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #15803d;
+        display: none;
+    }
+
+    /* Tombol */
+    .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .tombol {
+        flex: 1;
+        min-width: 150px;
+        padding: 0.85rem 1.5rem;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s ease;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .tombol-save {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .tombol-save:hover {
+        background: var(--primary-dark);
+    }
+
+    .tombol-publish {
+        background: #10b981;
+        color: #fff;
+    }
+
+    .tombol-publish:hover {
+        background: #059669;
+    }
+
+    .tombol-batal {
+        background: #e2e8f0;
+        color: var(--text-dark);
+    }
+
+    .tombol-batal:hover {
+        background: #cbd5e0;
+    }
+
+    /* Responsif */
+    @media (max-width: 768px) {
+        .form-container {
+            padding: 1.5rem;
+        }
+
+        .form-header {
+            flex-direction: column;
+            text-align: center;
+            padding: 1.2rem;
+        }
+
+        .form-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .tombol {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        body {
+            padding: 1rem;
+        }
+
+        .form-container {
+            padding: 1rem;
+        }
+
+        .form-header h3 {
+            font-size: 1.1rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+        }
+
+        .tombol {
+            font-size: 0.9rem;
+            padding: 0.7rem 1rem;
+        }
+        .container{
+            padding: 0;
+        }
+        .container-fluid{
+            padding: 0;
+        }
+    }
+</style>
+<div id="{{statusForm}}" data-status="{{statusForm}}"></div>
+<div class="formberita">
+    <div class="form-header">
+        <i class="fas fa-newspaper"></i>
+        <h3>{{  title }}</h3>
+    </div>
+
+    <section class="form-container">
+        <form id="{{ status_id }}" action="{% url 'berita:galery' %}" method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {% for field in form %}
+                {% if field.name != 'status' %}
+                    <div class="form-group-wrapper">
+                        {% if field.label %}
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                                {% if field.field.required %}<span class="required">*</span>{% endif %}
+                            </label>
+                        {% endif %}
+
+                        {% if field.field.widget.input_type == 'file' %}
+                            <div class="file-input-wrapper">
+                                {{ field }}
+                                <label for="{{ field.id_for_label }}" class="file-input-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <div class="file-input-text">
+                                        <strong>Pilih file atau drag & drop</strong>
+                                        <small>{{ field.help_text|safe }}</small>
+                                    </div>
+                                </label>
+                                <div class="file-preview"></div>
+                            </div>
+                        {% else %}
+                            {{ field }}
+                            {% if field.help_text %}
+                                <div class="help-text">
+                                    <i class="fas fa-info-circle"></i>
+                                    {{ field.help_text|safe }}
+                                </div>
+                            {% endif %}
+                        {% endif %}
+
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="form-actions">
+                <button class="tombol tombol-save save simpan" type="submit" data-nama="simpan">
+                    <i class="fas fa-save"></i> Simpan
+                </button>
+                <a href="" id="kembali" class="tombol tombol-batal">
+                    <i class="fas fa-times"></i> Kembali
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        document.getElementById("kembali").addEventListener('click', function(e){
+            e.preventDefault();
+            window.history.back();
+        })
+    })
+</script>
+
+<script>
+/* === PREVIEW FILE === */
+document.querySelectorAll('input[type="file"]').forEach(input => {
+    input.addEventListener('change', function() {
+        const preview = this.parentElement.querySelector('.file-preview');
+        if (this.files.length > 0) {
+            const file = this.files[0];
+            const size = (file.size / 1024 / 1024).toFixed(2);
+            preview.textContent = `✓ ${file.name} (${size} MB)`;
+            preview.style.display = 'block';
+        }
+    });
+});
+</script>
+
+<script>
+document.getElementById('{{ status_id }}').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const judul = document.querySelector("#judul")?.value.trim() || "";
+    const lokasi = document.querySelector("#lokasi")?.value.trim() || "";
+    const foto = document.querySelector("[name=gambar]").files[0];
+    const statusForm = document.getElementById("{{statusForm}}").dataset.status;
+     if (!judul) {
+        Swal.fire({
+            icon: "warning",
+            title: "Form tidak valid",
+            text: "Judul berita wajib diisi!",
+        });
+        return;
+    }
+    if (!lokasi) {
+        Swal.fire({
+            icon: "warning",
+            title: "Form tidak valid",
+            text: "Lokasi berita wajib diisi!",
+        });
+        return;
+    }
+    if (statusForm !== "update") {
+        if (!foto) {
+            Swal.fire({
+                icon: "warning",
+                title: "Form tidak valid",
+                text: "Gambar berita tidak boleh kosong!",
+            });
+            return;
+        }
+    }
+
+    const tombol = e.submitter.dataset.nama;
+    const form = e.target;
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: data.message || "Data berhasil disimpan",
+                showConfirmButton: false,
+                timer: 2000
+            }).then(() => { 
+              window.location.reload();
+            
+            });
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: data.message || "Data gagal disimpan",
+            });
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        Swal.fire({
+            icon: 'error',
+            title: 'Error!',
+            text: "Terjadi kesalahan koneksi.",
+        });
+    });
+});
+
+</script>
+{% endblock content %}

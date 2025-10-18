@@ -1,0 +1,354 @@
+{% extends "dasboard/index_user.html" %}
+
+{% block content %}
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .form-container {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .form-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 40px rgba(34, 139, 34, 0.15);
+    border: 1px solid rgba(34, 139, 34, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .form-card:hover {
+    box-shadow: 0 15px 50px rgba(34, 139, 34, 0.2);
+    transform: translateY(-5px);
+  }
+
+  .form-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .form-header h2 {
+    color: #1b5e20;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #2e7d32, #1b5e20);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .form-header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #4caf50, #2e7d32);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+
+  .form-group {
+    margin-bottom: 1.8rem;
+    position: relative;
+  }
+
+  .form-label {
+    display: block;
+    color: #2e7d32;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+  }
+
+  .form-input,
+  .form-select {
+    width: 100%;
+    padding: 0.95rem 1.2rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #333;
+    background: #ffffff;
+    transition: all 0.3s ease;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .form-input:focus,
+  .form-select:focus {
+    border-color: #4caf50;
+    box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.1);
+    background: #fafffe;
+  }
+
+  .form-input:hover,
+  .form-select:hover {
+    border-color: #66bb6a;
+  }
+
+  .form-select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%232e7d32' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    padding-right: 3rem;
+  }
+
+  .form-select option {
+    padding: 0.5rem;
+  }
+
+  .icon-wrapper {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4caf50;
+    pointer-events: none;
+  }
+
+  .input-with-icon {
+    padding-left: 3rem;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+    letter-spacing: 0.5px;
+    margin-top: 1rem;
+  }
+
+  .btn-submit:hover {
+    background: linear-gradient(135deg, #45a049 0%, #1b5e20 100%);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px rgba(76, 175, 80, 0.3);
+  }
+
+  .helper-text {
+    font-size: 0.85rem;
+    color: #757575;
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
+
+  /* Animasi untuk input yang terisi */
+  .form-input:not(:placeholder-shown) ~ .form-label,
+  .form-select:valid ~ .form-label {
+    color: #4caf50;
+  }
+
+  /* Responsif untuk Mobile */
+  @media (max-width: 576px) {
+    .form-container {
+      padding: 1rem;
+      margin: 1rem auto;
+    }
+
+    .form-card {
+      padding: 1.5rem;
+      border-radius: 16px;
+    }
+
+    .form-header h2 {
+      font-size: 1.5rem;
+    }
+
+    .form-input,
+    .form-select {
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    .btn-submit {
+      padding: 0.9rem 1.5rem;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  /* Responsif untuk Tablet */
+  @media (min-width: 577px) and (max-width: 992px) {
+    .form-container {
+      max-width: 550px;
+      padding: 1.25rem;
+    }
+
+    .form-card {
+      padding: 2rem;
+    }
+
+    .form-header h2 {
+      font-size: 1.75rem;
+    }
+  }
+
+  /* Responsif untuk Laptop dan Desktop */
+  @media (min-width: 993px) {
+    .form-container {
+      max-width: 650px;
+    }
+
+    .form-card:hover {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Animasi loading untuk tombol submit */
+  .btn-submit.loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+  }
+
+  .btn-submit.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Dark mode support (opsional) */
+  @media (prefers-color-scheme: dark) {
+    .form-card {
+      background: linear-gradient(135deg, #1e1e1e 0%, #252525 100%);
+      border-color: rgba(76, 175, 80, 0.2);
+    }
+
+    .form-input,
+    .form-select {
+      background: #2a2a2a;
+      border-color: #404040;
+      color: #e0e0e0;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+      background: #323232;
+    }
+
+    .form-label {
+      color: #81c784;
+    }
+
+    .helper-text {
+      color: #9e9e9e;
+    }
+  }
+</style>
+
+<div class="form-container">
+  <div class="form-card">
+    <div class="form-header">
+      <h2>{% if jabatan %}Edit Jabatan{% else %}Tambah Jabatan{% endif %}</h2>
+    </div>
+
+    <form method="post" id="jabatanForm">
+      {% csrf_token %}
+      
+      <div class="form-group">
+        <label class="form-label" for="nama">Nama Jabatan</label>
+        <input 
+          type="text" 
+          id="nama"
+          name="nama" 
+          class="form-input" 
+          value="{{ jabatan.nama|default:'' }}" 
+          required
+          placeholder="Masukkan nama jabatan"
+          autocomplete="off">
+        <p class="helper-text">Contoh: Manajer, Supervisor, Staff, dll.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="parent">Parent (Atasan)</label>
+        <select name="parent" id="parent" class="form-select">
+          <option value="">-- Tidak ada atasan --</option>
+          {% for p in jabatans %}
+            <option value="{{ p.id }}" {% if jabatan.parent.id == p.id %}selected{% endif %}>
+              {{ p.nama }}
+            </option>
+          {% endfor %}
+        </select>
+        <p class="helper-text">Pilih atasan langsung untuk jabatan ini</p>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submitBtn">
+        <span>💾 Simpan Jabatan</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Animasi loading saat submit
+  document.getElementById('jabatanForm').addEventListener('submit', function() {
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+  });
+
+  // Animasi untuk input focus
+  const inputs = document.querySelectorAll('.form-input, .form-select');
+  inputs.forEach(input => {
+    input.addEventListener('focus', function() {
+      this.parentElement.style.transform = 'scale(1.01)';
+    });
+    
+    input.addEventListener('blur', function() {
+      this.parentElement.style.transform = 'scale(1)';
+    });
+  });
+</script>
+
+{% endblock content %}

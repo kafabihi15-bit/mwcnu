@@ -1,0 +1,895 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+:root {
+    --green: #2e7d32;
+    --green-light: #43a047;
+    --green-soft: #e8f5e9;
+    --green-dark: #1b5e20;
+    --text-dark: #1a202c;
+    --text-light: #718096;
+    --text-muted: #a0aec0;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(46, 125, 50, 0.1);
+    --shadow-hover: 0 12px 40px rgba(46, 125, 50, 0.2);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
+    color: var(--text-dark);
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+    padding-top: 80px;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #0f172a 0%, #1a1f2e 100%);
+    color: #f1f5f9;
+    --text-dark: #f1f5f9;
+    --text-light: #cbd5e1;
+    --text-muted: #94a3b8;
+}
+
+/* ⭐ CONTAINER */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* ⭐ HEADING */
+h1 {
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    position: relative;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    margin: 1.5rem 0 3rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* ⭐ BERITA UTAMA / FEATURED */
+.featured-section {
+    position: relative;
+    margin-bottom: 4rem;
+    margin-top: 1rem;
+}
+
+.newBerita {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: white;
+    border-radius: 24px;
+    overflow: hidden;
+    height: 500px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    margin-bottom: 2rem;
+    group: 'featured';
+}
+
+.newBerita:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.newBerita img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.newBerita:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.95);
+}
+
+.newBerita::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(46, 125, 50, 0.8) 50%, rgba(30, 90, 40, 0.95) 100%);
+    z-index: 1;
+    transition: var(--transition);
+}
+
+.newBerita:hover::before {
+    background: linear-gradient(180deg, transparent 0%, rgba(46, 125, 50, 0.9) 50%, rgba(30, 90, 40, 0.98) 100%);
+}
+
+.overlay-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px;
+    z-index: 2;
+    transform: translateY(0);
+    transition: var(--transition);
+}
+
+.newBerita:hover .overlay-content {
+    transform: translateY(-8px);
+}
+
+.newBerita h5 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    line-height: 1.3;
+}
+
+.newBerita small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    color: #e2f3e7;
+    font-weight: 500;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ⭐ FILTER BAR */
+.filter-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+    background: #fff;
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    backdrop-filter: blur(10px);
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body.dark .filter-section {
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(46, 125, 50, 0.2);
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 18px 14px 44px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: var(--transition);
+    background: #f8fafc;
+}
+
+body.dark .search-box input {
+    background: rgba(15, 23, 42, 0.5);
+    border-color: rgba(46, 125, 50, 0.3);
+    color: #f1f5f9;
+}
+
+.search-box input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.1);
+    background: #fff;
+    outline: none;
+}
+
+.search-box::before {
+    content: '🔍';
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+.filter-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.category-scroll {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 8px 0;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(46, 125, 50, 0.3) transparent;
+}
+
+.category-scroll::-webkit-scrollbar {
+    height: 8px;
+}
+
+.category-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+    background: rgba(46, 125, 50, 0.3);
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.category-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(46, 125, 50, 0.6);
+}
+
+.category-btn {
+    flex-shrink: 0;
+    padding: 10px 20px;
+    background: var(--green-soft);
+    border: 2px solid var(--green-light);
+    color: var(--green);
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    z-index: -1;
+    transition: left 0.4s ease;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    border-color: var(--green);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+}
+
+.category-btn.active::before {
+    left: 0;
+}
+
+/* ⭐ GRID BERITA */
+.berita {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ⭐ CARD BERITA */
+.card-berita-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: var(--transition);
+    perspective: 1000px;
+}
+
+.card-berita {
+    background: #fff;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    border: 1px solid rgba(46, 125, 50, 0.1);
+    position: relative;
+    height: 100%;
+}
+
+body.dark .card-berita {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: rgba(46, 125, 50, 0.2);
+}
+
+.card-berita::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: 10;
+}
+
+.card-berita-link:hover .card-berita::before {
+    transform: scaleX(1);
+}
+
+.card-berita:hover {
+    transform: translateY(-12px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card-img-wrapper {
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.card-berita:hover .card-img-top {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1);
+}
+
+.category-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(46, 125, 50, 0.95);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    z-index: 5;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-body {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--green);
+    margin: 0;
+    text-transform: capitalize;
+    transition: var(--transition);
+    line-height: 1.4;
+}
+
+.card-berita:hover .card-title {
+    color: var(--green-dark);
+}
+
+.card-text {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin: 0;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex-grow: 1;
+}
+
+.card-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(46, 125, 50, 0.1);
+    padding-top: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.card-footer span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ⭐ NO RESULT */
+.no-result {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 4rem 2rem;
+    font-size: 1.1rem;
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.no-result::before {
+    content: '📭';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* ⭐ PAGINATION */
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.pagination {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 0;
+}
+
+.pagination li {
+    display: inline-block;
+}
+
+.pagination a,
+.pagination span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--green-light);
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+    min-width: 44px;
+    background: var(--green-soft);
+    cursor: pointer;
+}
+
+.pagination a:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.pagination .active span {
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    color: white;
+    border-color: var(--green);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+}
+
+.pagination .disabled span {
+    color: var(--text-muted);
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+body.dark .pagination .disabled span {
+    background: rgba(15, 23, 42, 0.3);
+    border-color: rgba(46, 125, 50, 0.2);
+}
+
+/* ⭐ RESPONSIVE */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .berita {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    h1::after {
+        bottom: -10px;
+        width: 80px;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+        margin: 1rem 0 2rem;
+    }
+
+    .filter-section {
+        flex-direction: column;
+        padding: 20px;
+        gap: 1.2rem;
+    }
+
+    .newBerita {
+        height: 380px;
+        margin-bottom: 1.5rem;
+    }
+
+    .newBerita h5 {
+        font-size: 1.8rem;
+    }
+
+    .overlay-content {
+        padding: 24px;
+    }
+
+    .berita {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .category-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .newBerita {
+        height: 300px;
+        border-radius: 16px;
+    }
+
+    .newBerita h5 {
+        font-size: 1.4rem;
+    }
+
+    .overlay-content {
+        padding: 16px;
+    }
+
+    .newBerita small {
+        font-size: 0.9rem;
+    }
+
+    .berita {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .filter-section {
+        padding: 16px;
+    }
+
+    .category-btn {
+        padding: 8px 14px;
+        font-size: 0.8rem;
+    }
+
+    .card-title {
+        font-size: 1rem;
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+    }
+
+    .pagination {
+        gap: 4px;
+    }
+
+    .pagination a,
+    .pagination span {
+        padding: 8px 10px;
+        font-size: 0.85rem;
+        min-width: 40px;
+    }
+}
+
+/* ⭐ UTILITIES */
+.text-capitalize {
+    text-transform: capitalize;
+}
+
+.fade-out {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+</style>
+
+<div class="container">
+    {% if newBerita %}
+    <div class="featured-section">
+        <a href="{% url 'berita:DetailKajian' %}?detail={{newBerita.id}}" class="newBerita">
+            <img src="{{ newBerita.gambar.url }}" alt="Berita Utama">
+            <div class="overlay-content">
+                <h5>{{ newBerita.judul }}</h5>
+                {% if newBerita.view %}
+                <small>👁️ {{ newBerita.view }} views</small>
+                {% endif %}
+            </div>
+        </a>
+    </div>
+    {% endif %}
+
+    {% if newBerita %}
+    <div class="filter-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari berita...">
+        </div>
+        <div>
+            <div class="filter-label">📁 Filter Lokasi</div>
+            <div class="category-scroll" id="categoryScroll">
+                <button class="category-btn active" data-category="all">Semua</button>
+                {% for lokasi in kategori_berita %}
+                <button class="category-btn" data-category="{{ lokasi }}">{{ lokasi }}</button>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <section class="berita" id="beritaList">
+        {% if page_obj %}
+        {% for item in page_obj %}
+        <a href="{% url 'berita:DetailKajian' %}?detail={{item.id}}"
+           class="card-berita-link"
+           data-category="{{ item.lokasi }}">
+            <div class="card-berita">
+                <div class="card-img-wrapper">
+                    <span class="category-badge">{{ item.lokasi|truncatechars:12 }}</span>
+                    <img src="{{ item.gambar.url }}" class="card-img-top" alt="{{ item.judul }}">
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.judul }}</h5>
+                    <div class="card-footer">
+                        <span class="text-capitalize">
+                            <i class="fa-solid fa-user"></i>
+                            <strong>{{ item.user.username|truncatechars:15 }}</strong>
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <i>{{ item.tanggal|date:"d M Y" }}</i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+        {% else %}
+        <h4 class="no-result">Tidak ada berita</h4>
+        {% endif %}
+    </section>
+
+    <h4 id="noResultMessage" class="no-result" style="display:none;">Berita tidak ditemukan...</h4>
+
+    {% if page_obj.has_other_pages %}
+    <nav aria-label="Page navigation" class="pagination-wrapper">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+            <li><a href="?page={{ page_obj.previous_page_number }}">&laquo; Sebelumnya</a></li>
+            {% else %}
+            <li class="disabled"><span>&laquo; Sebelumnya</span></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="active"><span>{{ num }}</span></li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li><a href="?page={{ num }}">{{ num }}</a></li>
+                {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li><a href="?page={{ page_obj.next_page_number }}">Selanjutnya &raquo;</a></li>
+            {% else %}
+            <li class="disabled"><span>Selanjutnya &raquo;</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('searchInput');
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const cards = document.querySelectorAll('.card-berita-link');
+    const noResultMessage = document.getElementById('noResultMessage');
+    const beritaList = document.getElementById('beritaList');
+
+    function filterNews() {
+        const keyword = searchInput.value.toLowerCase();
+        const activeCategory = document.querySelector('.category-btn.active').dataset.category;
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            const category = card.dataset.category.toLowerCase();
+            const matchSearch = text.includes(keyword);
+            const matchCategory = (activeCategory === 'all' || category === activeCategory.toLowerCase());
+
+            if (matchSearch && matchCategory) {
+                card.style.display = 'block';
+                card.classList.remove('fade-out');
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+                card.classList.add('fade-out');
+            }
+        });
+
+        noResultMessage.style.display = visibleCount ? 'none' : 'block';
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('keyup', filterNews);
+    }
+
+    categoryButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            categoryButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterNews();
+        });
+    });
+
+    // Dark mode support
+    if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark');
+    }
+
+    // Smooth scroll untuk category scroll
+    const categoryScroll = document.getElementById('categoryScroll');
+    if (categoryScroll) {
+        let isDown = false;
+        let startX;
+        let scrollLeft;
+
+        categoryScroll.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - categoryScroll.offsetLeft;
+            scrollLeft = categoryScroll.scrollLeft;
+        });
+
+        categoryScroll.addEventListener('mouseleave', () => {
+            isDown = false;
+        });
+
+        categoryScroll.addEventListener('mouseup', () => {
+            isDown = false;
+        });
+
+        categoryScroll.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - categoryScroll.offsetLeft;
+            const walk = (x - startX) * 1;
+            categoryScroll.scrollLeft = scrollLeft - walk;
+        });
+    }
+});
+</script>
+
+{% endblock content %}
