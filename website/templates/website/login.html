@@ -1,6 +1,5 @@
 {% extends "base.html" %}
 
-
 {% block content %}
 <style>
 :root {
@@ -10,6 +9,7 @@
     --shadow-color: rgba(0, 0, 0, 0.15);
 }
 
+/* --- tampilan utama --- */
 .contentLogin {
     width: 100%;
     height: 100vh;
@@ -127,66 +127,77 @@
     .boxLogin {
         padding: 2rem 1.5rem;
     }
-
     .boxLogin h1 {
         font-size: 2rem;
     }
-
     .boxLogin form input {
         font-size: 1rem;
     }
 }
 </style>
 
-
 <header class="contentLogin">
     <section class="boxLogin"
-    data-aos="fade-right"
+        data-aos="fade-right"
         data-aos-offset="300"
-        data-aos-easing="ease-in-sine"
-        >
+        data-aos-easing="ease-in-sine">
         <h1>Login</h1>
         <form id="formLogin" action="{% url 'website:login' %}" method="post">
             {% csrf_token %}
-            <input type="text" placeholder="Username" name="username">
-            <input type="password" placeholder="Password" name="password">
+            <input type="text" placeholder="Username" name="username" required>
+            <input type="password" placeholder="Password" name="password" required>
             <span>Daftar akun <a href="{% url 'website:register' %}">Klik disini</a></span>
             <button type="submit" class="btn btn-success py-2 px-5 d-block m-auto">Login</button>
         </form>
     </section>
 </header>
-  
+
+
 <script>
-    document.getElementById('formLogin').addEventListener('submit', function(event) {
-        event.preventDefault();
+document.getElementById('formLogin').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const overlay = document.getElementById('loadingOverlay');
+    const form = event.target;
+    const formData = new FormData(form);
+    // tampilkan loading
+    overlay.classList.add('active');
 
-        const form = event.target;
-        const formData = new FormData(form);
-
-        fetch(form.action,{
-            method:"POST",
-            body:formData,
-            headers:{
-                'X-CSRFToken': '{{ csrf_token }}'
-            }
-        }).then(res => res.json())
-        .then(data => {
-            if (data.success){
-                swal.fire({
-                    icon:'success',
-                    title:'Berhasil',
-                    text:data.message
-                }).then(() => {
-                    window.location.href = "{% url 'website:dasboard-admin' %}"
-                })
-            } else{
-                swal.fire({
-                    icon:'error',
-                    title:'Gagal',
-                    text:data.message
-                });
-            }
-        })
+    fetch(form.action, {
+        method: "POST",
+        body: formData,
+        headers: {
+            'X-CSRFToken': '{{ csrf_token }}'
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        overlay.classList.remove('active'); // sembunyikan loading
+        if (data.success) {
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil',
+                text: data.message,
+                confirmButtonColor: '#00b353',
+            }).then(() => {
+                window.location.href = "{% url 'website:dasboard-admin' %}";
+            });
+        } else {
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal',
+                text: data.message,
+                confirmButtonColor: '#d33'
+            });
+        }
+    })
+    .catch(() => {
+        overlay.classList.remove('active');
+        Swal.fire({
+            icon: 'error',
+            title: 'Terjadi Kesalahan',
+            text: 'Gagal terhubung ke server.'
+        });
     });
+});
 </script>
 {% endblock content %}

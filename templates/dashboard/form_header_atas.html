@@ -1,451 +1,407 @@
 {% extends "dashboard/index_user.html" %}
 {% block content %}
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
 
-    :root {
-        --primary-green: #00ED6B;
-        --secondary-green: #00b353;
-        --dark-green: #016B47;
-        --light-green: #4DF0B8;
-        --accent-green: #7FFFD4;
-        --pure-white: #ffffff;
-        --off-white: #fafbfc;
-        --light-gray: #f8fafc;
-        --border-gray: #e2e8f0;
-        --text-dark: #1a202c;
-        --text-gray: #64748b;
-        --shadow-light: rgba(0, 237, 107, 0.1);
-        --shadow-medium: rgba(0, 237, 107, 0.2);
-        --shadow-dark: rgba(0, 107, 71, 0.3);
-        --glass-overlay: rgba(255, 255, 255, 0.85);
-        --dark-overlay: rgba(0, 237, 167, 0.15);
-        --border-radius: 16px;
-        --border-radius-lg: 24px;
-        --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    .header-edit-main {
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        min-height: auto;
-        padding: 3rem 2rem;
-        position: relative;
-        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-    }
-
-    .header-edit-main::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: 
-            radial-gradient(circle at 20% 30%, var(--shadow-light) 0%, transparent 60%),
-            radial-gradient(circle at 80% 70%, var(--shadow-light) 0%, transparent 60%),
-            linear-gradient(135deg, transparent 0%, rgba(0, 237, 107, 0.03) 100%);
-        pointer-events: none;
-        z-index: 1;
-    }
-
-    .header-edit-main.header-bg-container {
-        background-image: url(/static/img/mejad.webp);
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        background-blend-mode: overlay;
-    }
-
-    .header-edit-main.header-bg-container::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: var(--glass-overlay);
-        backdrop-filter: blur(8px);
-        z-index: 2;
-    }
-
-    .header-edit-card {
-        background-color: #4DF0B8;
-        position: relative;
-        z-index: 10;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        max-width: 680px;
-        padding: 3rem 0rem;
-        background: var(--pure-white);
-        border-radius: var(--border-radius-lg);
-        border: 1px solid var(--border-gray);
-        box-shadow: 
-            0 20px 25px -5px rgba(0, 0, 0, 0.1),
-            0 10px 10px -5px rgba(0, 0, 0, 0.04),
-            0 0 0 1px rgba(255, 255, 255, 0.05);
-        animation: headerFadeInUp 0.6s ease-out;
-        opacity: 0;
-        transform: translateY(30px);
-        transition: var(--transition);
-    }
-
-    @keyframes headerFadeInUp {
-        from { opacity: 0; transform: translateY(30px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .header-edit-title {
-        font-size: 2.5rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
-        -webkit-background-clip: text;
-        color: transparent;
-        text-align: center;
-        font-family: 'Poppins', sans-serif;
-        margin-bottom: 0.5rem;
-        letter-spacing: -0.025em;
-    }
-
-    .header-edit-subtitle {
-        font-size: 1rem;
-        color: var(--text-gray);
-        text-align: center;
-        font-family: 'Inter', sans-serif;
-        margin-bottom: 2.5rem;
-    }
-
-    .header-form-group {
-        margin-bottom: 1.5rem;
-        position: relative;
-        width: 35rem;
-    }
-
-    .header-form-label {
-        display: block;
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--text-dark);
-        margin-bottom: 0.5rem;
-    }
-
-    .header-form-input,
-    .header-form-textarea,
-    .header-form-select,
-    .header-form-file {
-        width: 100%;
-        padding: 0.875rem 1rem;
-        border: 2px solid var(--border-gray);
-        border-radius: var(--border-radius);
-        background-color: var(--pure-white);
-        font-size: 0.95rem;
-        color: var(--text-dark);
-        transition: var(--transition);
-    }
-
-    .header-form-input:focus,
-    .header-form-textarea:focus,
-    .header-form-select:focus,
-    .header-form-file:focus {
-        outline: none;
-        border-color: var(--primary-green);
-        box-shadow: 0 0 0 3px var(--shadow-light);
-        transform: translateY(-1px);
-    }
-
-    .header-form-textarea {
-        min-height: 120px;
-        resize: vertical;
-    }
-
-    .header-form-select {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-        background-position: right 0.5rem center;
-        background-repeat: no-repeat;
-        background-size: 1.5em 1.5em;
-        padding-right: 2.5rem;
-    }
-
-    /* Checkbox Styling */
-    .header-form-checkbox {
-        width: auto !important;
-        margin-right: 0.5rem;
-        transform: scale(1.2);
-        accent-color: var(--primary-green);
-        cursor: pointer;
-        display: none;
-    }
-    .header-form-group label{
-        display: none;
-    }
-    .header-form-group:has(.header-form-checkbox) .header-form-label {
-        display: flex;
-        align-items: center;
-    }
-
-    /* Success/Error States */
-    .header-form-success {
-        border-color: #10b981 !important;
-        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1) !important;
-    }
-    .header-form-error {
-        border-color: #ef4444 !important;
-        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
-    }
-
-    /* CKEditor 4 & 5 placeholder */
-    .cke_editable::before,
-    .ck-editor__editable[role="textbox"]::before {
-        content: attr(data-placeholder);
-        color: var(--text-gray);
-        font-style: italic;
-        margin: 10px;
-        pointer-events: none;
-        font-family: 'Inter', sans-serif;
-        font-size: 0.95rem;
-    }
-
-    @media screen and (max-width: 768px) {
-        .header-form-group{
-            width: 25rem;
-        }
-    }
-    @media screen and (max-width: 555px){
-        .header-form-group{
-            width: 19rem;
-        }
-        .header-edit-card{
-            background-color: transparent;
-            padding: 0rem;
-        }
-    }
-
-
-    /* ================== DARK MODE FIX ================== */
-
-/* Container background dark */
-.header-edit-main.header-dark-theme {
-    background: linear-gradient(135deg, var(--dark-bg-primary) 0%, var(--dark-bg-secondary) 100%);
-}
-.header-edit-main.header-dark-theme::before {
-    background: 
-        radial-gradient(circle at 20% 30%, var(--dark-shadow-green) 0%, transparent 60%),
-        radial-gradient(circle at 80% 70%, var(--dark-shadow-green) 0%, transparent 60%),
-        linear-gradient(135deg, transparent 0%, rgba(34, 197, 94, 0.05) 100%);
-}
-.header-edit-main.header-dark-theme.header-bg-container::after {
-    background: var(--dark-glass-overlay);
-    backdrop-filter: blur(12px);
+/* ========== VARIABEL ========== */
+:root {
+  --primary-green: #00ED6B;
+  --secondary-green: #00b353;
+  --white: #ffffff;
+  --gray-border: #e2e8f0;
+  --gray-light: #f8fafc;
+  --text-dark: #1a202c;
+  --text-muted: #64748b;
+  --shadow-green: rgba(0, 237, 107, 0.4); /* Shadow lebih kuat */
+  --radius: 12px; /* Sedikit lebih kecil agar modern */
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Transisi lebih halus */
 }
 
-/* Card dark */
-.dark .header-edit-card {
-    background: var(--dark-surface-elevated) !important;
-    border: 1px solid var(--dark-border) !important;
-    box-shadow: 0 0 20px -1px var(--light-green) !important;
+/* Dark Mode Variables (Default, akan diaktifkan oleh JS Anda) */
+html.dark {
+  --white: #1e293b;
+  --gray-border: #334155;
+  --gray-light: #0f172a;
+  --text-dark: #f1f5f9;
+  --text-muted: #94a3b8;
 }
 
-/* Typography dark */
-.dark .header-edit-subtitle { color: var(--dark-text-secondary); }
-.dark .header-form-label { color: var(--dark-text-primary); }
-
-/* Form fields dark */
-.dark .header-form-input,
-.dark .header-form-textarea,
-.dark .header-form-select,
-.dark .header-form-file {
-    background-color: var(--dark-surface);
-    border: 2px solid rgb(13, 204, 169);
-    color: var(--dark-text-primary);
-    box-shadow: 0 0 15px -5px rgb(13, 204, 169);
-
+/* ========== LAYOUT ========== */
+.header-edit-main {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  background-color: var(--gray-light); /* Gunakan variabel */
+  position: relative;
+  overflow: hidden;
 }
-.dark .header-form-input::placeholder,
-.dark .header-form-textarea::placeholder {
-    color: var(--dark-text-muted);
+.header-edit-main.header-bg-container {
+  /* ... (Background image dan overlay Anda) ... */
 }
-.dark .header-form-input:focus,
-.dark .header-form-textarea:focus,
-.dark .header-form-select:focus,
-.dark .header-form-file:focus {
-    border-color: var(--dark-green-primary);
-    box-shadow: 0 0 0 3px var(--dark-shadow-green);
-    background-color: var(--dark-surface-elevated);
-    box-shadow: 0 0 15px -2px white;
+.header-edit-main.header-bg-container::after {
+  /* ... (Overlay Anda) ... */
+  background: rgba(var(--white), 0.85); /* Sesuaikan dengan variabel white */
 }
 
-/* Checkbox dark */
-.dark .header-form-checkbox {
-    accent-color: var(--dark-green-primary);
-    filter: brightness(1.1);
+/* ========== CARD ========== */
+.header-edit-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 720px;
+  background: var(--white); /* Gunakan variabel */
+  border: 1px solid var(--gray-border);
+  border-radius: var(--radius);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* Shadow lebih elegan */
+  padding: 3rem 2.5rem;
+  text-align: start;
+  animation: fadeUp 0.8s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Success & error state */
-.dark .header-form-success {
-    border-color: var(--dark-green-primary) !important;
-    box-shadow: 0 0 0 3px var(--dark-shadow-green) !important;
-    background-color: var(--dark-surface-elevated) !important;
-}
-.dark .header-form-error {
-    border-color: #f87171 !important;
-    box-shadow: 0 0 0 3px rgba(248,113,113,0.2) !important;
-    background-color: var(--dark-surface-elevated) !important;
+/* Dark Mode Card Styling */
+html.dark .header-edit-card {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border-color: var(--gray-border);
 }
 
-/* Button dark */
-.dark .btn-success {
-    background: linear-gradient(135deg, var(--light-green), var(--secondary-green));
-    border: 1px solid var(--dark-green-primary);
-    color: white;
-    padding: 0.5rem 1rem
+/* ========== TITLE & SUBTITLE ========== */
+.header-edit-title {
+  font-size: 2.5rem; /* Sedikit lebih besar */
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary-green), var(--secondary-green));
+  -webkit-background-clip: text;
+  color: transparent;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 0.8rem;
 }
-.dark .btn-success:hover {
-    border-color: var(--dark-green-accent);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px -8px var(--dark-shadow-green);
-}
-.dark .btn-success:disabled {
-    background: var(--dark-border);
-    border-color: var(--dark-border);
-    color: var(--dark-text-muted);
-    cursor: not-allowed;
+.header-edit-subtitle {
+  font-size: 1.05rem; /* Sedikit lebih besar */
+  color: var(--text-muted);
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 2.5rem;
 }
 
-/* Scrollbar dark */
-.dark .header-form-textarea::-webkit-scrollbar-thumb {
-    background: var(--dark-border);
-}
-.dark .header-form-textarea::-webkit-scrollbar-thumb:hover {
-    background: var(--dark-border-light);
+/* ========== FORM STYLING ========== */
+#formFields p {
+  position: relative;
+  margin-bottom: 2rem; /* Jarak antar field lebih besar */
 }
 
+.header-form-input,
+.header-form-textarea,
+.header-form-select,
+.header-form-file {
+  width: 100%;
+  padding: 1rem 1.2rem; /* Padding seragam */
+  border: 2px solid var(--gray-border);
+  border-radius: var(--radius);
+  background-color: var(--white);
+  font-size: 1rem;
+  color: var(--text-dark);
+  transition: var(--transition);
+  outline: none;
+  font-family: 'Inter', sans-serif;
+}
+
+.header-form-input:focus,
+.header-form-textarea:focus,
+.header-form-select:focus,
+.header-form-file:focus {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 12px var(--shadow-green); /* Shadow lebih jelas */
+  transform: translateY(-2px); /* Efek 'lift' halus */
+}
+
+/* Dark Mode Input Styling */
+html.dark .header-form-input,
+html.dark .header-form-textarea,
+html.dark .header-form-select,
+html.dark .header-form-file {
+  background-color: var(--white);
+  border-color: var(--gray-border);
+  color: var(--text-dark);
+}
+
+
+
+/* Dark Mode Label Background */
+html.dark #formFields label {
+  background: var(--white);
+}
+
+.header-form-input:focus + label,
+.header-form-input:not(:placeholder-shown) + label,
+.header-form-textarea:focus + label,
+.header-form-textarea:not(:placeholder-shown) + label,
+.header-form-select:focus + label,
+.header-form-select:not([value=""]) + label /* Tambahkan untuk select yang memiliki nilai */ {
+  top: 0;
+  left: 1rem;
+  font-size: 0.85rem; /* Ukuran label kecil */
+  color: var(--primary-green);
+  font-weight: 600;
+  transform: translateY(-50%); /* Posisi di atas input */
+}
+
+/* Textarea adjustment */
+.header-form-textarea {
+  resize: vertical;
+  min-height: 150px; /* Sedikit lebih tinggi */
+  padding-top: 1.5rem;
+}
+
+/* File Input Customization (Membuatnya lebih seragam) */
+.header-form-file {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+/* Select Input Styling */
+.header-form-select {
+    appearance: none; /* Hilangkan default arrow */
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'%3E%3Cpath fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd' /%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.5em;
+}
+
+
+input[name="img2-clear"]{
+    display: none;
+}
+label[for="img2-clear_id"]{
+    display: none;
+}
+input[name="img3-clear"]{
+    display: none;
+}
+label[for="img3-clear_id"]{
+    display: none;
+}
+/* ========== BUTTONS ========== */
+.header-submit-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem; /* Jarak antar tombol lebih lebar */
+  margin-top: 3rem;
+  flex-wrap: wrap;
+}
+.btn-success,
+.btn-secondary {
+  font-weight: 600;
+  padding: 1rem 3rem; /* Padding lebih besar */
+  border-radius: 50px; /* Tombol berbentuk pil (pill-shaped) */
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+  background: linear-gradient(90deg, var(--primary-green), var(--secondary-green));
+  color: var(--white);
+  min-width: 150px; /* Pastikan lebar minimum */
+}
+.btn-success:hover {
+  transform: translateY(-4px); /* Efek hover lebih menonjol */
+  box-shadow: 0 12px 30px rgba(0, 237, 107, 0.5); /* Shadow lebih dalam */
+}
+.btn-success:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 237, 107, 0.35);
+}
+
+.btn-secondary {
+  background: var(--white);
+  border: 2px solid var(--gray-border);
+  color: var(--text-muted);
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-green);
+  color: var(--primary-green);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+html.dark .btn-secondary {
+  background: var(--white);
+  color: var(--text-muted);
+  border-color: var(--gray-border);
+}
+html.dark .btn-secondary:hover {
+  background: var(--gray-light);
+  color: var(--primary-green);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .header-edit-card { padding: 2rem 1.5rem; }
+  .header-edit-title { font-size: 2.2rem; }
+}
+@media (max-width: 480px) {
+  .header-edit-title { font-size: 1.8rem; }
+  .header-edit-subtitle { font-size: 0.95rem; }
+  .header-submit-wrapper { flex-direction: column; gap: 0.8rem; }
+  .btn-success, .btn-secondary { width: 100%; padding: 0.9rem; border-radius: 12px; }
+}
 </style>
 
-<main class="container header-edit-main header-bg-container">
-    <article class="header-edit-card">
-        <h1 class="header-edit-title">Edit Header</h1>
-        <p class="header-edit-subtitle">Kelola informasi header website Anda</p>
-        <form action="{% url 'website:HeaderAtas' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
-            {% csrf_token %}
-            <div id="formFields">
-                {{ form.as_p }}
-            </div>
-            <div class="header-submit-wrapper">
-                <button class="btn btn-success px-2" type="submit" id="submitButton">
-                    <span id="buttonText">Simpan</span>
-                </button>
-                <button class="btn btn-success" onclick="kembali()">Kembali</button>
-            </div>
-        </form>
-    </article>
+<main class="header-edit-main header-bg-container">
+  <article class="header-edit-card">
+    <h1 class="header-edit-title">✍️ Gambar Beranda</h1>
+    <p class="header-edit-subtitle">Kelola informasi header utama untuk tampilan website Anda.</p>
+
+    <form action="{% url 'website:HeaderAtas' %}" method="post" enctype="multipart/form-data" id="headerEditForm">
+      {% csrf_token %}
+      <div id="formFields">
+        {{ form.as_p }}
+      </div>
+
+      <div class="header-submit-wrapper">
+        <button class="btn btn-success" type="submit" id="submitButton">
+          <span id="buttonText">Simpan Perubahan</span>
+        </button>
+        <button class="btn btn-secondary" type="button" onclick="kembali()">Batal & Kembali</button>
+      </div>
+    </form>
+  </article>
 </main>
 
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    let savedTheme = localStorage.getItem('theme') || 'light';
-    const html = document.documentElement;
-    html.setAttribute('data-theme', savedTheme);
-    html.classList.remove('light', 'dark');
-    html.classList.add(savedTheme);
-    
-    if (savedTheme === 'dark'){
-        const headerContainer = document.querySelector('.header-edit-card');
-        headerContainer.classList.add('dark');
-    } else{
-        const headerContainer = document.querySelector('.header-edit-card');
-        headerContainer.classList.remove('dark');
-    }
-
-  });
+function kembali() {
+  window.location.href = "{% url 'website:dasboard-admin' %}";
+}
 </script>
 
-<script>
- function kembali() {
-     window.location.href = "{% url 'website:dasboard-admin' %}";
- }
-</script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const headerContainer = document.querySelector('.header-bg-container');
-    if (localStorage.getItem('theme') === 'dark') {
-        headerContainer.classList.add('header-dark-theme');
+  // 1. Theme Initialization (Ensures styles load correctly on page load)
+  let savedTheme = localStorage.getItem('theme') || 'light';
+  const html = document.documentElement;
+  html.classList.remove('light', 'dark');
+  html.classList.add(savedTheme);
+
+  // 2. Form Field Manipulation (Applying custom classes for styling)
+  document.querySelectorAll('#formFields p').forEach(p => {
+    // Tambahkan class agar mudah di-style sebagai group
+    p.classList.add('header-form-group');
+    const input = p.querySelector('input:not([type="submit"]), textarea, select');
+    const label = p.querySelector('label');
+
+    if (input && label) {
+      // Tambahkan class untuk label mengambang
+      label.classList.add('floating-label');
+      
+      // Tambahkan placeholder kosong untuk memicu :not(:placeholder-shown)
+      // dan memungkinkan label floating bekerja.
+      input.setAttribute('placeholder', ' '); 
+
+      // Tambahkan class input spesifik (Opsional, tapi bagus untuk konsistensi)
+      if (input.tagName === 'TEXTAREA') {
+        input.classList.add('header-form-textarea');
+      } else if (input.tagName === 'SELECT') {
+        input.classList.add('header-form-select');
+      } else if (input.type === 'file') {
+        input.classList.add('header-form-file');
+      } else {
+        input.classList.add('header-form-input');
+      }
     }
+  });
 
-    // Style form fields
-    document.querySelectorAll('#formFields p').forEach(p => {
-        p.classList.add('header-form-group');
-        p.querySelectorAll('input, textarea, select').forEach(el => {
-            if (el.type === 'file') el.classList.add('header-form-file');
-            else if (el.type === 'checkbox') el.classList.add('header-form-checkbox');
-            else if (el.tagName === 'TEXTAREA') el.classList.add('header-form-textarea');
-            else if (el.tagName === 'SELECT') el.classList.add('header-form-select');
-            else el.classList.add('header-form-input');
+  // 3. Card Fade-In Animation (Asli dari kode Anda)
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target); // Hentikan observasi setelah animasi
+      }
+    });
+  }, { threshold: 0.1 });
+  observer.observe(document.querySelector('.header-edit-card'));
+
+  // 4. Submit Button Loading State (Interaktifitas)
+  const form = document.getElementById('headerEditForm');
+  const submitButton = document.getElementById('submitButton');
+  const buttonText = document.getElementById('buttonText');
+form.addEventListener('submit', async function(e) {
+    e.preventDefault(); // hentikan submit normal
+
+    // Ubah state tombol
+    submitButton.disabled = true;
+    buttonText.textContent = 'Menyimpan...';
+    submitButton.style.opacity = 0.8;
+    submitButton.style.cursor = 'wait';
+
+    // Ambil data form termasuk file
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: formData
+      });
+
+      // Pastikan respons JSON
+      const data = await response.json();
+
+      if (response.ok) {
+        // ✅ Jika sukses
+        Swal.fire({
+          icon: 'success',
+          title: 'Berhasil!',
+          text: data.message || 'Header berhasil diperbarui!',
+          confirmButtonColor: '#00b353'
+        }).then(() => {
+          if (data.redirect_url) {
+            window.location.href = data.redirect_url;
+          } else {
+            window.location.reload();
+          }
         });
-    });
-
-    // Field focus animation + validation
-    document.querySelectorAll('.header-form-input, .header-form-textarea, .header-form-select, .header-form-file').forEach(input => {
-        input.addEventListener('focus', () => input.closest('.header-form-group').classList.add('header-focused'));
-        input.addEventListener('blur', () => input.closest('.header-form-group').classList.remove('header-focused'));
-        if (input.type !== 'checkbox') {
-            input.addEventListener('input', function() {
-                this.classList.toggle('header-form-success', this.value.trim() && this.checkValidity());
-                this.classList.toggle('header-form-error', this.value.trim() && !this.checkValidity());
-            });
-        }
-    });
-
-    // Submit button loading state
-    const submitButton = document.getElementById('submitButton');
-    const buttonText = document.getElementById('buttonText');
-    const form = document.getElementById('headerEditForm');
-
-    form.addEventListener('submit', function(e) {
-        e.preventDefault();
-
-        const form = document.getElementById('headerEditForm');
-        const formData = new FormData(form);
-        fetch(form.action, {
-            method:"POST",
-            body:formData,
-            headers:{
-                'X-CSRFToken': 'csrf_token',
-            }
-        }).then(res => res.json())
-        .then(data => {
-            if (data.success){
-                swal.fire({
-                    icon:'success',
-                    title:'Berhasil',
-                    text:data.message
-                }).then(() => {
-                    window.location.reload();   
-                });
-            } else{
-                swal.fire({
-                    icon:'error',
-                    title:'Gagal',
-                    text:data.message
-                }).then(() => {
-                    this.reset();
-                })
-            }
-        })
-    });
-
-    // Animate on scroll
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
+      } else {
+        // ⚠️ Jika error dari server
+        Swal.fire({
+          icon: 'error',
+          title: 'Gagal!',
+          text: data.error || 'Terjadi kesalahan saat menyimpan data.',
+          confirmButtonColor: '#d33'
         });
-    }, { threshold: 0.1 });
-    observer.observe(document.querySelector('.header-edit-card'));
+      }
+
+    } catch (error) {
+      console.error('Fetch error:', error);
+      Swal.fire({
+        icon: 'error',
+        title: 'Oops...',
+        text: 'Tidak dapat terhubung ke server.',
+        confirmButtonColor: '#d33'
+      });
+    } finally {
+      // Kembalikan tombol
+      submitButton.disabled = false;
+      buttonText.textContent = 'Simpan';
+      submitButton.style.opacity = 1;
+      submitButton.style.cursor = 'pointer';
+    }
+  });
 });
 </script>
 {% endblock content %}

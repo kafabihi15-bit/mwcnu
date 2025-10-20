@@ -102,7 +102,6 @@
       @media screen and (max-width:1600px) {
         .container-content{
           padding: 0 8rem;
-          padding-top: 1rem;
         }
       }
       @media screen and (max-width:1570px){
@@ -148,6 +147,103 @@
           padding-top: 1rem;
         }
       }
+.no-news-wrapper {
+    width: 100%;
+    min-height: calc(50vh - 100px); /* tinggi layar dikurangi navbar/footer */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.no-news-card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px dashed #8cc68a;
+    border-radius: 16px;
+    padding: 40px 60px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.25s ease;
+}
+
+.no-news-card:hover {
+    transform: scale(1.03);
+}
+
+.no-news-img {
+    width: 120px;
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.no-news-card h4 {
+    font-weight: 600;
+    color: #2e7d32;
+    margin-bottom: 8px;
+}
+
+.no-news-card p {
+    color: #666;
+    font-style: italic;
+}
+
+
+  /* --- overlay loading --- */
+#loadingOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(3px);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#loadingOverlay.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.loader {
+    border: 5px solid rgba(255,255,255,0.3);
+    border-top: 5px solid var(--accent);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media screen and (max-width: 580px){
+  .no-news-wrapper{
+    padding: 40px 5px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+    .boxLogin {
+        padding: 2rem 1.5rem;
+    }
+    .boxLogin h1 {
+        font-size: 2rem;
+    }
+    .boxLogin form input {
+        font-size: 1rem;
+    }
+    .no-news-wrapper{
+      padding: 40px 5px;
+    }
+}
+
     </style>
     <div class="loading-animation" id="loadingBar"></div>
     <!-- Header atas -->
@@ -255,7 +351,7 @@
                   >
                 </li>
                 <li class="">
-                  {% if user.is_authenticated %}
+                  {% if request.user.is_authenticated %}
                   <a class="dropdown-item logoutAkun" href="{% url 'website:logout' %}"
                     ><i class="fas fa-sign-out-alt me-1"></i>Logout</a
                   >
@@ -379,7 +475,7 @@
                 target="_parent"
                 class="nav-link"
                 >
-                <i class="fa-solid fa-file-pen"></i>
+                <i class="fa-solid fa-book"></i>
                 Kajian
                 </a
               >
@@ -420,15 +516,15 @@
         --gradient-btn: linear-gradient(90deg, #95ff00, #03d372);
       }
 
-
 .slider {
-  width: 100%; /* mengikuti lebar container */
+  width: 90%; /* mengikuti lebar container */
   height: 150px;
   overflow: hidden;
-  position: relative;
   background-color: white;
-  padding: 15px 0;
+  padding: 5px 0;
   border-radius: 10px;
+  display: block;
+  margin: auto;
 }
 
 .slides {
@@ -452,18 +548,6 @@
   height: 100%;
   object-fit: contain; /* agar tidak gepeng / ketarik */
 }
-
-@media (max-width: 768px) {
-  .slider {
-    height: 130px;
-  }
-}
-@media (max-width: 480px) {
-  .slider {
-    height: 120px;
-  }
-}
-
       .alert {
         position: absolute;
         top: 6rem;
@@ -766,6 +850,17 @@
       color: #22c55e;
     }
 
+@media (max-width: 768px) {
+  .slider{
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .dasboardku{
+    display: none;
+  }
+}
+
     /* Responsive */
     @media(max-width:1024px) {
       footer .container { grid-template-columns: 1fr 1fr; }
@@ -824,7 +919,7 @@
             <span class="card-nav">
                 <a href="{% url 'berita:beritaViews' %}">
                     <span class="{% if activeBerita %}active{% endif %}">
-                        <i class="fa-solid fa-book"></i>
+                        <i class="fas fa-newspaper me-1"></i>
                     </span>
                     <small>Berita</small>
                 </a>
@@ -839,11 +934,11 @@
             </span>
             {% if request.user.is_authenticated %}
             <span class="card-nav">
-                <a href="{% url 'website:dasboard-admin' %}">
+                <a href="{% url 'berita:kajianViews' %}">
                     <span class="{% if dashboard %}active{% endif %}">
-                        <i class="fa-solid fa-chart-area"></i>
+                        <i class="fa-solid fa-book"></i>
                     </span>
-                    <small>Dashboard</small>
+                    <small>Kajian</small>
                 </a>
             </span>
             {% endif %}
@@ -858,6 +953,11 @@
         </section>
     </header>
 </main>
+
+<!-- Overlay loading -->
+<div id="loadingOverlay">
+    <div class="loader"></div>
+</div>
 
 {% if request.user.is_authenticated %}
   
@@ -920,12 +1020,20 @@
                 <ul>
                     <h5>Link</h5>
                     <li><a href="/">Beranda</a></li>
-                    {% if request.user.is_authenticated %}
-                      <li><a href="#">Dashboard</a></li>
-                    {% endif %}
+                    <li><a href="{% url 'struktur:strukturPengurusViews' %}">Pengurus MWCNU</a></li>
+                    <li><a href="{% url 'struktur:visiMisiViews' %}">Visi Misi dan Tujuan</a></li>
+                    <li><a href="{% url 'struktur:programKerjaListView' %}">Program Kerja</a></li>
                     <li><a href="{% url 'website:tentangKami' %}">Tentang</a></li>
                     <li><a href="{% url 'website:kontakKami' %}">Kontak</a></li>
+                    {% if request.user.is_authenticated %}
+                    <li>
+                      <a class="logoutAkun" href="{% url 'website:logout' %}">
+                      Logout
+                    </a>
+                    </li>
+                    {% else %}
                     <li><a href="{% url 'website:login' %}">Login</a></li>
+                    {% endif %}
                 </ul>
             </article>
         </section>
@@ -1011,24 +1119,28 @@
     document.querySelectorAll(".logoutAkun").forEach(function(btn) {
       btn.addEventListener('click', function (e) {
         e.preventDefault();
+        const overlay = document.getElementById('loadingOverlay');
         swal.fire({
           title: 'Yakin?',
           text: 'Apakah anda yakin ingin logout?',
           icon: 'warning',
           showCancelButton: true,
-          confirmButtonColor: '#3085d6',
+          confirmButtonColor: '#41A67E',
           cancelButtonColor: '#d33',
           confirmButtonText: 'Ya',
           cancelButtonText: 'Tidak'
         }).then(result => {
             if (result.isConfirmed) {
+              overlay.classList.add('active');
               fetch("{% url 'website:logout' %}").then(res => res.json())
               .then(data => {
                 if (data.success){
+                  overlay.classList.remove('active');
                   swal.fire({
                     icon:'success',
                     title:'Berhasil',
-                    text:data.message
+                    text:data.message,
+                    confirmButtonColor: '#00b353'
                   }).then(() => {
                     window.location.href = "{% url 'website:beranda' %}"
                   })

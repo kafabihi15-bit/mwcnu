@@ -3,7 +3,7 @@ from website.models import *
 import random
 def editHeader(request):
     try:
-        footer = EditHeader.objects.filter(status = True).latest('tanggal')
+        footer = EditHeader.objects.first()
     except EditHeader.DoesNotExist:
         footer = None
         

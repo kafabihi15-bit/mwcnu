@@ -414,6 +414,30 @@
                 color: var(--text-primary);
             }
 
+            
+#loadingOverlay {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.35);
+  z-index: 9999;
+}
+#loadingOverlay.active {
+  display: flex;
+}
+.loading-box {
+  background: white;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  border-left: 6px solid #2e7d32; /* hijau aksen */
+}
+
             /* Table Styling */
             #datatablesSimple {
                 border-radius: 15px;
@@ -769,20 +793,27 @@
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-house"></i></div>
                                 Beranda
                             </a>
+
+                    {% if request.user.is_admin_group or request.user.is_staff_group %}
                             <div class="sb-sidenav-menu-heading">Master</div>
-                            {% if request.user.is_authenticated %}
-                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#struktur" aria-expanded="false" aria-controls="collapseLayouts">
-                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-bullseye"></i></div>
-                                 Visi & Misi
-                                 <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
-                             </a>
-                             <div class="collapse" id="struktur" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
-                                 <nav class="sb-sidenav-menu-nested nav">
-                                     <a class="nav-link" href="{% url 'struktur:visiMisiFormView' %}">Form Visi & Misi</a>
-                                 </nav>
-                             </div>
-                             {% endif %}
+                    {% endif %}
+                    {% if request.user.is_admin_group or request.user.is_staff_group %}
+                        {% if request.user.is_authenticated %}
+                        {% if request.user.is_admin_group %}
+                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#struktur" aria-expanded="false" aria-controls="collapseLayouts">
+                            <div class="sb-nav-link-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            Visi & Misi
+                            <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                        </a>
+                        <div class="collapse" id="struktur" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav">
+                                <a class="nav-link" href="{% url 'struktur:visiMisiFormView' %}">Form Visi & Misi</a>
+                            </nav>
+                        </div>
+                        {% endif %}
+                        {% endif %}
                            {% if request.user.is_authenticated %}
+                           {% if request.user.is_admin_group %}
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts00" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-chart-diagram"></i></div>
                                 Struktural
@@ -790,13 +821,15 @@
                             </a>
                             <div class="collapse" id="collapseLayouts00" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
+                                    {% if request.user.is_admin_group %}
                                     <a class="nav-link" href="{% url 'struktur:jabatan_list' %}">Data Sturukural</a>
+                                    {% endif %}
                                     <a class="nav-link" href="{% url 'struktur:jabatan_create' %}">Form Jabatan</a>
                                     <a class="nav-link" href="{% url 'struktur:anggota_create' %}">Form Anggota</a>
                                 </nav>
                             </div>
                             {% endif %}
-
+                            {% endif %}
                             {% if request.user.is_authenticated %}
                              <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#programKerja" aria-expanded="false" aria-controls="collapseLayouts">
                                  <div class="sb-nav-link-icon"><i class="fa-solid fa-bars-progress"></i></div>
@@ -809,7 +842,6 @@
                                  </nav>
                              </div>
                              {% endif %}
-
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#galery" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-images"></i></div>
                                 Foto Kegiatan
@@ -817,10 +849,12 @@
                             </a>
                             <div class="collapse" id="galery" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
-                                    {% if request.user.is_superuser %}
+                                  
                                     <a class="nav-link" href="{% url 'berita:galery' %}">Tambah Foto Kegiatan</a>
-                                    {% endif %}
+                                    
+                                    {% if request.user.is_admin_group %}
                                     <a class="nav-link" href="{% url 'berita:data-galery' %}">Data Foto Kegiatan</a>
+                                    {% endif %} 
                                 </nav>
                             </div>
 
@@ -831,14 +865,17 @@
                             </a>
                             <div class="collapse" id="collapseLayouts0" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
-                                    {% if request.user.is_superuser %}
+
                                     <a class="nav-link" href="{% url 'berita:tambah-kategori' %}">Tambah kategori</a>
+                                    <a class="nav-link" href="{% url 'berita:form-berita' %}?status=add">Tambah Berita</a>
+                                    
+                                    {% if request.user.is_admin_group %}
+                                        <a class="nav-link" href="{% url 'berita:data-berita-all' %}">Data Berita</a>
                                     {% endif %}
-                                    <a class="nav-link" href="{% url 'berita:data-berita-all' %}">Data Berita</a>
                                 </nav>
                             </div>
 
-                            {% if request.user.is_superuser %}
+                           
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#Kajian" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-file-pen"></i></div>
                                 Kajian
@@ -847,12 +884,15 @@
                             <div class="collapse" id="Kajian" aria-labelledby="headingOne" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav">
                                     <a class="nav-link" href="{% url 'berita:formKajian' %}">Form Kajian</a>
+                                    {% if request.user.is_admin_group %}
                                     <a class="nav-link" href="{% url 'berita:dataKajian' %}">Data Kajian</a>
+                                    {% endif %}
                                 </nav>
                             </div>
-                            {% endif %}
+                         {% endif %}
 
-                            {% if request.user.is_superuser %}
+                            {% if request.user.is_admin_group or request.user.is_lembaga_group %}
+                            
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#lembaga" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-landmark"></i></div>
                                 Lembaga
@@ -867,7 +907,7 @@
                             </div>
                             {% endif %}
 
-                            {% if request.user.is_superuser %}
+                            {% if request.user.is_admin_group or request.user.is_banom_group %}
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#Banom" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-warehouse"></i></div>
                                 Banom
@@ -881,8 +921,7 @@
                                 </nav>
                             </div>
                             {% endif %}
-
-                            {% if request.user.is_superuser %}
+                            {% if request.user.is_admin_group or request.user.is_ranting_group %}
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#Ranting" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-city"></i></div>
                                 Ranting
@@ -896,7 +935,8 @@
                                 </nav>
                             </div>
                             {% endif %}
-
+                            
+                            {% if request.user.is_admin_group or request.user.is_staff_group %}
                             <a class="nav-link" href="{% url 'website:dataKonsultasi' %}">
                                 <div class="sb-nav-link-icon"><i class="fas fa-question-circle me-1"></i></div>
                                 Konsultasi
@@ -906,10 +946,11 @@
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-message"></i></div>
                                 Pesan
                             </a>
+                            {% endif %}
 
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts1" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-user"></i></div>
-                                   {% if user.is_superuser %}
+                                   {% if user.is_superuser  %}
                                        User
                                    {% else %}
                                      Profile
@@ -920,12 +961,13 @@
                                 <nav class="sb-sidenav-menu-nested nav">
                                    <nav class="sb-sidenav-menu-nested nav">
                                        <a class="nav-link" href="{% url 'website:profile' %}">Edit Profile</a>
+                                       {% if request.user.is_admin_group %}
                                        <a class="nav-link" href="{% url 'website:user-all' %}">Data User</a>
+                                       {% endif %}
                                    </nav>
                                 </nav>
                             </div>
-
-                            {% if request.user.is_superuser %} 
+                            {% if request.user.is_admin_group %} 
                                 <div class="sb-sidenav-menu-heading">Settings</div>
                                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
                                     <div class="sb-nav-link-icon"><i class="fa-solid fa-file-pen"></i></div>
@@ -973,8 +1015,6 @@
 
 {% include "website/element/alert.html" %}
 
-
-
                         <!-- Tempat konten web  -->
                         {% block content %}
                         <div class="card-dasboard scale-up-top">
@@ -1008,71 +1048,81 @@
                                         </span>
                                     </div>
                                 </a>
-<a class="item-card text-decoration-none" href="{% url 'struktur:strukturPengurusViews' %}">
-    <img src="{% static 'img/undraw_software-engineer_xv60.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <p>Struktur Organisasi</p>
-        </span>
-    </div>
-</a>  
+                                <a class="item-card text-decoration-none" href="{% url 'struktur:strukturPengurusViews' %}">
+                                    <img src="{% static 'img/undraw_software-engineer_xv60.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <p>Struktur Organisasi</p>
+                                        </span>
+                                    </div>
+                                </a>  
 
-<a class="item-card text-decoration-none" href="{% url 'struktur:programKerjaListView' %}">
-    <img src="{% static 'img/undraw_progress-data_gvcq.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <h1>{{ programCount }}</h1>
-            <p>Program Kerja</p>
-        </span>
-    </div>
-</a>
+                                <a class="item-card text-decoration-none" href="{% url 'struktur:programKerjaListView' %}">
+                                    <img src="{% static 'img/undraw_progress-data_gvcq.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ programCount }}</h1>
+                                            <p>Program Kerja</p>
+                                        </span>
+                                    </div>
+                                </a>
 
-<a class="item-card text-decoration-none" href="{% url 'website:dataPesan' %}">
-    <img src="{% static 'img/undraw_text-messages_978a.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <h1>{{ pesanCount }}</h1>
-            <p>Pesan</p>
-        </span>
-    </div>
-</a>
+                                <a class="item-card text-decoration-none" href="{% url 'berita:data-galery' %}">
+                                    <img src="{% static 'img/undraw_moments_4a32.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ programCount }}</h1>
+                                            <p>Foto Kegiatan</p>
+                                        </span>
+                                    </div>
+                                </a>
 
-<a class="item-card text-decoration-none" href="{% url 'website:dataKonsultasi' %}">
-    <img src="{% static 'img/undraw_designer_efwz.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <h1>{{ konsultasiCount }}</h1>
-            <p>Konsultasi</p>
-        </span>
-    </div>
-</a>
-<a class="item-card text-decoration-none" href="{% url 'website:data_berita_lembaga' %}">
-    <img src="{% static 'img/undraw_sweet-home_ezw3.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <h1>{{ lembagaCount }}</h1>
-            <p>Lembaga</p>
-        </span>
-    </div>
-</a>
-<a class="item-card text-decoration-none" href="{% url 'website:data_berita_ranting' %}">
-    <img src="{% static 'img/undraw_coming-home_jmbc.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <h1>{{ rantingCount }}</h1>
-            <p>Ranting</p>
-        </span>
-    </div>
-</a>
-<a class="item-card text-decoration-none" href="{% url 'website:data_banom_lembaga' %}">
-    <img src="{% static 'img/undraw_building_burz.svg' %}" alt="">
-    <div class="card-text-dasboard">
-        <span>
-            <h1>{{ banomCount }}</h1>
-            <p>Banom</p>
-        </span>
-    </div>
-</a>
+                                <a class="item-card text-decoration-none" href="{% url 'website:dataPesan' %}">
+                                    <img src="{% static 'img/undraw_text-messages_978a.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ pesanCount }}</h1>
+                                            <p>Pesan</p>
+                                        </span>
+                                    </div>
+                                </a>
+
+                                <a class="item-card text-decoration-none" href="{% url 'website:dataKonsultasi' %}">
+                                    <img src="{% static 'img/undraw_designer_efwz.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ konsultasiCount }}</h1>
+                                            <p>Konsultasi</p>
+                                        </span>
+                                    </div>
+                                </a>
+                                <a class="item-card text-decoration-none" href="{% url 'website:data_berita_lembaga' %}">
+                                    <img src="{% static 'img/undraw_sweet-home_ezw3.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ lembagaCount }}</h1>
+                                            <p>Lembaga</p>
+                                        </span>
+                                    </div>
+                                </a>
+                                <a class="item-card text-decoration-none" href="{% url 'website:data_berita_ranting' %}">
+                                    <img src="{% static 'img/undraw_coming-home_jmbc.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ rantingCount }}</h1>
+                                            <p>Ranting</p>
+                                        </span>
+                                    </div>
+                                </a>
+                                <a class="item-card text-decoration-none" href="{% url 'website:data_banom_lembaga' %}">
+                                    <img src="{% static 'img/undraw_building_burz.svg' %}" alt="">
+                                    <div class="card-text-dasboard">
+                                        <span>
+                                            <h1>{{ banomCount }}</h1>
+                                            <p>Banom</p>
+                                        </span>
+                                    </div>
+                                </a>
                             </div>
 {% endblock content %}
 </main>
@@ -1115,6 +1165,17 @@
         </section>
     </header>
 </main>
+
+<!-- Overlay loading -->
+<div id="loadingOverlay" aria-hidden="true">
+  <div class="loading-box" role="status" aria-live="polite">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2">
+      <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+      <path d="M22 12a10 10 0 0 1-10 10" stroke-linecap="round"></path>
+    </svg>
+    <div>Memproses...</div>
+  </div>
+</div>
 
 <footer class="py-4 bg-light mt-auto">
     <div class="container-fluid px-4">

@@ -224,7 +224,7 @@ def dataKonsultasi(request):
     return render(request, "dashboard/kajian/data-konsultasi.html", content)
 
 
-def formKonsultasi(request):
+def formKonsultasi5(request):
     if request.method == "POST":
         form = FormKonsultasi(request.POST)
         if form.is_valid():
@@ -1138,7 +1138,7 @@ def TentangWwebsite(request):
         data_tentang_website = None
         pass
     form = TentangKamiForm()
-    sejarah = TentangWebsite.objects.latest("tanggal")
+    sejarah = TentangWebsite.objects.last()
     if request.method == "POST":
         form = TentangKamiForm(request.POST, request.FILES)
         if form.is_valid():
@@ -1322,7 +1322,8 @@ def EditLogo(request):
                 form = EditLogoForm(request.POST, request.FILES)
                 if form.is_valid():
                     form_save = EditHeader(
-                        logo=request.FILES["logo"], caption=request.POST["caption"]
+                        logo=request.FILES["logo"],
+                        namaFooter=request.POST["namaFooter"],  
                     )
                     form_save.save()
                     return JsonResponse(
@@ -1332,7 +1333,7 @@ def EditLogo(request):
                     for error in list(form.errors.values()):
                         return JsonResponse({"success": False, "message": error})
 
-        context = {"form": form, "urldata": "dashboard / Edit Logo"}
+        context = {"form": form, "urldata": "dashboard / edit logo"}
         return render(request, "dashboard/edit_logo.html", context)
     else:
         messages.error(request, "Anda bukan admin!")
@@ -1558,7 +1559,6 @@ def Beranda(request):
     except Kajian.DoesNotExist:
         kajian = None
         kajian_lain = None
-    
     
     try:
         anggotaBerurutan = get_anggota_berurutan()

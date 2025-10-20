@@ -59,7 +59,7 @@ urlpatterns = [
     path('hapus/data/berita/ranting/',hapusBeritaRanting,name='hapusBeritaRanting'),
     
     # Konsultasi
-    path('form/konsultasi/',formKonsultasi,name='formKonsultasi'),
+    path('form/konsultasi/',formKonsultasi5,name='formKonsultasi'),
     path('data/konsultasi/',dataKonsultasi,name='dataKonsultasi'),
     path('edit/konsultasi/',editKonsultasi,name='editKonsultasi'),
     path('hapus/konsultasi/',hapusKonsultasi,name='hapusKonsultasi'),

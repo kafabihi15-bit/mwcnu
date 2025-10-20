@@ -750,8 +750,8 @@ body.dark .pagination .disabled span {
     </div>
     {% endif %}
 
+    {% if page_obj %}
     <section class="berita" id="beritaList">
-        {% if page_obj %}
         {% for item in page_obj %}
         <a href="{% url 'berita:DetailKajian' %}?detail={{item.id}}"
            class="card-berita-link"
@@ -777,10 +777,18 @@ body.dark .pagination .disabled span {
             </div>
         </a>
         {% endfor %}
-        {% else %}
-        <h4 class="no-result">Tidak ada berita</h4>
-        {% endif %}
     </section>
+        {% else %}
+<div class="container-fluid">
+  <div class="no-news-wrapper">
+    <div class="no-news-card">
+        <i class="fa-solid fa-newspaper"></i>
+        <h4>Tidak ada Kajian</h4>
+        <p>Kajian belum tersedia untuk saat ini.</p>
+    </div>
+  </div>
+</div>
+{% endif %}
 
     <h4 id="noResultMessage" class="no-result" style="display:none;">Berita tidak ditemukan...</h4>
 

@@ -427,10 +427,18 @@ h1::after {
             </div>
         </a>
         {% endfor %}
+        </section>
         {% else %}
-        <h4 class="no-result">Tidak ada berita</h4>
+<div class="container-fluid">
+  <div class="no-news-wrapper">
+    <div class="no-news-card">
+        <i class="fa-solid fa-newspaper"></i>
+        <h4>Tidak ada berita</h4>
+        <p>Berita belum tersedia untuk saat ini.</p>
+    </div>
+  </div>
+</div>
         {% endif %}
-    </section>
 
     <h4 id="noResultMessage" class="no-result" style="display:none;">Berita tidak ditemukan...</h4>
     {% if page_obj.has_other_pages %}

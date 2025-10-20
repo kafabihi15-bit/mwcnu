@@ -333,6 +333,31 @@
     font-size: 0.875rem;
     text-align: center;
   }
+/* Tombol Lihat Foto Lainnya */
+.lihat-foto-lainnya {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(22, 163, 74, 0.25);
+  transition: all 0.3s ease;
+}
+
+.lihat-foto-lainnya:hover {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(22, 163, 74, 0.35);
+}
+
+.lihat-foto-lainnya:active {
+  transform: scale(0.97);
+}
+
   /*pagination*/
   .pagination .page-item.active .page-link {
         background-color:#5ac460;
@@ -486,7 +511,7 @@
 
     <div class="gallery-grid">
       {% for item in page_obj %}
-        <div class="gallery-card" data-image="{{ item.gambar.url }}" data-title="{{ item.judul }}" data-location="{{ item.lokasi }}" data-date="{{ item.tanggal|date:'d F Y' }}">
+        <div class="gallery-card"data-id="{{ item.id }}" data-image="{{ item.gambar.url }}" data-title="{{ item.judul }}" data-location="{{ item.lokasi }}" data-date="{{ item.tanggal|date:'d F Y' }}">
           <div class="card-image-wrapper">
             <img src="{{ item.gambar.url }}" alt="{{ item.judul }}" class="card-image">
             <div class="card-overlay"></div>
@@ -631,6 +656,22 @@
         lightboxImage.src = imageSrc;
         lightboxTitle.textContent = title;
         lightboxMeta.textContent = `${location} • ${date}`;
+
+    // Tambahkan tombol "Lihat Foto Lainnya" ke dalam lightbox
+    const tombolGambarLain = document.createElement('a');
+    tombolGambarLain.textContent = 'Lihat Foto Lainnya';
+    tombolGambarLain.className = 'lihat-foto-lainnya';
+    tombolGambarLain.href = `/berita/semua/foto/galery/kegiatan/${this.dataset.id}/`; // default sebelum diklik gambar
+    lightboxMeta.insertAdjacentElement('afterend', tombolGambarLain);
+
+    // Update tautan setiap kali gambar diklik
+    galleryCards.forEach(card => {
+      card.addEventListener('click', function() {
+        const id = this.dataset.id;
+        tombolGambarLain.href = `/berita/semua/foto/galery/kegiatan/${id}/`;
+      });
+    });
+
         
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';

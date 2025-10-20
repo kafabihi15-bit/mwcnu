@@ -15,6 +15,7 @@
     justify-content: center;
     flex-direction: column;
     padding: 4rem 2rem;
+    padding-top: 0rem;
 }
 .dark-mode .galery h1{
     color: white;
@@ -45,6 +46,12 @@
     font-size: 1rem;
     margin-top: 0.5rem;
     font-weight: 400;
+}
+.errorHandle{
+    background: white;
+}
+.dark-mode .errorHandle{
+    background: transparent;
 }
 
 /* Flexbox untuk kartu galeri */
@@ -575,7 +582,7 @@
                     </div>
                 {% endfor %}
             {% else %}
-                <div style="text-align:center; padding:3rem 1rem; color:#666; font-family:'Segoe UI',sans-serif;">
+                <div class="errorHandle" style="text-align:center; padding:3rem 1rem; color:#666; font-family:'Segoe UI',sans-serif;background-color:transparent;">
                     <i class="fa-regular fa-image" style="font-size:3rem; color:#20c997; margin-bottom:1rem;"></i>
                     <p style="font-size:1.1rem;">Belum ada foto kegiatan yang ditambahkan.</p>
                 </div>

@@ -27,10 +27,9 @@
   }
 
   .form-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8fffe 100%);
     border-radius: 12px;
     padding: 2.5rem;
-    box-shadow: 0 2px 8px rgba(34, 139, 34, 0.1);
+    box-shadow: 0 2px 8px rgba(22, 155, 22, 0.1);
     border: 1px solid rgba(34, 139, 34, 0.15);
     transition: all 0.3s ease;
   }
@@ -109,31 +108,31 @@
     font-weight: 600;
     margin-left: auto;
   }
-
-  .form-input,
-  .form-select {
-    width: 100%;
-    padding: 0.85rem 1.1rem;
-    border: 1px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    color: #333;
-    background: #ffffff;
-    transition: all 0.2s ease;
-    outline: none;
-    font-family: inherit;
-  }
-
-  .form-input:focus,
-  .form-select:focus {
-    border-color: #4caf50;
-    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
-    background: #fafffe;
-  }
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border:none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #1a1a1a; /* teks lebih gelap */
+  background: #ffffff; /* putih solid */
+  transition: all 0.2s ease;
+  outline: none;
+  font-family: inherit;
+  box-shadow: 0 0 4px rgba(76, 175, 80, 0.08);
+} 
+.form-input:focus,
+.form-select:focus {
+  border-color: none;
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
+  background: #ffffff; /* tetap putih agar kontras stabil */
+  color: #1b1b1b;
+}
 
   .form-input:hover,
   .form-select:hover {
-    border-color: #66bb6a;
+    border-color: #9cffa1;
   }
 
   .form-select {
@@ -169,7 +168,7 @@
     padding: 0.85rem 1.1rem;
     border: 2px dashed #e0e0e0;
     border-radius: 8px;
-    background: #fafafa;
+    background: white;
     cursor: pointer;
     transition: all 0.2s ease;
   }
@@ -379,24 +378,21 @@
   /* Dark mode support */
   @media (prefers-color-scheme: dark) {
     .form-card {
-      background: linear-gradient(135deg, #1e1e1e 0%, #252525 100%);
       border-color: rgba(76, 175, 80, 0.2);
     }
 
     .form-input,
     .form-select {
-      background: #2a2a2a;
       border-color: #404040;
       color: #e0e0e0;
     }
 
     .form-input:focus,
     .form-select:focus {
-      background: #323232;
+      background: #e0ffd9;
     }
 
     .file-input-label {
-      background: #2a2a2a;
       border-color: #404040;
     }
 
@@ -415,14 +411,15 @@
 
   /* Validasi visual */
   .form-input:valid:not(:placeholder-shown) {
-    border-color: #81c784;
+    border-color: #ababab;
   }
 
   .form-input:invalid:not(:placeholder-shown) {
     border-color: #ef5350;
   }
-</style>
 
+</style>
+<div data-statu="{{status}}" class="formStatus"></div>
 <div class="form-container">
   <div class="form-card">
     <div class="form-header">
@@ -438,7 +435,7 @@
       <p class="form-subtitle">Lengkapi formulir berikut dengan data yang valid</p>
     </div>
 
-    <form method="post" enctype="multipart/form-data" id="anggotaForm">
+    <form method="post" enctype="multipart/form-data" id="anggotaForm" action="{{urlform}}">
       {% csrf_token %}
       
       <div class="form-group">
@@ -601,10 +598,90 @@
   }
 
   // Animasi loading saat submit
-  document.getElementById('anggotaForm').addEventListener('submit', function(e) {
+  document.getElementById('anggotaForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
     const btn = document.getElementById('submitBtn');
     btn.classList.add('loading');
     btn.disabled = true;
+
+    const overlay = document.getElementById('loadingOverlay');
+    const formStatus = document.querySelector('.formStatus').getAttribute('data-statu');
+    const form = e.target;
+    const formdata = new FormData(form);
+
+    try{
+
+      const response = await fetch(form.action, {
+        method:"POST",
+        body:formdata,
+        headers:{
+          'X-CSRFToken': '{{ csrf_token }}',  
+        }
+      });
+
+      overlay.classList.add('active');
+
+
+      if (!response.ok) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        overlay.classList.remove('active');
+        throw new Error('Terjadi kesalahan saat menyimpan anggota.');
+      }
+
+      const data =await response.json();
+
+      if (data.success){
+        swal.fire({
+          icon: 'success',
+          title: 'Berhasil',
+          text: data.message,
+          confirmButtonColor: '#00b353',
+        }).then(() => {
+          if (formStatus === 'edit') {
+            location.href = "{% url 'struktur:jabatan_list' %}";
+            return;
+          }
+          this.reset();
+          document.getElementById('foto').value = '';
+        });
+      } else{
+        swal.fire({
+          icon: 'error',
+          title: 'Gagal',
+          text: data.message,
+          confirmButtonColor: '#d33',
+        }).then(() => {
+          throw new Error(data.message);
+        });
+      }
+    }
+    catch(error){
+      swal.fire({
+        icon: 'error',
+        title: 'Gagal',
+        text: error,
+        confirmButtonColor: '#d33',
+      });
+
+
+    } finally{
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      overlay.classList.remove('active');
+      
+      this.reset();
+      document.getElementById('foto').value = '';
+      const fileNameDisplay = document.getElementById('fileNameDisplay');
+      fileNameDisplay.classList.remove('active');
+
+      const label = document.querySelector('label[for="foto"]');
+      const title = label.querySelector('.file-input-title');
+      title.textContent = 'Pilih File Foto';
+      label.style.borderColor = '#e0e0e0';
+      label.style.background = '#fafafa';
+    }
   });
 
   // Validasi NIP real-time

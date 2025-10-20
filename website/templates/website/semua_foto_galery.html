@@ -9,9 +9,9 @@
 }
 
 .container-content h2 {
-    font-size: clamp(42px, 5vw, 64px);
+    font-size: clamp(32px, 5vw, 54px);
     font-weight: 800;
-    color: #1a1a1a;
+    color: #009e62;
     margin-bottom: 60px;
     text-align: center;
     position: relative;
@@ -27,7 +27,7 @@
     transform: translateX(-50%);
     width: 60px;
     height: 6px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #00ff73 0%, #058a57 100%);
     border-radius: 3px;
 }
 
@@ -39,7 +39,7 @@
     transform: translateX(-50%);
     width: 120px;
     height: 4px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #129256 0%, #00ffaa 100%);
     border-radius: 3px;
 }
 
@@ -441,9 +441,32 @@
         right: 15px;
     }
 }
+
+/* Style untuk Judul Galeri */
+.container-content span {
+    display: block;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 500;
+    color: #555;
+    margin-top: -30px;
+    margin-bottom: 50px;
+    letter-spacing: 0.5px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 767px) {
+    .container-content span {
+        font-size: 18px;
+        margin-top: -20px;
+        margin-bottom: 40px;
+    }
+}
 </style>
   <section class="container-content">
     <h2>Foto Kegiatan</h2>
+    <span>{{galery.judul}}</span>
     <div class="content-grid">
         <div class="content-image">
             {% if galery.gambar %}

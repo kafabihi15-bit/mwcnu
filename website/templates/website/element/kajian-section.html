@@ -244,11 +244,6 @@
                 </div>
                 {% endfor %}
             </div>
-        {% else %}
-        <div class="row">
-            <img src="dsdsdsd/aas" alt="invalid foto anggota">
-            <div>Belum ada kajian</div>
-        </div>
         {% endif %}
         <!-- 🔹 Kolom kanan (1 card besar) -->
 
@@ -267,6 +262,12 @@
                 </div>
             </div>
         </div>
+        {% else %}
+<div class="empty-berita">
+    <i class="fa-regular fa-image" style="font-size:3rem; color:#20c997; margin-bottom:1rem;"></i>
+    <h5>Belum Ada Kajian</h5>
+    <p>Kajian akan muncul di sini setelah admin menambahkan konten terbaru.</p>
+</div>
         {% endif %}
     </div>
 </section>

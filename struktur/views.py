@@ -7,9 +7,13 @@ from django.contrib import messages
 from .models import ProgramKerja
 from .forms import FormProgramKerja
 from django.http import JsonResponse
+import json
 
 # ===================== Program kerja =====================
 def programKerjaFormHapus(request, pk=None):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     try:
         program = get_object_or_404(ProgramKerja, pk=pk)
         program.delete()
@@ -18,6 +22,9 @@ def programKerjaFormHapus(request, pk=None):
         return JsonResponse({"success": True, "message": "Program kerja tidak ditemukan."})
     
 def programKerjaFormEdit(request, pk=None):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     """
     View untuk tambah/edit Program Kerja organisasi.
     Jika pk ada → mode edit, kalau tidak → mode tambah.
@@ -40,6 +47,10 @@ def programKerjaFormEdit(request, pk=None):
     }
     return render(request, "struktur/form_program_kerja.html", context)
 def programKerjaFormView(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
+    
     """
     View untuk tambah/edit Program Kerja organisasi.
     Jika pk ada → mode edit, kalau tidak → mode tambah.
@@ -78,13 +89,15 @@ def programKerjaListView(request):
 # ===================== VISI & MISI =====================
 def visiMisiViews(request):
     visi_misi = VisiMisi.objects.last()
-    print(visi_misi,'data visi misi')
     content={
         'urldata': 'Profil / Visi & Misi',
         'visiMisi': visi_misi
     }
     return render(request,'struktur/visi-misi.html',content)
 def visiMisiFormView(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     # Ambil data pertama jika sudah ada (agar tidak membuat duplikat)
     instance = VisiMisi.objects.first()
 
@@ -142,27 +155,43 @@ def strukturPengurusViews(request):
 
 
 def jabatan_list(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     jabatans = Jabatan.objects.select_related("parent").all()
     anggotas = Anggota.objects.select_related("jabatan").all()
     return render(request, "struktur/jabatan_list.html", {"jabatans": jabatans, "anggotas": anggotas,'urldata':'Dashboard / Data Struktur'})
 
 
 def jabatan_create(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     if request.method == "POST":
         nama = request.POST.get("nama")
         parent_id = request.POST.get("parent")
+        
+        print(nama)
+        print(parent_id)
+        print('data masuk')
 
         parent = Jabatan.objects.get(id=parent_id) if parent_id else None
         Jabatan.objects.create(nama=nama, parent=parent)
 
-        messages.success(request, "Jabatan berhasil ditambahkan!")
-        return redirect("struktur:jabatan_list")
+        return JsonResponse({"success": True, "message": "Jabatan berhasil ditambahkan."})
 
     jabatans = Jabatan.objects.all()
-    return render(request, "struktur/jabatan_form.html", {"jabatans": jabatans,'urldata':'Dashboard / Form Jabatan'})
-
-
+    content = {
+        'urlform':'/struktur/jabatan/tambah/',
+        "jabatans": jabatans,
+        'urldata':'Dashboard / Form Jabatan',
+        'status':'tambah'
+    }
+    return render(request, "struktur/jabatan_form.html", content)
 def jabatan_edit(request, id):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     jabatan = get_object_or_404(Jabatan, id=id)
 
     if request.method == "POST":
@@ -170,27 +199,38 @@ def jabatan_edit(request, id):
         parent_id = request.POST.get("parent")
         jabatan.parent = Jabatan.objects.get(id=parent_id) if parent_id else None
         jabatan.save()
-        messages.success(request, "Jabatan berhasil diperbarui!")
-        return redirect("struktur:jabatan_list")
+        return JsonResponse({"success": True, "message": "Jabatan berhasil diperbarui."})
 
     jabatans = Jabatan.objects.exclude(id=jabatan.id)
+    conten ={"jabatan": jabatan, "jabatans": jabatans,'urldata':'Dashboard / Form Jabatan',
+             'urlform':f'/struktur/jabatan/edit/{id}/',
+             'status':'edit'
+             }
     return render(
-        request, "struktur/jabatan_form.html", {"jabatan": jabatan, "jabatans": jabatans,'urldata':'Dashboard / Form Jabatan'}
-    )
-
-
-def jabatan_delete(request, id):
-    jabatan = get_object_or_404(Jabatan, id=id)
-    jabatan.delete()
-    messages.success(request, "Jabatan berhasil dihapus!")
-    return redirect("struktur:jabatan_list")
-
+        request, "struktur/jabatan_form.html", conten)
+def jabatan_delete(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
+    
+    if request.method == "DELETE":
+        idJson = json.loads(request.body)
+        idData = int(idJson.get("id"))
+    try:   
+        anggota = get_object_or_404(Jabatan, id=idData)
+        anggota.delete()
+        return JsonResponse({"success": True, "message": "Anggota berhasil dihapus."})
+    except Jabatan.DoesNotExist:
+        return JsonResponse({"success": False, "message": "Anggota tidak ditemukan."})
+    except Exception as e:
+        return JsonResponse({"success": False, "message": f"Fungsi hanya untuk method delete!."})
 
 # ===================== ANGGOTA =====================
-
-
-
 def anggota_create(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
+    
     if request.method == "POST":
         nama = request.POST.get("nama")
         jabatan_id = request.POST.get("jabatan")
@@ -198,14 +238,21 @@ def anggota_create(request):
         jabatan = get_object_or_404(Jabatan, id=jabatan_id)
         Anggota.objects.create(nama=nama, jabatan=jabatan, foto=request.FILES.get("foto"), moto=request.POST.get("moto"))
 
-        messages.success(request, "Anggota berhasil ditambahkan!")
-        return redirect("struktur:jabatan_list")
+        return JsonResponse({"success": True, "message": "Anggota berhasil ditambahkan."})
 
     jabatans = Jabatan.objects.all()
-    return render(request, "struktur/anggota_form.html", {"jabatans": jabatans,'urldata':'Dashboard / Form Anggota'})
+    content = {"jabatans": jabatans,
+               'urldata':'Dashboard / Form Anggota',
+               'status':'tambah',
+               'urlform':'/struktur/anggota/tambah/'
+               }
+    return render(request, "struktur/anggota_form.html",content)
 
 
 def anggota_edit(request, id):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
     anggota = get_object_or_404(Anggota, id=id)
 
     if request.method == "POST":
@@ -215,17 +262,33 @@ def anggota_edit(request, id):
         anggota.foto = request.FILES.get("foto")
         anggota.moto = request.POST.get("moto")
         anggota.save()
-        messages.success(request, "Anggota berhasil diperbarui!")
-        return redirect("struktur:jabatan_list")
-
+        return JsonResponse({"success": True, "message": "Anggota berhasil diperbarui."})
+    
     jabatans = Jabatan.objects.all()
+    content = {"anggota": anggota,
+               "jabatans": jabatans,
+               'urldata':'Dashboard / Form Anggota',
+               'status':'edit',
+                'urlform':f'/struktur/anggota/edit/{id}/'
+               }
     return render(
-        request, "struktur/anggota_form.html", {"anggota": anggota, "jabatans": jabatans,'urldata':'Dashboard / Form Anggota'}
+        request, "struktur/anggota_form.html", content
     )
 
 
-def anggota_delete(request, id):
-    anggota = get_object_or_404(Anggota, id=id)
-    anggota.delete()
-    messages.success(request, "Anggota berhasil dihapus!")
-    return redirect("struktur:anggota_list")
+def anggota_delete(request):
+    if not request.user.is_authenticated:
+        messages.error(request, "Anda bukan admin!")    
+        return redirect("website:beranda")
+    
+    if request.method == "DELETE":
+        idJson = json.loads(request.body)
+        idData = int(idJson.get("id"))
+    try:   
+        anggota = get_object_or_404(Anggota, id=idData)
+        anggota.delete()
+        return JsonResponse({"success": True, "message": "Anggota berhasil dihapus."})
+    except Anggota.DoesNotExist:
+        return JsonResponse({"success": False, "message": "Anggota tidak ditemukan."})
+    except Exception as e:
+        return JsonResponse({"success": False, "message": f"Fungsi hanya untuk method delete!."})

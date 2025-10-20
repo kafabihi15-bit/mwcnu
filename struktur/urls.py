@@ -7,12 +7,12 @@ urlpatterns = [
     path('jabatan/', views.jabatan_list, name='jabatan_list'),
     path('jabatan/tambah/', views.jabatan_create, name='jabatan_create'),
     path('jabatan/edit/<int:id>/', views.jabatan_edit, name='jabatan_edit'),
-    path('jabatan/hapus/<int:id>/', views.jabatan_delete, name='jabatan_delete'),
+    path('jabatan/hapus/', views.jabatan_delete, name='jabatan_delete'),
 
     # === ANGGOTA ===
     path('anggota/tambah/', views.anggota_create, name='anggota_create'),
     path('anggota/edit/<int:id>/', views.anggota_edit, name='anggota_edit'),
-    path('anggota/hapus/<int:id>/', views.anggota_delete, name='anggota_delete'),
+    path('anggota/hapus/', views.anggota_delete, name='anggota_delete'),
     path('struktur/pengurus/', views.strukturPengurusViews, name='strukturPengurusViews'),
     
     # visi & misi

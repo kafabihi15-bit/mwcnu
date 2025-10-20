@@ -12,6 +12,30 @@ from django.core.files.base import ContentFile
 from django.core.files.uploadedfile import UploadedFile
 from berita.models import Kategori
 # Create your models here.
+@property
+def is_admin_group(self):
+    return self.groups.filter(name='admin').exists()
+User.add_to_class("is_admin_group", is_admin_group)
+
+@property
+def is_ranting_group(self):
+    return self.groups.filter(name='ranting').exists()
+User.add_to_class("is_ranting_group", is_ranting_group)
+
+@property
+def is_lembaga_group(self):
+    return self.groups.filter(name='lembaga').exists()
+User.add_to_class("is_lembaga_group", is_lembaga_group)
+
+@property
+def is_banom_group(self):
+    return self.groups.filter(name='banom').exists()
+User.add_to_class("is_banom_group", is_banom_group)
+
+@property
+def is_staff_group(self):
+    return self.groups.filter(name='staff').exists()
+User.add_to_class("is_staff_group", is_staff_group)
 
 class Konsultasi(models.Model):
     nama = models.CharField(max_length=100)

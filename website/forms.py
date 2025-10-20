@@ -423,6 +423,23 @@ class HeaderAtasForm(forms.ModelForm):
     class Meta:
         model = HeaderAtas
         fields = ('img1', 'img2', 'img3')
+        
+    def __init__(self,*args, **kwargs):
+        super(HeaderAtasForm, self).__init__(*args, **kwargs)
+        self.fields['img1'].label=""
+        self.fields['img1'].widget.attrs.update({
+            'class':'form-control',
+        })
+        
+        self.fields['img2'].label=""
+        self.fields['img2'].widget.attrs.update({
+            'class':'form-control',
+        })
+
+        self.fields['img3'].label=""
+        self.fields['img3'].widget.attrs.update({
+            'class':'form-control',
+        })
 
     def compress_image(self, image_field):
         """Kompres gambar hanya jika upload baru."""
@@ -819,9 +836,6 @@ class RegisterForm(UserCreationForm):
         })
         self.fields['password2'].help_text = '<span class="text-muted "></span>'
 
-        
-        
-
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = ProfileUser
@@ -955,10 +969,15 @@ class EditBgHeaderForm(forms.ModelForm):
 class EditLogoForm(forms.ModelForm):
     class Meta:
         model = EditHeader
-        fields = ('logo',)
+        fields = ('logo','namaFooter')
     def __init__(self,*args,**kwargs):
         super(EditLogoForm, self).__init__(*args,**kwargs)
         self.fields['logo'].required = True
         self.fields['logo'].widget.attrs['class'] = 'form-control'
         self.fields['logo'].label = ''
+        
+        self.fields['namaFooter'].required = False
+        self.fields['namaFooter'].widget.attrs['class'] = 'form-control mt-2'
+        self.fields['namaFooter'].widget.attrs['placeholder'] = 'Nama Footer'
+        self.fields['namaFooter'].label = ''
         

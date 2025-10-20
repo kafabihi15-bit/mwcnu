@@ -6,6 +6,32 @@ from django.db.models.signals import post_delete, pre_save, post_save
 from django.dispatch import receiver
 import os
 
+
+@property
+def is_admin_group(self):
+    return self.groups.filter(name='admin').exists()
+User.add_to_class("is_admin_group", is_admin_group)
+
+@property
+def is_ranting_group(self):
+    return self.groups.filter(name='ranting').exists()
+User.add_to_class("is_ranting_group", is_ranting_group)
+
+@property
+def is_lembaga_group(self):
+    return self.groups.filter(name='lembaga').exists()
+User.add_to_class("is_lembaga_group", is_lembaga_group)
+
+@property
+def is_banom_group(self):
+    return self.groups.filter(name='banom').exists()
+User.add_to_class("is_banom_group", is_banom_group)
+
+@property
+def is_staff_group(self):
+    return self.groups.filter(name='staff').exists()
+User.add_to_class("is_staff_group", is_staff_group)
+
 # Create your models here.
 class Kategori(models.Model):
     kategori = models.CharField(max_length=100)

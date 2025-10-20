@@ -57,10 +57,21 @@ def kajianViews(request):
         kategori_berita = None
         if new_berita:
             berita = Kajian.objects.exclude(id=new_berita.id).order_by("-tanggal")
+            if berita:
+                berita = Kajian.objects.exclude(id=new_berita.id).order_by("-tanggal")
+            else:
+                berita=None
             paginator = Paginator(berita, 30)
             page_number = request.GET.get("page")
-            page_obj = paginator.get_page(page_number)
+            if paginator:
+                page_obj = paginator.get_page(page_number)
+            else:
+                page_obj = None
             kategori_berita = Kajian.objects.values_list("lokasi", flat=True).distinct()
+            if kategori_berita:
+                kategori_berita = Kajian.objects.values_list("lokasi", flat=True).distinct()
+            else:
+                kategori_berita = None
         else:
             berita = None
             kategori_berita = None
@@ -68,6 +79,7 @@ def kajianViews(request):
         new_berita = None
         page_obj = None
         pass
+    
     context = {
         "newBerita": new_berita,
         "page_obj": page_obj,
@@ -75,7 +87,6 @@ def kajianViews(request):
         "kategori_berita": kategori_berita,
     }
     return render(request, "dashboard/kajian/kajian.html", context)
-
 
 # hapus kajian
 def hapusKajian(request):

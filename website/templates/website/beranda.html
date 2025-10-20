@@ -118,6 +118,28 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
     </div>
 
+<div class="slider">
+  <div class="slides">
+    {% if imgHeader.img1 %}
+    <div class="slide">
+      <img src="{{ imgHeader.img1.url }}" alt="Slide 1">
+    </div>
+    {% endif %}
+    {% if imgHeader.img2 %}
+    <div class="slide">
+      <img src="{{ imgHeader.img2.url }}" alt="Slide 1">  
+    </div>
+    {% endif %}
+    {% if imgHeader.img3 %}
+      
+    <div class="slide">
+      <img src="{{ imgHeader.img3.url }}" alt="Slide 1">
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+
     <!-- Hero Section -->
      {% include "website/element/heroSection.html" %}
     <!-- Batas Hero Section -->
